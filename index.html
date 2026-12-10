@@ -36,7 +36,7 @@
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
-      padding: 20px 16px;
+      padding: 18px 16px;
       position: sticky;
       top: 0;
       z-index: 20;
@@ -44,7 +44,7 @@
     }
 
     .header-inner {
-      max-width: 1020px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -65,20 +65,27 @@
     }
 
     header h1 {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 700;
     }
 
     header p {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       opacity: 0.92;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
     .role-switch {
       display: flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.14);
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.15);
       padding: 6px 10px;
       border-radius: 10px;
       font-size: 0.85rem;
@@ -98,16 +105,16 @@
       background: var(--card);
       border-bottom: 1px solid var(--border);
       position: sticky;
-      top: 78px;
+      top: 76px;
       z-index: 15;
     }
 
     .nav-inner {
-      max-width: 1020px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 16px;
       display: flex;
-      gap: 6px;
+      gap: 4px;
       overflow-x: auto;
     }
 
@@ -115,8 +122,8 @@
       background: none;
       border: none;
       border-bottom: 3px solid transparent;
-      padding: 12px 14px;
-      font-size: 0.92rem;
+      padding: 12px 13px;
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
@@ -124,18 +131,15 @@
       transition: color 0.15s, border-color 0.15s;
     }
 
-    .nav-btn:hover {
-      color: var(--primary);
-    }
-
+    .nav-btn:hover,
     .nav-btn.active {
       color: var(--primary);
       border-bottom-color: var(--primary);
     }
 
     main {
-      max-width: 1020px;
-      margin: 24px auto 48px;
+      max-width: 1120px;
+      margin: 22px auto 48px;
       padding: 0 16px;
     }
 
@@ -149,13 +153,13 @@
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 16px;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
     }
 
@@ -163,15 +167,14 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px;
+      padding: 18px;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
       margin-bottom: 16px;
     }
 
     .card h2 {
-      font-size: 1.15rem;
-      margin-bottom: 10px;
-      color: var(--text);
+      font-size: 1.12rem;
+      margin-bottom: 8px;
     }
 
     .card h3 {
@@ -182,7 +185,14 @@
 
     .muted {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 4px 0;
     }
 
     .quick-actions {
@@ -201,11 +211,12 @@
       color: #fff;
       border: none;
       border-radius: 8px;
-      padding: 10px 16px;
-      font-size: 0.92rem;
+      padding: 9px 15px;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s;
+      text-decoration: none;
     }
 
     .btn:hover {
@@ -213,8 +224,8 @@
     }
 
     .btn-sm {
-      padding: 7px 12px;
-      font-size: 0.84rem;
+      padding: 6px 11px;
+      font-size: 0.82rem;
     }
 
     .btn-outline {
@@ -227,9 +238,19 @@
       background: var(--primary-soft);
     }
 
+    .btn-light {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-light:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
     .pill {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       padding: 3px 9px;
       border-radius: 999px;
@@ -252,25 +273,25 @@
     }
 
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     label {
       display: block;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     input,
     select,
     textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       background: #fff;
       color: var(--text);
     }
@@ -283,16 +304,7 @@
       box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
     }
 
-    .aspirasi-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .aspirasi-item {
+    .item-box {
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 14px;
@@ -300,7 +312,7 @@
       background: #fafcfc;
     }
 
-    .aspirasi-meta {
+    .item-meta {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -310,17 +322,60 @@
       margin-bottom: 6px;
     }
 
-    .status-select {
-      width: auto;
-      padding: 4px 8px;
-      font-size: 0.8rem;
+    .photo-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .photo-link {
+      font-size: 0.78rem;
+      padding: 3px 8px;
       border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .pengurus-editor {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: grid;
+      gap: 8px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--border);
+      padding: 9px 10px;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--text);
     }
 
     .alert-box {
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: 8px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       margin-top: 12px;
       display: none;
     }
@@ -346,16 +401,22 @@
   <header>
     <div class="header-inner">
       <div>
-        <span class="badge">Versi Web Aktif • RT.005 / RW.011 Mulyaharja</span>
+        <span class="badge">Versi Web Terhubung • RT.005 / RW.011 Mulyaharja</span>
         <h1>Portal Warga RT.005 / RW.011 Mulyaharja</h1>
-        <p>Informasi lingkungan, pengumuman, aspirasi warga, dan layanan pengurus</p>
+        <p id="syncStatusText">Sinkronisasi data warga, aspirasi, kas, undangan, galeri & inventaris</p>
       </div>
-      <div class="role-switch">
-        <label for="roleSelect" style="margin:0;color:#fff;">Mode:</label>
-        <select id="roleSelect" onchange="changeRole()">
-          <option value="warga">Warga</option>
-          <option value="pengurus">Pengurus</option>
-        </select>
+      <div class="header-actions">
+        <button type="button" class="btn btn-light btn-sm" onclick="refreshAllSheets(true)">
+          Sinkronkan Sheet
+        </button>
+        <div class="role-switch">
+          <label for="roleSelect" style="margin:0;color:#fff;">Peran:</label>
+          <select id="roleSelect" onchange="changeRole()">
+            <option value="warga">Warga</option>
+            <option value="pengurus">Pengurus</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
       </div>
     </div>
   </header>
@@ -363,9 +424,12 @@
   <nav aria-label="Menu Utama">
     <div class="nav-inner">
       <button class="nav-btn active" data-tab="beranda" onclick="switchTab('beranda')">Beranda</button>
-      <button class="nav-btn" data-tab="pengumuman" onclick="switchTab('pengumuman')">Pengumuman</button>
-      <button class="nav-btn" data-tab="aspirasi" onclick="switchTab('aspirasi')">Aspirasi Warga</button>
-      <button class="nav-btn" data-tab="pengurus" onclick="switchTab('pengurus')">Info Pengurus</button>
+      <button class="nav-btn" data-tab="undangan" onclick="switchTab('undangan')">Undangan</button>
+      <button class="nav-btn" data-tab="aspirasi" onclick="switchTab('aspirasi')">Aspirasi</button>
+      <button class="nav-btn" data-tab="kas" onclick="switchTab('kas')">Kas & Rekap</button>
+      <button class="nav-btn" data-tab="pengurus" onclick="switchTab('pengurus')">Pengurus</button>
+      <button class="nav-btn" data-tab="galeri" onclick="switchTab('galeri')">Galeri</button>
+      <button class="nav-btn" data-tab="inventaris" onclick="switchTab('inventaris')">Inventaris</button>
       <button class="nav-btn" data-tab="koneksi" onclick="switchTab('koneksi')">Koneksi Data</button>
     </div>
   </nav>
@@ -374,64 +438,64 @@
     <!-- BERANDA -->
     <section id="beranda" class="tab-panel active">
       <div class="card">
-        <span class="pill pill-ok">Layanan Web Terhubung</span>
-        <h2>Selamat Datang di Portal Digital RT.005 / RW.011 Mulyaharja</h2>
+        <span class="pill pill-ok">Struktur Data Selaras Aplikasi Android</span>
+        <h2>Portal Warga RT.005 / RW.011 Mulyaharja</h2>
         <p class="muted">
-          Halaman ini memudahkan warga mengakses pengumuman terbaru, menyampaikan aspirasi atau laporan lingkungan,
-          serta melihat informasi pengurus RT/RW secara cepat melalui peramban.
+          Menampilkan data langsung dari <em>spreadsheet</em> aplikasi warga melalui peramban dengan mode peran
+          <strong>Warga</strong>, <strong>Pengurus</strong>, dan <strong>Admin</strong>.
         </p>
         <div class="quick-actions">
-          <button class="btn" onclick="switchTab('aspirasi')">Kirim Aspirasi / Laporan</button>
-          <button class="btn btn-outline" onclick="switchTab('pengumuman')">Lihat Pengumuman</button>
-          <button class="btn btn-outline" onclick="switchTab('pengurus')">Kontak Pengurus</button>
+          <button class="btn" onclick="switchTab('aspirasi')">Kirim / Kelola Aspirasi</button>
+          <button class="btn btn-outline" onclick="switchTab('undangan')">Lihat Undangan</button>
+          <button class="btn btn-outline" onclick="switchTab('kas')">Cek Kas & Rekap</button>
+          <button class="btn btn-outline" onclick="switchTab('koneksi')">Atur URL Apps Script</button>
         </div>
       </div>
 
       <div class="grid-3">
         <div class="card">
-          <h3>Pengumuman Aktif</h3>
-          <p class="muted" id="statPengumuman">Memuat pengumuman...</p>
+          <h3>Undangan Terdaftar</h3>
+          <div class="stat-value" id="countUndangan">0</div>
+          <p class="muted">Sumber: Sheet Undangan</p>
         </div>
         <div class="card">
-          <h3>Aspirasi Tercatat</h3>
-          <p class="muted" id="statAspirasi">Memuat data aspirasi...</p>
+          <h3>Aspirasi Warga</h3>
+          <div class="stat-value" id="countAspirasi">0</div>
+          <p class="muted">Sumber: Sheet Aspirasi (18 Kolom)</p>
         </div>
         <div class="card">
-          <h3>Peran Aktif</h3>
-          <p class="muted" id="statRole">Mode Warga — lihat informasi & kirim aspirasi.</p>
+          <h3>Saldo Kas Terkini</h3>
+          <div class="stat-value" id="saldoKasTerkini">Rp 0</div>
+          <p class="muted" id="peranAktifKet">Peran: Warga</p>
         </div>
       </div>
     </section>
 
-    <!-- PENGUMUMAN -->
-    <section id="pengumuman" class="tab-panel">
+    <!-- UNDANGAN -->
+    <section id="undangan" class="tab-panel">
       <div class="card">
-        <h2>Pengumuman & Agenda Lingkungan</h2>
-        <p class="muted">Informasi resmi dan jadwal kegiatan warga RT.005 / RW.011 Mulyaharja.</p>
+        <h2>Undangan & Agenda Lingkungan</h2>
+        <p class="muted">Data dari <code>Sheet Undangan</code>.</p>
+        <div id="listUndangan"></div>
       </div>
-      <div class="grid-2" id="daftarPengumuman"></div>
     </section>
 
-    <!-- ASPIRASI WARGA -->
+    <!-- ASPIRASI -->
     <section id="aspirasi" class="tab-panel">
       <div class="grid-2">
         <div class="card">
-          <h2>Formulir Aspirasi / Laporan Warga</h2>
-          <p class="muted" style="margin-bottom:14px;">
-            Sampaikan masukan, usulan, atau laporan kondisi lingkungan secara jelas.
+          <h2>Formulir Aspirasi Warga</h2>
+          <p class="muted" style="margin-bottom:12px;">
+            Dikirim ke <code>Sheet Aspirasi</code> sesuai struktur kolom aplikasi warga.
           </p>
           <form id="aspirasiForm" onsubmit="submitAspirasi(event)">
             <div class="form-group">
-              <label for="namaWarga">Nama Warga</label>
-              <input type="text" id="namaWarga" required placeholder="Contoh: Budi Santoso" />
+              <label for="aspNama">Nama</label>
+              <input type="text" id="aspNama" required placeholder="Nama warga" />
             </div>
             <div class="form-group">
-              <label for="blokRumah">Blok / No. Rumah</label>
-              <input type="text" id="blokRumah" required placeholder="Contoh: Blok B No. 12" />
-            </div>
-            <div class="form-group">
-              <label for="kategoriAspirasi">Kategori</label>
-              <select id="kategoriAspirasi">
+              <label for="aspKategori">Kategori</label>
+              <select id="aspKategori">
                 <option value="Fasilitas & Infrastruktur">Fasilitas & Infrastruktur</option>
                 <option value="Kebersihan & Lingkungan">Kebersihan & Lingkungan</option>
                 <option value="Keamanan & Ketertiban">Keamanan & Ketertiban</option>
@@ -440,58 +504,134 @@
               </select>
             </div>
             <div class="form-group">
-              <label for="pesanAspirasi">Isi Aspirasi / Pesan</label>
-              <textarea id="pesanAspirasi" rows="4" required placeholder="Tuliskan detail aspirasi atau laporan Anda..."></textarea>
+              <label for="aspPesan">Pesan</label>
+              <textarea id="aspPesan" rows="3" required placeholder="Uraian aspirasi atau laporan..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="aspFoto1">Tautan Foto Masalah 1 (Opsional)</label>
+              <input type="url" id="aspFoto1" placeholder="https://..." />
+            </div>
+            <div class="form-group">
+              <label for="aspFoto2">Tautan Foto Masalah 2 (Opsional)</label>
+              <input type="url" id="aspFoto2" placeholder="https://..." />
             </div>
             <button type="submit" class="btn">Kirim Aspirasi</button>
-            <div id="formAlert" class="alert-box alert-success">
-              Aspirasi berhasil dicatat.
-            </div>
+            <div id="aspAlert" class="alert-box alert-success">Aspirasi berhasil dikirim.</div>
           </form>
         </div>
 
         <div class="card">
-          <div class="aspirasi-header">
-            <h2 style="margin:0;">Daftar Aspirasi Masuk</h2>
-            <button type="button" class="btn btn-outline btn-sm" onclick="syncFromWebhook(true)">
-              Muat Ulang Data
+          <div class="item-meta" style="margin-bottom:4px;">
+            <h2 style="margin:0;">Daftar Aspirasi</h2>
+            <button type="button" class="btn btn-outline btn-sm" onclick="refreshAllSheets(true)">
+              Muat Ulang
             </button>
           </div>
-          <p class="muted">
-            Sumber data: <code id="endpointLabel">Mode Lokal (localStorage)</code>
-          </p>
-          <div id="daftarAspirasi"></div>
+          <p class="muted">Menampilkan data lengkap termasuk status, pengurus, tanggapan, dan foto.</p>
+          <div id="listAspirasi"></div>
         </div>
       </div>
     </section>
 
-    <!-- INFO PENGURUS -->
+    <!-- KAS & REKAP BULANAN -->
+    <section id="kas" class="tab-panel">
+      <div class="card">
+        <h2>Rekap Bulanan Kas RT</h2>
+        <p class="muted">Data dari <code>Sheet Rekap_Bulanan</code>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Periode</th>
+                <th>Bulan</th>
+                <th>Total Masuk</th>
+                <th>Total Keluar</th>
+                <th>Selisih Bulan Ini</th>
+                <th>Saldo Akhir</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyRekap"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Buku Kas RT</h2>
+        <p class="muted">Data dari <code>Sheet Kas_RT</code>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Periode-Bulan</th>
+                <th>Kategori</th>
+                <th>Keterangan</th>
+                <th>Masuk</th>
+                <th>Keluar</th>
+                <th>Saldo</th>
+                <th>Bukti</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyKas"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENGURUS -->
     <section id="pengurus" class="tab-panel">
       <div class="card">
-        <h2>Informasi Pengurus RT.005 / RW.011 Mulyaharja</h2>
-        <p class="muted">Susunan koordinasi dan layanan informasi warga lingkungan.</p>
+        <h2>Susunan Pengurus RT.005 / RW.011 Mulyaharja</h2>
+        <p class="muted">Data dari <code>Sheet Pengurus</code>.</p>
+        <div class="grid-3" id="listPengurus"></div>
       </div>
-      <div class="grid-3" id="daftarPengurus"></div>
+    </section>
+
+    <!-- GALERI -->
+    <section id="galeri" class="tab-panel">
+      <div class="card">
+        <h2>Galeri Kegiatan Lingkungan</h2>
+        <p class="muted">Data dari <code>Sheet Galeri</code>.</p>
+        <div id="listGaleri"></div>
+      </div>
+    </section>
+
+    <!-- INVENTARIS -->
+    <section id="inventaris" class="tab-panel">
+      <div class="card">
+        <h2>Inventaris RT.005</h2>
+        <p class="muted">Data dari <code>Sheet Inventaris</code>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Keterangan</th>
+                <th>Jumlah</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyInventaris"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <!-- KONEKSI DATA -->
     <section id="koneksi" class="tab-panel">
       <div class="card">
-        <h2>Pengaturan Koneksi Data (Google Sheets / Apps Script)</h2>
-        <p class="muted" style="margin-bottom:14px;">
-          Secara bawaan, aspirasi disimpan di <code>localStorage</code> peramban. Jika URL <strong>Google Apps Script Web App</strong> diisi, aspirasi baru dan pembaruan status akan dikirim serta ditarik dari Google Sheets.
+        <h2>Koneksi Google Sheets (Google Apps Script Web App)</h2>
+        <p class="muted" style="margin-bottom:12px;">
+          Masukkan URL Web App Google Apps Script yang terhubung ke <em>spreadsheet</em> aplikasi Android Anda.
         </p>
         <div class="form-group">
-          <label for="webhookUrl">URL Web App Google Apps Script</label>
-          <input type="url" id="webhookUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+          <label for="webhookInput">URL Web App (/exec)</label>
+          <input type="url" id="webhookInput" placeholder="https://script.google.com/macros/s/.../exec" />
         </div>
         <div class="quick-actions">
-          <button type="button" class="btn" onclick="saveWebhook()">Simpan & Sinkronkan</button>
-          <button type="button" class="btn btn-outline" onclick="clearWebhook()">Gunakan Mode Lokal Saja</button>
+          <button type="button" class="btn" onclick="saveWebhook()">Simpan & Tarik Data</button>
+          <button type="button" class="btn btn-outline" onclick="clearWebhook()">Hapus URL</button>
         </div>
-        <div id="koneksiAlert" class="alert-box alert-success">
-          Pengaturan koneksi data telah diperbarui.
-        </div>
+        <div id="koneksiAlert" class="alert-box alert-success">Pengaturan koneksi disimpan.</div>
       </div>
     </section>
   </main>
@@ -501,131 +641,30 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = "rt005_aspirasi_v1";
-    const WEBHOOK_KEY = "rt005_webhook_url_v1";
-    const ROLE_KEY = "rt005_role_v1";
+    const CACHE_KEY = "rt005_all_sheets_v1";
+    const WEBHOOK_KEY = "rt005_apps_script_url_v1";
+    const ROLE_KEY = "rt005_user_role_v1";
 
-    // Edit daftar pengumuman di bawah ini sesuai kebutuhan RT.005 / RW.011
-    const DATA_PENGUMUMAN = [
-      {
-        badge: "Kegiatan Warga",
-        badgeClass: "pill-info",
-        judul: "Kerja Bakti & Kebersihan Lingkungan",
-        meta: "Jadwal: Minggu pagi, pukul 07.00 WIB • Titik kumpul: Pos RT.005",
-        isi: "Diharapkan perwakilan tiap rumah dapat berpartisipasi membersihkan saluran air dan area fasilitas umum sekitar RT.005 / RW.011 Mulyaharja."
-      },
-      {
-        badge: "Administrasi & Informasi",
-        badgeClass: "pill-warn",
-        judul: "Pelayanan Aspirasi & Pendataan Warga",
-        meta: "Status: Aktif • Layanan: Setiap hari melalui portal & pengurus RT",
-        isi: "Warga dapat menyampaikan usulan perbaikan fasilitas, keamanan, atau laporan lingkungan melalui menu Aspirasi Warga."
-      }
-    ];
+    const initialState = {
+      Undangan: [],
+      Kas_RT: [],
+      Rekap_Bulanan: [],
+      Aspirasi: [],
+      Pengurus: [],
+      Galeri: [],
+      Inventaris: []
+    };
 
-    // Edit susunan pengurus di bawah ini sesuai nama & layanan aktual
-    const DATA_PENGURUS = [
-      {
-        jabatan: "Ketua RT.005",
-        nama: "Pengurus RT.005 / RW.011",
-        deskripsi: "Koordinasi program kerja lingkungan, musyawarah warga, dan pelayanan administrasi RT.",
-        kontak: "Layanan: Pos RT.005 / Musyawarah Rutin"
-      },
-      {
-        jabatan: "Sekretaris & Bendahara",
-        nama: "Administrasi & Kas RT.005",
-        deskripsi: "Pendataan warga, surat-menyurat lingkungan, serta pencatatan kas dan iuran warga.",
-        kontak: "Layanan: Koordinasi Administrasi Warga"
-      },
-      {
-        jabatan: "Keamanan & Lingkungan",
-        nama: "Seksi Keamanan & Kebersihan",
-        deskripsi: "Pemeliharaan kebersihan lingkungan, jadwal kerja bakti, dan koordinasi keamanan wilayah.",
-        kontak: "Layanan: Pemantauan Wilayah RT.005"
-      }
-    ];
-
-    const defaultAspirasi = [
-      {
-        id: 1,
-        nama: "Warga RT.005",
-        rumah: "Jl. Mulyaharja",
-        kategori: "Kebersihan & Lingkungan",
-        pesan: "Contoh aspirasi: Usulan penjadwalan pembersihan saluran air menjelang musim hujan.",
-        tanggal: "Terdaftar",
-        status: "Menunggu Tinjauan",
-        tanggapan: ""
-      }
-    ];
-
-    function escapeHtml(text) {
+    function escapeHtml(val) {
       const div = document.createElement("div");
-      div.textContent = text == null ? "" : String(text);
+      div.textContent = val == null ? "" : String(val);
       return div.innerHTML;
     }
 
-    function switchTab(tabId) {
-      document.querySelectorAll(".tab-panel").forEach((el) => el.classList.remove("active"));
-      document.querySelectorAll(".nav-btn").forEach((btn) => btn.classList.remove("active"));
-
-      const targetPanel = document.getElementById(tabId);
-      const targetBtn = document.querySelector(`.nav-btn[data-tab="${tabId}"]`);
-      if (targetPanel) targetPanel.classList.add("active");
-      if (targetBtn) targetBtn.classList.add("active");
-    }
-
-    function renderPengumuman() {
-      const container = document.getElementById("daftarPengumuman");
-      const statEl = document.getElementById("statPengumuman");
-      if (statEl) {
-        statEl.textContent = `${DATA_PENGUMUMAN.length} informasi aktif untuk warga RT.005 / RW.011.`;
-      }
-      if (!container) return;
-
-      container.innerHTML = DATA_PENGUMUMAN.map(
-        (item) => `
-          <div class="card">
-            <span class="pill ${escapeHtml(item.badgeClass)}">${escapeHtml(item.badge)}</span>
-            <h3>${escapeHtml(item.judul)}</h3>
-            <p class="muted" style="margin-bottom:8px;">${escapeHtml(item.meta)}</p>
-            <p>${escapeHtml(item.isi)}</p>
-          </div>
-        `
-      ).join("");
-    }
-
-    function renderPengurus() {
-      const container = document.getElementById("daftarPengurus");
-      if (!container) return;
-
-      container.innerHTML = DATA_PENGURUS.map(
-        (p) => `
-          <div class="card">
-            <span class="pill pill-info">${escapeHtml(p.jabatan)}</span>
-            <h3>${escapeHtml(p.nama)}</h3>
-            <p class="muted" style="margin-bottom:8px;">${escapeHtml(p.deskripsi)}</p>
-            <p style="font-size:0.86rem;"><strong>${escapeHtml(p.kontak)}</strong></p>
-          </div>
-        `
-      ).join("");
-    }
-
-    function getAspirasi() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultAspirasi));
-          return defaultAspirasi;
-        }
-        return JSON.parse(raw);
-      } catch (e) {
-        return defaultAspirasi;
-      }
-    }
-
-    function saveAspirasi(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-      renderAspirasi();
+    function formatRupiah(num) {
+      const cleaned = Number(String(num || 0).replace(/[^\d.-]/g, ""));
+      if (Number.isNaN(cleaned)) return escapeHtml(num || "Rp 0");
+      return "Rp " + cleaned.toLocaleString("id-ID");
     }
 
     function getRole() {
@@ -635,214 +674,456 @@
     function changeRole() {
       const role = document.getElementById("roleSelect").value;
       localStorage.setItem(ROLE_KEY, role);
-      updateRoleUI();
-      renderAspirasi();
+      updateRoleBanner();
+      renderAll(loadCache());
     }
 
-    function updateRoleUI() {
+    function updateRoleBanner() {
       const role = getRole();
-      const selectEl = document.getElementById("roleSelect");
-      if (selectEl) selectEl.value = role;
+      const sel = document.getElementById("roleSelect");
+      if (sel) sel.value = role;
 
-      const statRole = document.getElementById("statRole");
-      if (statRole) {
-        statRole.textContent =
-          role === "pengurus"
-            ? "Mode Pengurus — dapat memperbarui status aspirasi yang masuk."
-            : "Mode Warga — lihat informasi & kirim aspirasi.";
+      const labelMap = {
+        warga: "Peran: Warga (melihat informasi & mengirim aspirasi)",
+        pengurus: "Peran: Pengurus (dapat memperbarui status & tanggapan aspirasi)",
+        admin: "Peran: Admin (akses penuh pengelolaan status & tanggapan aspirasi)"
+      };
+      const ket = document.getElementById("peranAktifKet");
+      if (ket) ket.textContent = labelMap[role] || labelMap.warga;
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-panel").forEach((el) => el.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach((btn) => btn.classList.remove("active"));
+
+      const panel = document.getElementById(tabId);
+      const btn = document.querySelector(`.nav-btn[data-tab="${tabId}"]`);
+      if (panel) panel.classList.add("active");
+      if (btn) btn.classList.add("active");
+    }
+
+    function loadCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return { ...initialState };
+        return { ...initialState, ...JSON.parse(raw) };
+      } catch (_) {
+        return { ...initialState };
       }
     }
 
-    function updateEndpointLabel() {
+    function saveCache(data) {
+      localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+    }
+
+    function loadWebhookInput() {
       const url = localStorage.getItem(WEBHOOK_KEY) || "";
-      const label = document.getElementById("endpointLabel");
-      const input = document.getElementById("webhookUrl");
+      const input = document.getElementById("webhookInput");
       if (input) input.value = url;
-      if (label) {
-        label.textContent = url ? "Terhubung ke Google Apps Script / Sheets" : "Mode Lokal (localStorage)";
+
+      const statusText = document.getElementById("syncStatusText");
+      if (statusText) {
+        statusText.textContent = url
+          ? "Terhubung ke Google Apps Script / Spreadsheet Aplikasi Warga"
+          : "Mode offline/lokal — atur URL Web App di tab Koneksi Data untuk sinkronisasi Sheets";
       }
     }
 
     async function saveWebhook() {
-      const url = document.getElementById("webhookUrl").value.trim();
+      const url = document.getElementById("webhookInput").value.trim();
       if (url) {
         localStorage.setItem(WEBHOOK_KEY, url);
       } else {
         localStorage.removeItem(WEBHOOK_KEY);
       }
-      updateEndpointLabel();
+      loadWebhookInput();
+      await refreshAllSheets(false);
 
-      if (url) {
-        await syncFromWebhook(false);
-      }
-
-      const box = document.getElementById("koneksiAlert");
-      box.classList.add("show");
-      setTimeout(() => box.classList.remove("show"), 3000);
+      const alert = document.getElementById("koneksiAlert");
+      alert.classList.add("show");
+      setTimeout(() => alert.classList.remove("show"), 2800);
     }
 
     function clearWebhook() {
       localStorage.removeItem(WEBHOOK_KEY);
-      updateEndpointLabel();
-      const box = document.getElementById("koneksiAlert");
-      box.classList.add("show");
-      setTimeout(() => box.classList.remove("show"), 3000);
+      loadWebhookInput();
+      const alert = document.getElementById("koneksiAlert");
+      alert.classList.add("show");
+      setTimeout(() => alert.classList.remove("show"), 2800);
     }
 
-    async function syncFromWebhook(showFeedback) {
-      const webhookUrl = localStorage.getItem(WEBHOOK_KEY);
-      if (!webhookUrl) {
-        renderAspirasi();
-        return;
-      }
+    async function refreshAllSheets(showNotice) {
+      const url = localStorage.getItem(WEBHOOK_KEY);
+      const current = loadCache();
+      renderAll(current);
+
+      if (!url) return;
 
       try {
-        const res = await fetch(webhookUrl, { method: "GET" });
-        const json = await res.json();
-        if (json && json.ok && Array.isArray(json.data) && json.data.length > 0) {
-          const normalized = json.data.map((row, idx) => ({
-            id: row.id || Date.now() + idx,
-            nama: row.nama || "Warga",
-            rumah: row.rumah || "-",
-            kategori: row.kategori || "Lainnya",
-            pesan: row.pesan || "",
-            tanggal: row.tanggal || "-",
-            status: row.status || "Menunggu Tinjauan",
-            tanggapan: row.tanggapan || ""
-          }));
-          saveAspirasi(normalized);
-          if (showFeedback) {
-            const box = document.getElementById("formAlert");
-            box.textContent = "Data aspirasi berhasil dimuat ulang dari Google Sheets.";
-            box.classList.add("show");
-            setTimeout(() => box.classList.remove("show"), 2500);
+        const resp = await fetch(url, { method: "GET" });
+        const json = await resp.json();
+        if (json && json.ok && json.data) {
+          const merged = {
+            Undangan: Array.isArray(json.data.Undangan) ? json.data.Undangan : [],
+            Kas_RT: Array.isArray(json.data.Kas_RT) ? json.data.Kas_RT : [],
+            Rekap_Bulanan: Array.isArray(json.data.Rekap_Bulanan) ? json.data.Rekap_Bulanan : [],
+            Aspirasi: Array.isArray(json.data.Aspirasi) ? json.data.Aspirasi : [],
+            Pengurus: Array.isArray(json.data.Pengurus) ? json.data.Pengurus : [],
+            Galeri: Array.isArray(json.data.Galeri) ? json.data.Galeri : [],
+            Inventaris: Array.isArray(json.data.Inventaris) ? json.data.Inventaris : []
+          };
+          saveCache(merged);
+          renderAll(merged);
+
+          if (showNotice) {
+            const box = document.getElementById("aspAlert");
+            if (box) {
+              box.textContent = "Data berhasil disinkronkan dari Google Sheets.";
+              box.classList.add("show");
+              setTimeout(() => box.classList.remove("show"), 2500);
+            }
           }
         }
       } catch (err) {
-        console.warn("Sinkronisasi GET gagal, memakai data lokal:", err);
+        console.warn("Gagal menarik data dari Google Apps Script:", err);
       }
     }
 
-    async function submitAspirasi(event) {
-      event.preventDefault();
-      const nama = document.getElementById("namaWarga").value.trim();
-      const rumah = document.getElementById("blokRumah").value.trim();
-      const kategori = document.getElementById("kategoriAspirasi").value;
-      const pesan = document.getElementById("pesanAspirasi").value.trim();
+    function renderPhotoLinks(urls) {
+      const valid = urls
+        .map((u, idx) => ({ url: String(u || "").trim(), label: `Foto ${idx + 1}` }))
+        .filter((x) => /^https?:\/\//i.test(x.url));
 
-      if (!nama || !rumah || !pesan) return;
+      if (valid.length === 0) return "";
+      return `
+        <div class="photo-links">
+          ${valid
+            .map(
+              (f) =>
+                `<a class="photo-link" href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(f.label)}</a>`
+            )
+            .join("")}
+        </div>
+      `;
+    }
 
-      const item = {
-        id: Date.now(),
-        nama,
-        rumah,
-        kategori,
-        pesan,
-        tanggal: new Date().toLocaleDateString("id-ID", {
-          day: "2-digit",
-          month: "short",
-          year: "numeric"
-        }),
-        status: "Menunggu Tinjauan",
-        tanggapan: ""
+    function renderAll(data) {
+      const undangan = data.Undangan || [];
+      const kas = data.Kas_RT || [];
+      const rekap = data.Rekap_Bulanan || [];
+      const aspirasi = data.Aspirasi || [];
+      const pengurus = data.Pengurus || [];
+      const galeri = data.Galeri || [];
+      const inventaris = data.Inventaris || [];
+      const canManage = getRole() === "pengurus" || getRole() === "admin";
+
+      // Beranda stats
+      document.getElementById("countUndangan").textContent = String(undangan.length);
+      document.getElementById("countAspirasi").textContent = String(aspirasi.length);
+
+      let saldoTerakhir = "Rp 0";
+      if (rekap.length > 0) {
+        const lastRekap = rekap[rekap.length - 1];
+        saldoTerakhir = formatRupiah(lastRekap.Saldo_Akhir || 0);
+      } else if (kas.length > 0) {
+        const lastKas = kas[kas.length - 1];
+        saldoTerakhir = formatRupiah(lastKas.Saldo || 0);
+      }
+      document.getElementById("saldoKasTerkini").textContent = saldoTerakhir;
+
+      // Undangan
+      const listUndangan = document.getElementById("listUndangan");
+      listUndangan.innerHTML =
+        undangan.length === 0
+          ? `<p class="muted" style="margin-top:10px;">Belum ada data undangan.</p>`
+          : undangan
+              .map(
+                (u) => `
+                  <div class="item-box">
+                    <div class="item-meta">
+                      <span><strong>${escapeHtml(u.Tipe || "Undangan")}</strong> • ${escapeHtml(u.Tanggal)} (${escapeHtml(u.Waktu)})</span>
+                      <span>${escapeHtml(u.Lokasi)}</span>
+                    </div>
+                    <h3>${escapeHtml(u.Judul)}</h3>
+                    <p>${escapeHtml(u.Keterangan)}</p>
+                    ${u.Pengingat_Menit ? `<p class="muted" style="margin-top:6px;">Pengingat: ${escapeHtml(u.Pengingat_Menit)} menit</p>` : ""}
+                    ${renderPhotoLinks([u.Foto])}
+                  </div>
+                `
+              )
+              .join("");
+
+      // Aspirasi
+      const listAspirasi = document.getElementById("listAspirasi");
+      listAspirasi.innerHTML =
+        aspirasi.length === 0
+          ? `<p class="muted" style="margin-top:10px;">Belum ada aspirasi tercatat.</p>`
+          : aspirasi
+              .map((a) => {
+                const fotoMasalah = renderPhotoLinks([
+                  a.Foto_Masalah_1,
+                  a.Foto_Masalah_2,
+                  a.Foto_Masalah_3,
+                  a.Foto_Masalah_4,
+                  a.Foto_Masalah_5
+                ]);
+                const fotoKerja = renderPhotoLinks([
+                  a.Foto_Pengerjaan_1,
+                  a.Foto_Pengerjaan_2,
+                  a.Foto_Pengerjaan_3,
+                  a.Foto_Pengerjaan_4,
+                  a.Foto_Pengerjaan_5
+                ]);
+
+                const editorHtml = canManage
+                  ? `
+                    <div class="pengurus-editor">
+                      <div class="grid-2" style="gap:8px;">
+                        <div>
+                          <label style="font-size:0.78rem;">Status</label>
+                          <select id="st_${escapeHtml(a.ID)}">
+                            <option value="Menunggu Tinjauan" ${a.Status === "Menunggu Tinjauan" ? "selected" : ""}>Menunggu Tinjauan</option>
+                            <option value="Diproses" ${a.Status === "Diproses" ? "selected" : ""}>Diproses</option>
+                            <option value="Selesai" ${a.Status === "Selesai" ? "selected" : ""}>Selesai</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label style="font-size:0.78rem;">Nama Pengurus</label>
+                          <input type="text" id="np_${escapeHtml(a.ID)}" value="${escapeHtml(a.Nama_Pengurus || "")}" placeholder="Nama pengurus" />
+                        </div>
+                      </div>
+                      <div>
+                        <label style="font-size:0.78rem;">Tanggapan Pengurus</label>
+                        <input type="text" id="tp_${escapeHtml(a.ID)}" value="${escapeHtml(a.Tanggapan_Pengurus || "")}" placeholder="Catatan tindak lanjut" />
+                      </div>
+                      <div>
+                        <button type="button" class="btn btn-sm" onclick="saveAspirasiUpdate('${escapeHtml(a.ID)}')">
+                          Simpan Tanggapan
+                        </button>
+                      </div>
+                    </div>
+                  `
+                  : `
+                    ${a.Nama_Pengurus || a.Tanggapan_Pengurus ? `
+                      <p class="muted" style="margin-top:8px;">
+                        <strong>Tanggapan ${escapeHtml(a.Nama_Pengurus || "Pengurus")}:</strong> ${escapeHtml(a.Tanggapan_Pengurus || "-")}
+                      </p>
+                    ` : ""}
+                  `;
+
+                return `
+                  <div class="item-box">
+                    <div class="item-meta">
+                      <span><strong>${escapeHtml(a.Nama)}</strong> • ${escapeHtml(a.Tanggal)}</span>
+                      <span class="pill pill-info" style="margin:0;">${escapeHtml(a.Status || "Menunggu Tinjauan")}</span>
+                    </div>
+                    <span class="pill pill-warn" style="margin-bottom:6px;">${escapeHtml(a.Kategori)}</span>
+                    <p>${escapeHtml(a.Pesan)}</p>
+                    ${fotoMasalah}
+                    ${fotoKerja}
+                    ${editorHtml}
+                  </div>
+                `;
+              })
+              .join("");
+
+      // Rekap Bulanan
+      const tbodyRekap = document.getElementById("tbodyRekap");
+      tbodyRekap.innerHTML =
+        rekap.length === 0
+          ? `<tr><td colspan="6" class="muted">Belum ada data rekap bulanan.</td></tr>`
+          : rekap
+              .map(
+                (r) => `
+                  <tr>
+                    <td>${escapeHtml(r.Periode)}</td>
+                    <td>${escapeHtml(r.Bulan)}</td>
+                    <td>${formatRupiah(r.Total_Masuk)}</td>
+                    <td>${formatRupiah(r.Total_Keluar)}</td>
+                    <td>${formatRupiah(r.Selisih_Bulan_Ini)}</td>
+                    <td><strong>${formatRupiah(r.Saldo_Akhir)}</strong></td>
+                  </tr>
+                `
+              )
+              .join("");
+
+      // Kas RT
+      const tbodyKas = document.getElementById("tbodyKas");
+      tbodyKas.innerHTML =
+        kas.length === 0
+          ? `<tr><td colspan="8" class="muted">Belum ada data kas RT.</td></tr>`
+          : kas
+              .map(
+                (k) => `
+                  <tr>
+                    <td>${escapeHtml(k.Tanggal)}</td>
+                    <td>${escapeHtml(k["periode-bulan"])}</td>
+                    <td>${escapeHtml(k.Kategori)}</td>
+                    <td>${escapeHtml(k.Keterangan)}</td>
+                    <td>${formatRupiah(k.Masuk)}</td>
+                    <td>${formatRupiah(k.Keluar)}</td>
+                    <td><strong>${formatRupiah(k.Saldo)}</strong></td>
+                    <td>${/^https?:\/\//i.test(String(k["bukti-foto"] || "")) ? `<a class="photo-link" href="${escapeHtml(k["bukti-foto"])}" target="_blank" rel="noopener noreferrer">Bukti</a>` : escapeHtml(k["bukti-foto"] || "-")}</td>
+                  </tr>
+                `
+              )
+              .join("");
+
+      // Pengurus
+      const listPengurus = document.getElementById("listPengurus");
+      listPengurus.innerHTML =
+        pengurus.length === 0
+          ? `<p class="muted" style="margin-top:10px;">Belum ada data pengurus.</p>`
+          : pengurus
+              .map(
+                (p) => `
+                  <div class="card" style="margin-bottom:0;">
+                    <span class="pill pill-info">${escapeHtml(p.Jabatan)}</span>
+                    <h3>${escapeHtml(p.Nama)}</h3>
+                    <p class="muted">No HP: ${escapeHtml(p["No HP"] || "-")}</p>
+                    <p class="muted">Alamat: ${escapeHtml(p.Alamat || "-")}</p>
+                    <p class="muted">Masa Bakti: ${escapeHtml(p.Masa_Bakti || "-")}</p>
+                    ${renderPhotoLinks([p.Foto])}
+                  </div>
+                `
+              )
+              .join("");
+
+      // Galeri
+      const listGaleri = document.getElementById("listGaleri");
+      listGaleri.innerHTML =
+        galeri.length === 0
+          ? `<p class="muted" style="margin-top:10px;">Belum ada data galeri.</p>`
+          : galeri
+              .map((g) => {
+                const photos = renderPhotoLinks([
+                  g.Foto_1, g.Foto_2, g.Foto_3, g.Foto_4, g.Foto_5,
+                  g.Foto_6, g.Foto_7, g.Foto_8, g.Foto_9, g.Foto_10
+                ]);
+                return `
+                  <div class="item-box">
+                    <div class="item-meta">
+                      <span><strong>${escapeHtml(g.Kategori || "Kegiatan")}</strong> • ${escapeHtml(g.Tanggal)}</span>
+                      <span>Petugas: ${escapeHtml(g.Petugas || "-")}</span>
+                    </div>
+                    <h3>${escapeHtml(g.Judul)}</h3>
+                    <p>${escapeHtml(g.Keterangan)}</p>
+                    ${photos}
+                  </div>
+                `;
+              })
+              .join("");
+
+      // Inventaris
+      const tbodyInventaris = document.getElementById("tbodyInventaris");
+      tbodyInventaris.innerHTML =
+        inventaris.length === 0
+          ? `<tr><td colspan="3" class="muted">Belum ada data inventaris.</td></tr>`
+          : inventaris
+              .map(
+                (inv) => `
+                  <tr>
+                    <td>${escapeHtml(inv.No)}</td>
+                    <td>${escapeHtml(inv.Keterangan)}</td>
+                    <td><strong>${escapeHtml(inv.Jumlah)}</strong></td>
+                  </tr>
+                `
+              )
+              .join("");
+    }
+
+    async function submitAspirasi(e) {
+      e.preventDefault();
+      const entry = {
+        ID: String(Date.now()),
+        Tanggal: new Date().toLocaleDateString("id-ID"),
+        Nama: document.getElementById("aspNama").value.trim(),
+        Kategori: document.getElementById("aspKategori").value,
+        Pesan: document.getElementById("aspPesan").value.trim(),
+        Foto_Masalah_1: document.getElementById("aspFoto1").value.trim(),
+        Foto_Masalah_2: document.getElementById("aspFoto2").value.trim(),
+        Foto_Masalah_3: "",
+        Foto_Masalah_4: "",
+        Foto_Masalah_5: "",
+        Status: "Menunggu Tinjauan",
+        Nama_Pengurus: "",
+        Tanggapan_Pengurus: "",
+        Foto_Pengerjaan_1: "",
+        Foto_Pengerjaan_2: "",
+        Foto_Pengerjaan_3: "",
+        Foto_Pengerjaan_4: "",
+        Foto_Pengerjaan_5: ""
       };
 
-      const current = getAspirasi();
-      current.unshift(item);
-      saveAspirasi(current);
+      const state = loadCache();
+      state.Aspirasi = [entry, ...(state.Aspirasi || [])];
+      saveCache(state);
+      renderAll(state);
 
-      const webhookUrl = localStorage.getItem(WEBHOOK_KEY);
-      if (webhookUrl) {
+      const url = localStorage.getItem(WEBHOOK_KEY);
+      if (url) {
         try {
-          await fetch(webhookUrl, {
+          await fetch(url, {
             method: "POST",
             mode: "no-cors",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "create", ...item })
+            body: JSON.stringify({ action: "createAspirasi", ...entry })
           });
         } catch (err) {
-          console.warn("Gagal mengirim ke endpoint eksternal:", err);
+          console.warn("Gagal mengirim aspirasi ke Sheets:", err);
         }
       }
 
       document.getElementById("aspirasiForm").reset();
-      const alertBox = document.getElementById("formAlert");
-      alertBox.textContent = webhookUrl
-        ? "Aspirasi dicatat di portal dan dikirim ke Google Sheets."
-        : "Aspirasi berhasil dicatat pada daftar di samping.";
-      alertBox.classList.add("show");
-      setTimeout(() => alertBox.classList.remove("show"), 3000);
+      const alert = document.getElementById("aspAlert");
+      alert.textContent = "Aspirasi berhasil dikirim.";
+      alert.classList.add("show");
+      setTimeout(() => alert.classList.remove("show"), 2500);
     }
 
-    async function updateStatusAspirasi(id, newStatus) {
-      const list = getAspirasi().map((item) =>
-        item.id === id ? { ...item, status: newStatus } : item
-      );
-      saveAspirasi(list);
+    async function saveAspirasiUpdate(id) {
+      const statusVal = document.getElementById(`st_${id}`)?.value || "Menunggu Tinjauan";
+      const pengurusVal = document.getElementById(`np_${id}`)?.value.trim() || "";
+      const tanggapanVal = document.getElementById(`tp_${id}`)?.value.trim() || "";
 
-      const webhookUrl = localStorage.getItem(WEBHOOK_KEY);
-      if (webhookUrl) {
+      const state = loadCache();
+      state.Aspirasi = (state.Aspirasi || []).map((item) =>
+        String(item.ID) === String(id)
+          ? {
+              ...item,
+              Status: statusVal,
+              Nama_Pengurus: pengurusVal,
+              Tanggapan_Pengurus: tanggapanVal
+            }
+          : item
+      );
+      saveCache(state);
+      renderAll(state);
+
+      const url = localStorage.getItem(WEBHOOK_KEY);
+      if (url) {
         try {
-          await fetch(webhookUrl, {
+          await fetch(url, {
             method: "POST",
             mode: "no-cors",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "updateStatus", id, status: newStatus })
+            body: JSON.stringify({
+              action: "updateAspirasi",
+              ID: id,
+              Status: statusVal,
+              Nama_Pengurus: pengurusVal,
+              Tanggapan_Pengurus: tanggapanVal
+            })
           });
         } catch (err) {
-          console.warn("Gagal memperbarui status ke endpoint:", err);
+          console.warn("Gagal memperbarui aspirasi ke Sheets:", err);
         }
       }
     }
 
-    function renderAspirasi() {
-      const list = getAspirasi();
-      const role = getRole();
-      const container = document.getElementById("daftarAspirasi");
-      const statAspirasi = document.getElementById("statAspirasi");
-
-      if (statAspirasi) {
-        statAspirasi.textContent = `${list.length} aspirasi tercatat pada portal ini.`;
-      }
-
-      if (!container) return;
-
-      if (list.length === 0) {
-        container.innerHTML = `<p class="muted" style="margin-top:12px;">Belum ada aspirasi yang tercatat.</p>`;
-        return;
-      }
-
-      container.innerHTML = list
-        .map((item) => {
-          const statusControl =
-            role === "pengurus"
-              ? `<select class="status-select" onchange="updateStatusAspirasi(${item.id}, this.value)">
-                  <option value="Menunggu Tinjauan" ${item.status === "Menunggu Tinjauan" ? "selected" : ""}>Menunggu Tinjauan</option>
-                  <option value="Diproses" ${item.status === "Diproses" ? "selected" : ""}>Diproses</option>
-                  <option value="Selesai" ${item.status === "Selesai" ? "selected" : ""}>Selesai</option>
-                </select>`
-              : `<span class="pill pill-info" style="margin:0;">${escapeHtml(item.status)}</span>`;
-
-          return `
-            <div class="aspirasi-item">
-              <div class="aspirasi-meta">
-                <span><strong>${escapeHtml(item.nama)}</strong> (${escapeHtml(item.rumah)}) • ${escapeHtml(item.tanggal)}</span>
-                ${statusControl}
-              </div>
-              <span class="pill pill-warn" style="margin-bottom:6px;">${escapeHtml(item.kategori)}</span>
-              <p>${escapeHtml(item.pesan)}</p>
-            </div>
-          `;
-        })
-        .join("");
-    }
-
-    renderPengumuman();
-    renderPengurus();
-    updateRoleUI();
-    updateEndpointLabel();
-    renderAspirasi();
-    syncFromWebhook(false);
+    updateRoleBanner();
+    loadWebhookInput();
+    refreshAllSheets(false);
   </script>
 </body>
 </html>
