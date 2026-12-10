@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Paguyuban Warga • RT 005 / RW 011 Mulyaharja</title>
-  <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%230f294a'/%3E%3Cpath d='M32 14L14 28v22h13V37h10v13h13V28L32 14z' fill='%23ffffff'/%3E%3C/svg%3E" />
   <style>
     :root {
       --navy: #0f294a;
@@ -42,14 +41,13 @@
       width: 100%;
       max-width: 440px;
       min-height: 100vh;
-      background: var(--bg-app);
+      background-color: var(--bg-app);
       position: relative;
       display: flex;
       flex-direction: column;
       box-shadow: 0 12px 36px rgba(15, 23, 42, 0.18);
     }
 
-    /* Top App Bar */
     .app-topbar {
       background: linear-gradient(135deg, var(--navy-dark), var(--navy));
       color: #fff;
@@ -89,6 +87,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
     .topbar-title {
@@ -123,9 +122,6 @@
       font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
     }
 
     .icon-btn {
@@ -140,7 +136,6 @@
       justify-content: center;
       cursor: pointer;
       font-size: 0.9rem;
-      position: relative;
     }
 
     .icon-btn:hover {
@@ -158,7 +153,7 @@
       border-radius: 10px;
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
       z-index: 40;
-      min-width: 170px;
+      min-width: 175px;
       overflow: hidden;
     }
 
@@ -187,7 +182,6 @@
       background: #f8fafc;
     }
 
-    /* Main Content Area */
     .app-content {
       flex: 1;
       padding: 12px 12px 76px;
@@ -201,7 +195,6 @@
       display: block;
     }
 
-    /* Hero Banner Card */
     .hero-card {
       position: relative;
       border-radius: 14px;
@@ -238,7 +231,6 @@
       font-weight: 800;
       padding: 3px 8px;
       border-radius: 5px;
-      letter-spacing: 0.03em;
     }
 
     .hero-title {
@@ -253,7 +245,6 @@
       opacity: 0.92;
     }
 
-    /* Kas Summary Card */
     .kas-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -324,7 +315,6 @@
       font-size: 0.84rem;
     }
 
-    /* Inventaris Box */
     .inv-box {
       border: 2px solid var(--sky-border);
       border-radius: 10px;
@@ -362,7 +352,6 @@
       padding: 6px 8px;
     }
 
-    /* Pengumuman Section */
     .ann-header {
       display: flex;
       align-items: center;
@@ -396,7 +385,7 @@
 
     .card h3 {
       font-size: 0.92rem;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
       color: var(--navy);
     }
 
@@ -542,7 +531,6 @@
       display: block;
     }
 
-    /* Bottom Navigation Bar (6 Menus seperti Aplikasi) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -586,39 +574,33 @@
   </style>
 </head>
 <body>
-  <div class="phone-shell">
+  <div class="phone-shell" id="phoneShell">
     <header class="app-topbar">
       <div class="topbar-left">
-        <div class="topbar-avatar" id="topbarAvatar">
-          <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <rect width="64" height="64" rx="32" fill="#0f294a" />
-            <path d="M32 14L14 28v22h13V37h10v13h13V28L32 14z" fill="#ffffff" />
-          </svg>
-        </div>
+        <div class="topbar-avatar" id="topbarAvatar">RT 05</div>
         <div style="min-width:0;">
           <div class="topbar-title">Paguyuban Warga</div>
           <div class="topbar-sub" id="topbarSub">RT 005 / RW 011 Mulyaharja</div>
         </div>
       </div>
       <div class="topbar-right">
-        <button type="button" class="login-pill-btn" onclick="cycleRole()">
+        <button type="button" class="login-pill-btn" id="btnRoleCycle">
           <span>🔒</span>
           <span id="roleBtnLabel">Masuk</span>
         </button>
-        <button type="button" class="icon-btn" title="Sinkronkan Sheet" onclick="refreshAllSheets(true)">🔔</button>
-        <button type="button" class="icon-btn" title="Sorotan" onclick="switchTab('galeri')">★</button>
-        <button type="button" class="icon-btn" title="Menu Lainnya" onclick="toggleMoreMenu()">⋮</button>
+        <button type="button" class="icon-btn" id="btnSyncTop" title="Sinkronkan Sheet">🔔</button>
+        <button type="button" class="icon-btn" id="btnStarTop" title="Galeri">★</button>
+        <button type="button" class="icon-btn" id="btnMoreTop" title="Menu Lainnya">⋮</button>
       </div>
 
       <div class="more-menu" id="moreMenu">
-        <button type="button" onclick="refreshAllSheets(true); closeMoreMenu();">🔄 Sinkronkan Sheet</button>
-        <button type="button" onclick="switchTab('inventaris'); closeMoreMenu();">📦 Daftar Inventaris</button>
-        <button type="button" onclick="switchTab('koneksi'); closeMoreMenu();">🔗 Koneksi Data &amp; URL</button>
+        <button type="button" id="menuSyncBtn">🔄 Sinkronkan Sheet</button>
+        <button type="button" id="menuInvBtn">📦 Daftar Inventaris</button>
+        <button type="button" id="menuConnBtn">🔗 Koneksi Data &amp; URL</button>
       </div>
     </header>
 
     <main class="app-content">
-      <!-- BERANDA -->
       <section id="beranda" class="tab-panel active">
         <div class="hero-card">
           <img id="heroImg" src="" alt="Banner RT 005 / RW 011 Mulyaharja" style="display:none;" />
@@ -631,7 +613,7 @@
           </div>
         </div>
 
-        <div class="kas-card" onclick="switchTab('kas')">
+        <div class="kas-card" id="kasSummaryCard">
           <div class="kas-header">
             <div class="kas-left">
               <div class="rp-icon">Rp</div>
@@ -670,12 +652,11 @@
 
         <div class="ann-header">
           <div class="ann-title">📢 Pengumuman Warga RT 005</div>
-          <button type="button" class="see-all-btn" onclick="switchTab('undangan')">Lihat Semua</button>
+          <button type="button" class="see-all-btn" id="btnSeeAllUndangan">Lihat Semua</button>
         </div>
         <div id="pengumumanList"></div>
       </section>
 
-      <!-- KAS RT -->
       <section id="kas" class="tab-panel">
         <div class="card">
           <h3>Rekap Bulanan Kas RT</h3>
@@ -718,7 +699,6 @@
         </div>
       </section>
 
-      <!-- PENGURUS -->
       <section id="pengurus" class="tab-panel">
         <div class="card">
           <h3>Susunan Pengurus RT 005 / RW 011</h3>
@@ -726,7 +706,6 @@
         </div>
       </section>
 
-      <!-- UNDANGAN -->
       <section id="undangan" class="tab-panel">
         <div class="card">
           <h3>Undangan &amp; Pengumuman Warga</h3>
@@ -734,11 +713,10 @@
         </div>
       </section>
 
-      <!-- ASPIRASI -->
       <section id="aspirasi" class="tab-panel">
         <div class="card">
           <h3>Kirim Aspirasi Warga</h3>
-          <form id="aspirasiForm" onsubmit="submitAspirasi(event)">
+          <form id="aspirasiForm">
             <div class="form-group">
               <label for="aspNama">Nama</label>
               <input type="text" id="aspNama" required placeholder="Nama warga" />
@@ -771,7 +749,6 @@
         </div>
       </section>
 
-      <!-- GALERI -->
       <section id="galeri" class="tab-panel">
         <div class="card">
           <h3>Galeri Kegiatan Warga</h3>
@@ -779,7 +756,6 @@
         </div>
       </section>
 
-      <!-- INVENTARIS PENUH -->
       <section id="inventaris" class="tab-panel">
         <div class="card">
           <h3>Data Inventaris RT.005/011</h3>
@@ -798,7 +774,6 @@
         </div>
       </section>
 
-      <!-- KONEKSI DATA -->
       <section id="koneksi" class="tab-panel">
         <div class="card">
           <h3>Pengaturan Koneksi &amp; Tampilan</h3>
@@ -815,5 +790,51 @@
             <input type="url" id="bgUrl" placeholder="https://..." />
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn" onclick="saveSettings()">Simpan &amp; Tarik Data</button>
-            <button type="button" class="btn btn-outline" onclick="clearCacheAndReload()">Reset Cache</button>
+            <button type="button" class="btn" id="btnSaveSettings">Simpan &amp; Tarik Data</button>
+            <button type="button" class="btn btn-outline" id="btnResetCache">Reset Cache</button>
+          </div>
+          <div class="notice-ok" id="connNotice">Pengaturan tersimpan.</div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigasi Bawah">
+      <button type="button" class="bnav-btn active" data-tab="beranda">
+        <span class="bnav-ico">🏠</span>
+        <span>Beranda</span>
+      </button>
+      <button type="button" class="bnav-btn" data-tab="kas">
+        <span class="bnav-ico">👛</span>
+        <span>Kas RT</span>
+      </button>
+      <button type="button" class="bnav-btn" data-tab="pengurus">
+        <span class="bnav-ico">👥</span>
+        <span>Pengurus</span>
+      </button>
+      <button type="button" class="bnav-btn" data-tab="undangan">
+        <span class="bnav-ico">📅</span>
+        <span>Undangan</span>
+      </button>
+      <button type="button" class="bnav-btn" data-tab="aspirasi">
+        <span class="bnav-ico">💬</span>
+        <span>Aspirasi</span>
+      </button>
+      <button type="button" class="bnav-btn" data-tab="galeri">
+        <span class="bnav-ico">🖼️</span>
+        <span>Galeri</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const CACHE_KEY = "rt005_mobile_web_v8";
+      const WEBHOOK_KEY = "rt005_apps_script_url_v1";
+      const ICON_KEY = "rt005_custom_icon_v1";
+      const BG_KEY = "rt005_custom_bg_v1";
+      const ROLE_KEY = "rt005_user_role_v1";
+
+      const emptyData = {
+        Undangan: [],
+        Kas_RT: [],
+        Rekap_Bulanan:
