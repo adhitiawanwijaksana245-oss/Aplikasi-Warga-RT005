@@ -3,46 +3,722 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aplikasi Warga RT.005 RW.011 Mulyaharja</title>
+  <title>Portal Warga RT.005 / RW.011 Mulyaharja</title>
   <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #ccfbf1;
+      --bg: #f4f7f6;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --warning-bg: #fef3c7;
+      --warning-text: #92400e;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+    }
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      padding: 24px;
-      background: #f4f6f8;
-      color: #1f2937;
+      padding: 0;
     }
-    .card {
-      max-width: 720px;
-      margin: 40px auto;
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 28px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
     }
-    h1 {
-      margin-top: 0;
-      font-size: 1.5rem;
-      color: #0f766e;
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 20px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
     }
+
+    .header-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
     .badge {
       display: inline-block;
-      background: #ccfbf1;
-      color: #0f766e;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
       padding: 4px 10px;
       border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+
+    .role-switch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 10px;
+      border-radius: 10px;
       font-size: 0.85rem;
+    }
+
+    .role-switch select {
+      border: none;
+      border-radius: 6px;
+      padding: 5px 8px;
       font-weight: 600;
-      margin-bottom: 12px;
+      color: var(--text);
+      background: #fff;
+      cursor: pointer;
+    }
+
+    nav {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 78px;
+      z-index: 15;
+    }
+
+    .nav-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .nav-btn:hover {
+      color: var(--primary);
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    main {
+      max-width: 1020px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+
+    section.tab-panel {
+      display: none;
+    }
+
+    section.tab-panel.active {
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-soft);
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .pill-info {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .pill-warn {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+    }
+
+    .pill-ok {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+    }
+
+    .aspirasi-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #fafcfc;
+    }
+
+    .aspirasi-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .status-select {
+      width: auto;
+      padding: 4px 8px;
+      font-size: 0.8rem;
+      border-radius: 6px;
+    }
+
+    .alert-box {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .alert-box.show {
+      display: block;
+    }
+
+    .alert-success {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 24px 16px 36px;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <span class="badge">Versi Web Aktif</span>
-    <h1>Portal Warga RT.005 / RW.011 Mulyaharja</h1>
-    <p>Halaman web awal sudah aktif dan terhubung ke repositori <strong>Aplikasi-Warga-RT005</strong>.</p>
-    <p>Silakan lanjutkan pengembangan fitur (seperti aspirasi warga, informasi pengurus, atau koneksi data) sesuai kebutuhan Anda.</p>
-  </div>
+  <header>
+    <div class="header-inner">
+      <div>
+        <span class="badge">Versi Web Aktif • RT.005 / RW.011 Mulyaharja</span>
+        <h1>Portal Warga RT.005 / RW.011 Mulyaharja</h1>
+        <p>Informasi lingkungan, pengumuman, aspirasi warga, dan layanan pengurus</p>
+      </div>
+      <div class="role-switch">
+        <label for="roleSelect" style="margin:0;color:#fff;">Mode:</label>
+        <select id="roleSelect" onchange="changeRole()">
+          <option value="warga">Warga</option>
+          <option value="pengurus">Pengurus</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <nav aria-label="Menu Utama">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-tab="beranda" onclick="switchTab('beranda')">Beranda</button>
+      <button class="nav-btn" data-tab="pengumuman" onclick="switchTab('pengumuman')">Pengumuman</button>
+      <button class="nav-btn" data-tab="aspirasi" onclick="switchTab('aspirasi')">Aspirasi Warga</button>
+      <button class="nav-btn" data-tab="pengurus" onclick="switchTab('pengurus')">Info Pengurus</button>
+      <button class="nav-btn" data-tab="koneksi" onclick="switchTab('koneksi')">Koneksi Data</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- BERANDA -->
+    <section id="beranda" class="tab-panel active">
+      <div class="card">
+        <span class="pill pill-ok">Layanan Web Terhubung</span>
+        <h2>Selamat Datang di Portal Digital RT.005 / RW.011 Mulyaharja</h2>
+        <p class="muted">
+          Halaman ini memudahkan warga mengakses pengumuman terbaru, menyampaikan aspirasi atau laporan lingkungan,
+          serta melihat informasi pengurus RT/RW secara cepat melalui peramban.
+        </p>
+        <div class="quick-actions">
+          <button class="btn" onclick="switchTab('aspirasi')">Kirim Aspirasi / Laporan</button>
+          <button class="btn btn-outline" onclick="switchTab('pengumuman')">Lihat Pengumuman</button>
+          <button class="btn btn-outline" onclick="switchTab('pengurus')">Kontak Pengurus</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Pengumuman Aktif</h3>
+          <p class="muted" id="statPengumuman">2 informasi terbaru untuk warga lingkungan.</p>
+        </div>
+        <div class="card">
+          <h3>Aspirasi Tercatat</h3>
+          <p class="muted" id="statAspirasi">Memuat data aspirasi...</p>
+        </div>
+        <div class="card">
+          <h3>Peran Aktif</h3>
+          <p class="muted" id="statRole">Mode Warga — lihat informasi & kirim aspirasi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENGUMUMAN -->
+    <section id="pengumuman" class="tab-panel">
+      <div class="card">
+        <h2>Pengumuman & Agenda Lingkungan</h2>
+        <p class="muted">Informasi resmi dan jadwal kegiatan warga RT.005 / RW.011 Mulyaharja.</p>
+      </div>
+
+      <div class="grid-2" id="daftarPengumuman">
+        <div class="card">
+          <span class="pill pill-info">Kegiatan Warga</span>
+          <h3>Kerja Bakti & Kebersihan Lingkungan</h3>
+          <p class="muted" style="margin-bottom:8px;">Jadwal: Minggu pagi, pukul 07.00 WIB • Titik kumpul: Pos RT.005</p>
+          <p>Diharapkan perwakilan tiap rumah dapat berpartisipasi membersihkan saluran air dan area fasilitas umum sekitar lingkungan.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-warn">Administrasi & Informasi</span>
+          <h3>Pembaruan Data & Layanan Warga</h3>
+          <p class="muted" style="margin-bottom:8px;">Status: Berjalan</p>
+          <p>Warga dapat menyampaikan usulan perbaikan fasilitas, keamanan, atau pertanyaan administrasi melalui menu <strong>Aspirasi Warga</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASPIRASI WARGA -->
+    <section id="aspirasi" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Formulir Aspirasi / Laporan Warga</h2>
+          <p class="muted" style="margin-bottom:14px;">
+            Sampaikan masukan, usulan, atau laporan kondisi lingkungan secara jelas.
+          </p>
+          <form id="aspirasiForm" onsubmit="submitAspirasi(event)">
+            <div class="form-group">
+              <label for="namaWarga">Nama Warga</label>
+              <input type="text" id="namaWarga" required placeholder="Contoh: Budi Santoso" />
+            </div>
+            <div class="form-group">
+              <label for="blokRumah">Blok / No. Rumah</label>
+              <input type="text" id="blokRumah" required placeholder="Contoh: Blok B No. 12" />
+            </div>
+            <div class="form-group">
+              <label for="kategoriAspirasi">Kategori</label>
+              <select id="kategoriAspirasi">
+                <option value="Fasilitas & Infrastruktur">Fasilitas & Infrastruktur</option>
+                <option value="Kebersihan & Lingkungan">Kebersihan & Lingkungan</option>
+                <option value="Keamanan & Ketertiban">Keamanan & Ketertiban</option>
+                <option value="Kegiatan & Sosial">Kegiatan & Sosial</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pesanAspirasi">Isi Aspirasi / Pesan</label>
+              <textarea id="pesanAspirasi" rows="4" required placeholder="Tuliskan detail aspirasi atau laporan Anda..."></textarea>
+            </div>
+            <button type="submit" class="btn">Kirim Aspirasi</button>
+            <div id="formAlert" class="alert-box alert-success">
+              Aspirasi berhasil dicatat pada daftar di samping.
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Daftar Aspirasi Masuk</h2>
+          <p class="muted">
+            Tersimpan di peramban perangkat ini (<code id="endpointLabel">Mode Lokal</code>).
+          </p>
+          <div id="daftarAspirasi"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFO PENGURUS -->
+    <section id="pengurus" class="tab-panel">
+      <div class="card">
+        <h2>Informasi Pengurus RT.005 / RW.011 Mulyaharja</h2>
+        <p class="muted">Susunan koordinasi dan layanan informasi warga.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="pill pill-info">Ketua RT</span>
+          <h3>Pengurus RT.005</h3>
+          <p class="muted">Koordinasi kebijakan lingkungan, administrasi warga, dan musyawarah RT.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-info">Sekretaris & Bendahara</span>
+          <h3>Administrasi & Kas</h3>
+          <p class="muted">Pendataan warga, rekapitulasi kegiatan, serta transparansi kas/iuran lingkungan.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-info">Seksi Keamanan & Lingkungan</span>
+          <h3>Keamanan & Kebersihan</h3>
+          <p class="muted">Pemantauan ronda/keamanan lingkungan, kerja bakti, dan penanganan fasilitas umum.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONEKSI DATA -->
+    <section id="koneksi" class="tab-panel">
+      <div class="card">
+        <h2>Pengaturan Koneksi Data (Opsional)</h2>
+        <p class="muted" style="margin-bottom:14px;">
+          Secara bawaan, aspirasi disimpan di <code>localStorage</code> browser agar halaman langsung berfungsi tanpa konfigurasi tambahan.
+          Jika Anda memiliki URL <strong>Google Apps Script Web App</strong> atau *webhook* <em>spreadsheet</em>, masukkan di bawah ini agar kiriman aspirasi juga dikirim ke sumber data eksternal.
+        </p>
+        <div class="form-group">
+          <label for="webhookUrl">URL Endpoint / Google Apps Script (Opsional)</label>
+          <input type="url" id="webhookUrl" placeholder="https://script.google.com/macros/s/..." />
+        </div>
+        <div class="quick-actions">
+          <button type="button" class="btn" onclick="saveWebhook()">Simpan Koneksi</button>
+          <button type="button" class="btn btn-outline" onclick="clearWebhook()">Gunakan Mode Lokal Saja</button>
+        </div>
+        <div id="koneksiAlert" class="alert-box alert-success">
+          Pengaturan koneksi data telah diperbarui.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Portal Warga RT.005 / RW.011 • Kelurahan Mulyaharja, Kecamatan Bogor Selatan, Kota Bogor
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "rt005_aspirasi_v1";
+    const WEBHOOK_KEY = "rt005_webhook_url_v1";
+    const ROLE_KEY = "rt005_role_v1";
+
+    const defaultAspirasi = [
+      {
+        id: 1,
+        nama: "Warga RT.005",
+        rumah: "Jl. Mulyaharja",
+        kategori: "Kebersihan & Lingkungan",
+        pesan: "Contoh aspirasi: Usulan penjadwalan pembersihan saluran air menjelang musim hujan.",
+        tanggal: "Terdaftar",
+        status: "Menunggu Tinjauan"
+      }
+    ];
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-panel").forEach((el) => el.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach((btn) => btn.classList.remove("active"));
+
+      const targetPanel = document.getElementById(tabId);
+      const targetBtn = document.querySelector(`.nav-btn[data-tab="${tabId}"]`);
+      if (targetPanel) targetPanel.classList.add("active");
+      if (targetBtn) targetBtn.classList.add("active");
+    }
+
+    function getAspirasi() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultAspirasi));
+          return defaultAspirasi;
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return defaultAspirasi;
+      }
+    }
+
+    function saveAspirasi(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      renderAspirasi();
+    }
+
+    function getRole() {
+      return localStorage.getItem(ROLE_KEY) || "warga";
+    }
+
+    function changeRole() {
+      const role = document.getElementById("roleSelect").value;
+      localStorage.setItem(ROLE_KEY, role);
+      updateRoleUI();
+      renderAspirasi();
+    }
+
+    function updateRoleUI() {
+      const role = getRole();
+      const selectEl = document.getElementById("roleSelect");
+      if (selectEl) selectEl.value = role;
+
+      const statRole = document.getElementById("statRole");
+      if (statRole) {
+        statRole.textContent =
+          role === "pengurus"
+            ? "Mode Pengurus — dapat memperbarui status aspirasi yang masuk."
+            : "Mode Warga — lihat informasi & kirim aspirasi.";
+      }
+    }
+
+    function updateEndpointLabel() {
+      const url = localStorage.getItem(WEBHOOK_KEY) || "";
+      const label = document.getElementById("endpointLabel");
+      const input = document.getElementById("webhookUrl");
+      if (input) input.value = url;
+      if (label) {
+        label.textContent = url ? "Terhubung ke Endpoint Eksternal" : "Mode Lokal";
+      }
+    }
+
+    function saveWebhook() {
+      const url = document.getElementById("webhookUrl").value.trim();
+      if (url) {
+        localStorage.setItem(WEBHOOK_KEY, url);
+      } else {
+        localStorage.removeItem(WEBHOOK_KEY);
+      }
+      updateEndpointLabel();
+      const box = document.getElementById("koneksiAlert");
+      box.classList.add("show");
+      setTimeout(() => box.classList.remove("show"), 3000);
+    }
+
+    function clearWebhook() {
+      localStorage.removeItem(WEBHOOK_KEY);
+      updateEndpointLabel();
+      const box = document.getElementById("koneksiAlert");
+      box.classList.add("show");
+      setTimeout(() => box.classList.remove("show"), 3000);
+    }
+
+    async function submitAspirasi(event) {
+      event.preventDefault();
+      const nama = document.getElementById("namaWarga").value.trim();
+      const rumah = document.getElementById("blokRumah").value.trim();
+      const kategori = document.getElementById("kategoriAspirasi").value;
+      const pesan = document.getElementById("pesanAspirasi").value.trim();
+
+      if (!nama || !rumah || !pesan) return;
+
+      const item = {
+        id: Date.now(),
+        nama,
+        rumah,
+        kategori,
+        pesan,
+        tanggal: new Date().toLocaleDateString("id-ID", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric"
+        }),
+        status: "Menunggu Tinjauan"
+      };
+
+      const current = getAspirasi();
+      current.unshift(item);
+      saveAspirasi(current);
+
+      const webhookUrl = localStorage.getItem(WEBHOOK_KEY);
+      if (webhookUrl) {
+        try {
+          await fetch(webhookUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(item)
+          });
+        } catch (err) {
+          console.warn("Gagal mengirim ke endpoint eksternal:", err);
+        }
+      }
+
+      document.getElementById("aspirasiForm").reset();
+      const alertBox = document.getElementById("formAlert");
+      alertBox.classList.add("show");
+      setTimeout(() => alertBox.classList.remove("show"), 3000);
+    }
+
+    function updateStatusAspirasi(id, newStatus) {
+      const list = getAspirasi().map((item) =>
+        item.id === id ? { ...item, status: newStatus } : item
+      );
+      saveAspirasi(list);
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function renderAspirasi() {
+      const list = getAspirasi();
+      const role = getRole();
+      const container = document.getElementById("daftarAspirasi");
+      const statAspirasi = document.getElementById("statAspirasi");
+
+      if (statAspirasi) {
+        statAspirasi.textContent = `${list.length} aspirasi tercatat pada portal ini.`;
+      }
+
+      if (!container) return;
+
+      if (list.length === 0) {
+        container.innerHTML = `<p class="muted" style="margin-top:12px;">Belum ada aspirasi yang tercatat.</p>`;
+        return;
+      }
+
+      container.innerHTML = list
+        .map((item) => {
+          const statusControl =
+            role === "pengurus"
+              ? `<select class="status-select" onchange="updateStatusAspirasi(${item.id}, this.value)">
+                  <option value="Menunggu Tinjauan" ${item.status === "Menunggu Tinjauan" ? "selected" : ""}>Menunggu Tinjauan</option>
+                  <option value="Diproses" ${item.status === "Diproses" ? "selected" : ""}>Diproses</option>
+                  <option value="Selesai" ${item.status === "Selesai" ? "selected" : ""}>Selesai</option>
+                </select>`
+              : `<span class="pill pill-info" style="margin:0;">${escapeHtml(item.status)}</span>`;
+
+          return `
+            <div class="aspirasi-item">
+              <div class="aspirasi-meta">
+                <span><strong>${escapeHtml(item.nama)}</strong> (${escapeHtml(item.rumah)}) • ${escapeHtml(item.tanggal)}</span>
+                ${statusControl}
+              </div>
+              <span class="pill pill-warn" style="margin-bottom:6px;">${escapeHtml(item.kategori)}</span>
+              <p>${escapeHtml(item.pesan)}</p>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    updateRoleUI();
+    updateEndpointLabel();
+    renderAspirasi();
+  </script>
 </body>
 </html>
