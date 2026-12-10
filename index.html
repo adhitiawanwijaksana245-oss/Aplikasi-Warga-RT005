@@ -212,6 +212,11 @@
       background: var(--primary-dark);
     }
 
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.84rem;
+    }
+
     .btn-outline {
       background: #fff;
       color: var(--primary);
@@ -276,6 +281,15 @@
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+    }
+
+    .aspirasi-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
     }
 
     .aspirasi-item {
@@ -376,7 +390,7 @@
       <div class="grid-3">
         <div class="card">
           <h3>Pengumuman Aktif</h3>
-          <p class="muted" id="statPengumuman">2 informasi terbaru untuk warga lingkungan.</p>
+          <p class="muted" id="statPengumuman">Memuat pengumuman...</p>
         </div>
         <div class="card">
           <h3>Aspirasi Tercatat</h3>
@@ -395,21 +409,7 @@
         <h2>Pengumuman & Agenda Lingkungan</h2>
         <p class="muted">Informasi resmi dan jadwal kegiatan warga RT.005 / RW.011 Mulyaharja.</p>
       </div>
-
-      <div class="grid-2" id="daftarPengumuman">
-        <div class="card">
-          <span class="pill pill-info">Kegiatan Warga</span>
-          <h3>Kerja Bakti & Kebersihan Lingkungan</h3>
-          <p class="muted" style="margin-bottom:8px;">Jadwal: Minggu pagi, pukul 07.00 WIB • Titik kumpul: Pos RT.005</p>
-          <p>Diharapkan perwakilan tiap rumah dapat berpartisipasi membersihkan saluran air dan area fasilitas umum sekitar lingkungan.</p>
-        </div>
-        <div class="card">
-          <span class="pill pill-warn">Administrasi & Informasi</span>
-          <h3>Pembaruan Data & Layanan Warga</h3>
-          <p class="muted" style="margin-bottom:8px;">Status: Berjalan</p>
-          <p>Warga dapat menyampaikan usulan perbaikan fasilitas, keamanan, atau pertanyaan administrasi melalui menu <strong>Aspirasi Warga</strong>.</p>
-        </div>
-      </div>
+      <div class="grid-2" id="daftarPengumuman"></div>
     </section>
 
     <!-- ASPIRASI WARGA -->
@@ -445,15 +445,20 @@
             </div>
             <button type="submit" class="btn">Kirim Aspirasi</button>
             <div id="formAlert" class="alert-box alert-success">
-              Aspirasi berhasil dicatat pada daftar di samping.
+              Aspirasi berhasil dicatat.
             </div>
           </form>
         </div>
 
         <div class="card">
-          <h2>Daftar Aspirasi Masuk</h2>
+          <div class="aspirasi-header">
+            <h2 style="margin:0;">Daftar Aspirasi Masuk</h2>
+            <button type="button" class="btn btn-outline btn-sm" onclick="syncFromWebhook(true)">
+              Muat Ulang Data
+            </button>
+          </div>
           <p class="muted">
-            Tersimpan di peramban perangkat ini (<code id="endpointLabel">Mode Lokal</code>).
+            Sumber data: <code id="endpointLabel">Mode Lokal (localStorage)</code>
           </p>
           <div id="daftarAspirasi"></div>
         </div>
@@ -464,42 +469,24 @@
     <section id="pengurus" class="tab-panel">
       <div class="card">
         <h2>Informasi Pengurus RT.005 / RW.011 Mulyaharja</h2>
-        <p class="muted">Susunan koordinasi dan layanan informasi warga.</p>
+        <p class="muted">Susunan koordinasi dan layanan informasi warga lingkungan.</p>
       </div>
-
-      <div class="grid-3">
-        <div class="card">
-          <span class="pill pill-info">Ketua RT</span>
-          <h3>Pengurus RT.005</h3>
-          <p class="muted">Koordinasi kebijakan lingkungan, administrasi warga, dan musyawarah RT.</p>
-        </div>
-        <div class="card">
-          <span class="pill pill-info">Sekretaris & Bendahara</span>
-          <h3>Administrasi & Kas</h3>
-          <p class="muted">Pendataan warga, rekapitulasi kegiatan, serta transparansi kas/iuran lingkungan.</p>
-        </div>
-        <div class="card">
-          <span class="pill pill-info">Seksi Keamanan & Lingkungan</span>
-          <h3>Keamanan & Kebersihan</h3>
-          <p class="muted">Pemantauan ronda/keamanan lingkungan, kerja bakti, dan penanganan fasilitas umum.</p>
-        </div>
-      </div>
+      <div class="grid-3" id="daftarPengurus"></div>
     </section>
 
     <!-- KONEKSI DATA -->
     <section id="koneksi" class="tab-panel">
       <div class="card">
-        <h2>Pengaturan Koneksi Data (Opsional)</h2>
+        <h2>Pengaturan Koneksi Data (Google Sheets / Apps Script)</h2>
         <p class="muted" style="margin-bottom:14px;">
-          Secara bawaan, aspirasi disimpan di <code>localStorage</code> browser agar halaman langsung berfungsi tanpa konfigurasi tambahan.
-          Jika Anda memiliki URL <strong>Google Apps Script Web App</strong> atau *webhook* <em>spreadsheet</em>, masukkan di bawah ini agar kiriman aspirasi juga dikirim ke sumber data eksternal.
+          Secara bawaan, aspirasi disimpan di <code>localStorage</code> peramban. Jika URL <strong>Google Apps Script Web App</strong> diisi, aspirasi baru dan pembaruan status akan dikirim serta ditarik dari Google Sheets.
         </p>
         <div class="form-group">
-          <label for="webhookUrl">URL Endpoint / Google Apps Script (Opsional)</label>
-          <input type="url" id="webhookUrl" placeholder="https://script.google.com/macros/s/..." />
+          <label for="webhookUrl">URL Web App Google Apps Script</label>
+          <input type="url" id="webhookUrl" placeholder="https://script.google.com/macros/s/.../exec" />
         </div>
         <div class="quick-actions">
-          <button type="button" class="btn" onclick="saveWebhook()">Simpan Koneksi</button>
+          <button type="button" class="btn" onclick="saveWebhook()">Simpan & Sinkronkan</button>
           <button type="button" class="btn btn-outline" onclick="clearWebhook()">Gunakan Mode Lokal Saja</button>
         </div>
         <div id="koneksiAlert" class="alert-box alert-success">
@@ -518,6 +505,46 @@
     const WEBHOOK_KEY = "rt005_webhook_url_v1";
     const ROLE_KEY = "rt005_role_v1";
 
+    // Edit daftar pengumuman di bawah ini sesuai kebutuhan RT.005 / RW.011
+    const DATA_PENGUMUMAN = [
+      {
+        badge: "Kegiatan Warga",
+        badgeClass: "pill-info",
+        judul: "Kerja Bakti & Kebersihan Lingkungan",
+        meta: "Jadwal: Minggu pagi, pukul 07.00 WIB • Titik kumpul: Pos RT.005",
+        isi: "Diharapkan perwakilan tiap rumah dapat berpartisipasi membersihkan saluran air dan area fasilitas umum sekitar RT.005 / RW.011 Mulyaharja."
+      },
+      {
+        badge: "Administrasi & Informasi",
+        badgeClass: "pill-warn",
+        judul: "Pelayanan Aspirasi & Pendataan Warga",
+        meta: "Status: Aktif • Layanan: Setiap hari melalui portal & pengurus RT",
+        isi: "Warga dapat menyampaikan usulan perbaikan fasilitas, keamanan, atau laporan lingkungan melalui menu Aspirasi Warga."
+      }
+    ];
+
+    // Edit susunan pengurus di bawah ini sesuai nama & layanan aktual
+    const DATA_PENGURUS = [
+      {
+        jabatan: "Ketua RT.005",
+        nama: "Pengurus RT.005 / RW.011",
+        deskripsi: "Koordinasi program kerja lingkungan, musyawarah warga, dan pelayanan administrasi RT.",
+        kontak: "Layanan: Pos RT.005 / Musyawarah Rutin"
+      },
+      {
+        jabatan: "Sekretaris & Bendahara",
+        nama: "Administrasi & Kas RT.005",
+        deskripsi: "Pendataan warga, surat-menyurat lingkungan, serta pencatatan kas dan iuran warga.",
+        kontak: "Layanan: Koordinasi Administrasi Warga"
+      },
+      {
+        jabatan: "Keamanan & Lingkungan",
+        nama: "Seksi Keamanan & Kebersihan",
+        deskripsi: "Pemeliharaan kebersihan lingkungan, jadwal kerja bakti, dan koordinasi keamanan wilayah.",
+        kontak: "Layanan: Pemantauan Wilayah RT.005"
+      }
+    ];
+
     const defaultAspirasi = [
       {
         id: 1,
@@ -526,9 +553,16 @@
         kategori: "Kebersihan & Lingkungan",
         pesan: "Contoh aspirasi: Usulan penjadwalan pembersihan saluran air menjelang musim hujan.",
         tanggal: "Terdaftar",
-        status: "Menunggu Tinjauan"
+        status: "Menunggu Tinjauan",
+        tanggapan: ""
       }
     ];
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text == null ? "" : String(text);
+      return div.innerHTML;
+    }
 
     function switchTab(tabId) {
       document.querySelectorAll(".tab-panel").forEach((el) => el.classList.remove("active"));
@@ -538,6 +572,42 @@
       const targetBtn = document.querySelector(`.nav-btn[data-tab="${tabId}"]`);
       if (targetPanel) targetPanel.classList.add("active");
       if (targetBtn) targetBtn.classList.add("active");
+    }
+
+    function renderPengumuman() {
+      const container = document.getElementById("daftarPengumuman");
+      const statEl = document.getElementById("statPengumuman");
+      if (statEl) {
+        statEl.textContent = `${DATA_PENGUMUMAN.length} informasi aktif untuk warga RT.005 / RW.011.`;
+      }
+      if (!container) return;
+
+      container.innerHTML = DATA_PENGUMUMAN.map(
+        (item) => `
+          <div class="card">
+            <span class="pill ${escapeHtml(item.badgeClass)}">${escapeHtml(item.badge)}</span>
+            <h3>${escapeHtml(item.judul)}</h3>
+            <p class="muted" style="margin-bottom:8px;">${escapeHtml(item.meta)}</p>
+            <p>${escapeHtml(item.isi)}</p>
+          </div>
+        `
+      ).join("");
+    }
+
+    function renderPengurus() {
+      const container = document.getElementById("daftarPengurus");
+      if (!container) return;
+
+      container.innerHTML = DATA_PENGURUS.map(
+        (p) => `
+          <div class="card">
+            <span class="pill pill-info">${escapeHtml(p.jabatan)}</span>
+            <h3>${escapeHtml(p.nama)}</h3>
+            <p class="muted" style="margin-bottom:8px;">${escapeHtml(p.deskripsi)}</p>
+            <p style="font-size:0.86rem;"><strong>${escapeHtml(p.kontak)}</strong></p>
+          </div>
+        `
+      ).join("");
     }
 
     function getAspirasi() {
@@ -589,11 +659,11 @@
       const input = document.getElementById("webhookUrl");
       if (input) input.value = url;
       if (label) {
-        label.textContent = url ? "Terhubung ke Endpoint Eksternal" : "Mode Lokal";
+        label.textContent = url ? "Terhubung ke Google Apps Script / Sheets" : "Mode Lokal (localStorage)";
       }
     }
 
-    function saveWebhook() {
+    async function saveWebhook() {
       const url = document.getElementById("webhookUrl").value.trim();
       if (url) {
         localStorage.setItem(WEBHOOK_KEY, url);
@@ -601,6 +671,11 @@
         localStorage.removeItem(WEBHOOK_KEY);
       }
       updateEndpointLabel();
+
+      if (url) {
+        await syncFromWebhook(false);
+      }
+
       const box = document.getElementById("koneksiAlert");
       box.classList.add("show");
       setTimeout(() => box.classList.remove("show"), 3000);
@@ -612,6 +687,40 @@
       const box = document.getElementById("koneksiAlert");
       box.classList.add("show");
       setTimeout(() => box.classList.remove("show"), 3000);
+    }
+
+    async function syncFromWebhook(showFeedback) {
+      const webhookUrl = localStorage.getItem(WEBHOOK_KEY);
+      if (!webhookUrl) {
+        renderAspirasi();
+        return;
+      }
+
+      try {
+        const res = await fetch(webhookUrl, { method: "GET" });
+        const json = await res.json();
+        if (json && json.ok && Array.isArray(json.data) && json.data.length > 0) {
+          const normalized = json.data.map((row, idx) => ({
+            id: row.id || Date.now() + idx,
+            nama: row.nama || "Warga",
+            rumah: row.rumah || "-",
+            kategori: row.kategori || "Lainnya",
+            pesan: row.pesan || "",
+            tanggal: row.tanggal || "-",
+            status: row.status || "Menunggu Tinjauan",
+            tanggapan: row.tanggapan || ""
+          }));
+          saveAspirasi(normalized);
+          if (showFeedback) {
+            const box = document.getElementById("formAlert");
+            box.textContent = "Data aspirasi berhasil dimuat ulang dari Google Sheets.";
+            box.classList.add("show");
+            setTimeout(() => box.classList.remove("show"), 2500);
+          }
+        }
+      } catch (err) {
+        console.warn("Sinkronisasi GET gagal, memakai data lokal:", err);
+      }
     }
 
     async function submitAspirasi(event) {
@@ -634,7 +743,8 @@
           month: "short",
           year: "numeric"
         }),
-        status: "Menunggu Tinjauan"
+        status: "Menunggu Tinjauan",
+        tanggapan: ""
       };
 
       const current = getAspirasi();
@@ -648,7 +758,7 @@
             method: "POST",
             mode: "no-cors",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(item)
+            body: JSON.stringify({ action: "create", ...item })
           });
         } catch (err) {
           console.warn("Gagal mengirim ke endpoint eksternal:", err);
@@ -657,21 +767,32 @@
 
       document.getElementById("aspirasiForm").reset();
       const alertBox = document.getElementById("formAlert");
+      alertBox.textContent = webhookUrl
+        ? "Aspirasi dicatat di portal dan dikirim ke Google Sheets."
+        : "Aspirasi berhasil dicatat pada daftar di samping.";
       alertBox.classList.add("show");
       setTimeout(() => alertBox.classList.remove("show"), 3000);
     }
 
-    function updateStatusAspirasi(id, newStatus) {
+    async function updateStatusAspirasi(id, newStatus) {
       const list = getAspirasi().map((item) =>
         item.id === id ? { ...item, status: newStatus } : item
       );
       saveAspirasi(list);
-    }
 
-    function escapeHtml(text) {
-      const div = document.createElement("div");
-      div.textContent = text;
-      return div.innerHTML;
+      const webhookUrl = localStorage.getItem(WEBHOOK_KEY);
+      if (webhookUrl) {
+        try {
+          await fetch(webhookUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "updateStatus", id, status: newStatus })
+          });
+        } catch (err) {
+          console.warn("Gagal memperbarui status ke endpoint:", err);
+        }
+      }
     }
 
     function renderAspirasi() {
@@ -716,9 +837,12 @@
         .join("");
     }
 
+    renderPengumuman();
+    renderPengurus();
     updateRoleUI();
     updateEndpointLabel();
     renderAspirasi();
+    syncFromWebhook(false);
   </script>
 </body>
 </html>
