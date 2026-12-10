@@ -273,7 +273,7 @@
 
   <script>
     const DEFAULT_CONFIG = {
-      webhookUrl: "GANTI_DENGAN_URL_WEB_APP_EXEC_ANDA",
+      webhookUrl: "GANTI_DENhttps://script.google.com/macros/s/AKfycbzqS4EOr-uYsLFuPYaUHA_i-Zqx_k6o4iYZ-U2kNEw9WA6agc3insTqSDPj9mvSw7FFJw/execGAN_URL_WEB_APP_EXEC_ANDA",
       bgUrl: "https://drive.google.com/thumbnail?id=1sia6aHRCpUbJY21E1FP2K5k0nC_a8AoN&sz=w1000"
     };
 
@@ -291,7 +291,8 @@
         return { ...DEFAULT_CONFIG };
       }
     }
-        function saveConfig(nextCfg) {
+
+    function saveConfig(nextCfg) {
       config = {
         webhookUrl: (nextCfg.webhookUrl || "").trim(),
         bgUrl: (nextCfg.bgUrl || "").trim()
@@ -462,7 +463,8 @@
         `;
       }).join("");
     }
-        function renderUndangan(rows) {
+
+    function renderUndangan(rows) {
       const container = document.getElementById("undanganList");
       if (!Array.isArray(rows) || rows.length === 0) {
         container.innerHTML = `<div class="empty-box">Belum ada undangan atau pengumuman.</div>`;
@@ -596,4 +598,4 @@
     fetchAllData();
   </script>
 </body>
-</html>
+</html>f
