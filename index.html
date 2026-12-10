@@ -291,8 +291,7 @@
         return { ...DEFAULT_CONFIG };
       }
     }
-
-    function saveConfig(nextCfg) {
+        function saveConfig(nextCfg) {
       config = {
         webhookUrl: (nextCfg.webhookUrl || "").trim(),
         bgUrl: (nextCfg.bgUrl || "").trim()
@@ -463,8 +462,7 @@
         `;
       }).join("");
     }
-
-    function renderUndangan(rows) {
+        function renderUndangan(rows) {
       const container = document.getElementById("undanganList");
       if (!Array.isArray(rows) || rows.length === 0) {
         container.innerHTML = `<div class="empty-box">Belum ada undangan atau pengumuman.</div>`;
