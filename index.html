@@ -100,7 +100,7 @@
 
     .topbar-sub {
       font-size: 0.7rem;
-      opacity: 0.85;
+      opacity: 0.88;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -184,7 +184,7 @@
 
     .app-content {
       flex: 1;
-      padding: 12px 12px 82px;
+      padding: 12px 12px 84px;
     }
 
     .tab-panel {
@@ -199,11 +199,17 @@
       position: relative;
       border-radius: 14px;
       overflow: hidden;
-      min-height: 190px;
-      background: linear-gradient(135deg, #1e293b, #475569);
+      min-height: 195px;
+      background: linear-gradient(135deg, #0f294a, #1e3a8a);
       color: #fff;
       margin-bottom: 12px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+
+    .hero-card:active {
+      transform: scale(0.985);
     }
 
     .hero-card img {
@@ -216,7 +222,7 @@
     .hero-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(15, 23, 42, 0.88) 10%, rgba(15, 23, 42, 0.25) 65%, rgba(15, 23, 42, 0.08));
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 12%, rgba(15, 23, 42, 0.35) 65%, rgba(15, 23, 42, 0.12));
       padding: 12px 14px;
       display: flex;
       flex-direction: column;
@@ -314,8 +320,7 @@
       font-weight: 700;
       font-size: 0.84rem;
     }
-
-    .inv-box {
+        .inv-box {
       border: 2px solid var(--sky-border);
       border-radius: 10px;
       padding: 10px;
@@ -373,6 +378,7 @@
       font-weight: 700;
       cursor: pointer;
     }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -421,36 +427,133 @@
       margin-bottom: 4px;
     }
 
+    /* Gaya Foto Ala Aplikasi Android */
     .photo-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      gap: 10px;
       margin-top: 8px;
     }
 
-    .photo-item {
-      border: 1px solid var(--border);
-      border-radius: 8px;
+    .android-photo-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
       overflow: hidden;
-      background: #f8fafc;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      cursor: pointer;
     }
 
-    .photo-item img {
+    .android-photo-card:active {
+      transform: scale(0.97);
+    }
+
+    .android-photo-frame {
       width: 100%;
-      height: 110px;
+      aspect-ratio: 4 / 3;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .android-photo-frame img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .photo-item a {
-      display: block;
-      padding: 4px 6px;
+    .android-photo-body {
+      padding: 8px 10px;
+    }
+
+    .android-photo-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .android-photo-sub {
       font-size: 0.68rem;
-      font-weight: 600;
-      color: var(--navy);
-      text-decoration: none;
-      text-align: center;
-      background: #fff;
+      color: #64748b;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .attach-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-top: 8px;
+      display: block;
+      cursor: pointer;
+      border: 1px solid #e2e8f0;
+      transition: transform 0.14s ease;
+    }
+
+    .attach-thumb:active {
+      transform: scale(0.98);
+    }
+
+    /* Modal Lightbox ala Android */
+    .photo-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.9);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .photo-lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-box {
+      width: 100%;
+      max-width: 420px;
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .lightbox-box img {
+      width: 100%;
+      max-height: 65vh;
+      object-fit: contain;
+      background: #020617;
+      display: block;
+    }
+
+    .lightbox-footer {
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lightbox-close {
+      background: var(--amber);
+      color: #0f172a;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
     .form-group {
@@ -560,8 +663,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-
-    .bnav-btn span.bnav-ico {
+        .bnav-btn span.bnav-ico {
       font-size: 1rem;
       line-height: 1;
     }
@@ -601,8 +703,8 @@
 
     <main class="app-content">
       <section id="beranda" class="tab-panel active">
-        <div class="hero-card">
-          <img id="heroImg" src="" alt="Banner RT 005 / RW 011 Mulyaharja" style="display:none;" />
+        <div class="hero-card" id="heroCard">
+          <img id="heroImg" src="" alt="Banner RT 005 / RW 011 Mulyaharja" />
           <div class="hero-scrim">
             <span class="hero-badge">RT 005 / RW 011 MULYAHARJA</span>
             <div>
@@ -796,7 +898,8 @@
         </div>
       </section>
     </main>
-        <nav class="bottom-nav" aria-label="Navigasi Bawah">
+
+    <nav class="bottom-nav" aria-label="Navigasi Bawah">
       <button type="button" class="bnav-btn active" data-tab="beranda">
         <span class="bnav-ico">🏠</span>
         <span>Beranda</span>
@@ -818,453 +921,3 @@
         <span>Aspirasi</span>
       </button>
       <button type="button" class="bnav-btn" data-tab="galeri">
-        <span class="bnav-ico">🖼️</span>
-        <span>Galeri</span>
-      </button>
-    </nav>
-  </div>
-
-  <script>
-    (function () {
-      // ============================================================
-      // 1. ISI KONFIGURASI DEFAULT DI BAWAH INI AGAR LANGSUNG AKTIF
-      // ============================================================
-      const DEFAULT_CONFIG = {
-        webhookUrl: "https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOYMENT_ANDA/exec",
-        iconUrl: "", // Contoh: "/logo-rt05.png" atau link gambar
-        bgUrl: "/bg-warga.jpg" // Letakkan file bg-warga.jpg di folder public/ atau isi URL gambar
-      };
-
-      const CACHE_KEY = "rt005_mobile_web_v8";
-      const WEBHOOK_KEY = "rt005_apps_script_url_v1";
-      const ICON_KEY = "rt005_custom_icon_v1";
-      const BG_KEY = "rt005_custom_bg_v1";
-      const ROLE_KEY = "rt005_user_role_v1";
-
-      const emptyData = {
-        Undangan: [],
-        Kas_RT: [],
-        Rekap_Bulanan: [],
-        Pengurus: [],
-        Aspirasi: [],
-        Galeri: [],
-        Inventaris: []
-      };
-
-      let appData = loadCache();
-      let currentRole = localStorage.getItem(ROLE_KEY) || "Warga";
-
-      function loadCache() {
-        try {
-          const raw = localStorage.getItem(CACHE_KEY);
-          if (!raw) return structuredClone(emptyData);
-          const parsed = JSON.parse(raw);
-          return { ...structuredClone(emptyData), ...parsed };
-        } catch (e) {
-          return structuredClone(emptyData);
-        }
-      }
-
-      function saveCache() {
-        try {
-          localStorage.setItem(CACHE_KEY, JSON.stringify(appData));
-        } catch (e) {
-          console.warn("Gagal menyimpan cache lokal:", e);
-        }
-      }
-
-      function getSetting(key, fallback) {
-        const val = localStorage.getItem(key);
-        return val && val.trim() ? val.trim() : fallback;
-      }
-
-      // Mengubah link Google Drive (/file/d/ID/view) menjadi URL gambar langsung
-      function normalizeImageUrl(url) {
-        if (!url) return "";
-        const clean = String(url).trim();
-        const match = clean.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || clean.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-        if (match && clean.includes("drive.google.com")) {
-          return `https://lh3.googleusercontent.com/d/${match[1]}=w1200`;
-        }
-        return clean;
-      }
-
-      function formatRupiah(val) {
-        const num = Number(String(val ?? 0).replace(/[^0-9.-]/g, "")) || 0;
-        return "Rp " + num.toLocaleString("id-ID");
-      }
-
-      function escapeHtml(str) {
-        return String(str ?? "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      // ============================================================
-      // 2. NAVIGASI TAB BAWAH & MENU ATAS
-      // ============================================================
-      function switchTab(tabId) {
-        document.querySelectorAll(".tab-panel").forEach((el) => {
-          el.classList.toggle("active", el.id === tabId);
-        });
-        document.querySelectorAll(".bnav-btn").forEach((btn) => {
-          btn.classList.toggle("active", btn.dataset.tab === tabId);
-        });
-        document.getElementById("moreMenu").classList.remove("open");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      document.querySelectorAll(".bnav-btn").forEach((btn) => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-      });
-
-      document.getElementById("kasSummaryCard").addEventListener("click", () => switchTab("kas"));
-      document.getElementById("btnSeeAllUndangan").addEventListener("click", () => switchTab("undangan"));
-      document.getElementById("btnStarTop").addEventListener("click", () => switchTab("galeri"));
-
-      const moreMenu = document.getElementById("moreMenu");
-      document.getElementById("btnMoreTop").addEventListener("click", (e) => {
-        e.stopPropagation();
-        moreMenu.classList.toggle("open");
-      });
-      document.addEventListener("click", () => moreMenu.classList.remove("open"));
-
-      document.getElementById("menuSyncBtn").addEventListener("click", () => syncFromSheet(true));
-      document.getElementById("btnSyncTop").addEventListener("click", () => syncFromSheet(true));
-      document.getElementById("menuInvBtn").addEventListener("click", () => switchTab("inventaris"));
-      document.getElementById("menuConnBtn").addEventListener("click", () => switchTab("koneksi"));
-
-      // Role tombol Masuk
-      function updateRoleUI() {
-        document.getElementById("roleBtnLabel").textContent = currentRole === "Pengurus" ? "Pengurus" : "Masuk";
-      }
-      document.getElementById("btnRoleCycle").addEventListener("click", () => {
-        if (currentRole === "Warga") {
-          const pin = prompt("Masukkan PIN Pengurus RT (default: 005011):");
-          if (pin === "005011") {
-            currentRole = "Pengurus";
-            localStorage.setItem(ROLE_KEY, currentRole);
-            updateRoleUI();
-            alert("Berhasil masuk sebagai Pengurus RT 005.");
-          } else if (pin !== null) {
-            alert("PIN salah.");
-          }
-        } else {
-          currentRole = "Warga";
-          localStorage.setItem(ROLE_KEY, currentRole);
-          updateRoleUI();
-        }
-      });
-
-      // ============================================================
-      // 3. TAMPILAN GAMBAR BACKGROUND & LOGO
-      // ============================================================
-      function applyVisualSettings() {
-        const iconSrc = normalizeImageUrl(getSetting(ICON_KEY, DEFAULT_CONFIG.iconUrl));
-        const bgSrc = normalizeImageUrl(getSetting(BG_KEY, DEFAULT_CONFIG.bgUrl));
-
-        const avatarEl = document.getElementById("topbarAvatar");
-        if (iconSrc) {
-          avatarEl.innerHTML = `<img src="${escapeHtml(iconSrc)}" alt="Logo RT 05" onerror="this.parentElement.textContent='RT 05'" />`;
-        } else {
-          avatarEl.textContent = "RT 05";
-        }
-
-        const heroImg = document.getElementById("heroImg");
-        if (bgSrc) {
-          heroImg.src = bgSrc;
-          heroImg.style.display = "block";
-          heroImg.onerror = function () {
-            this.style.display = "none";
-          };
-        } else {
-          heroImg.style.display = "none";
-        }
-
-        document.getElementById("webhookUrl").value = getSetting(WEBHOOK_KEY, DEFAULT_CONFIG.webhookUrl);
-        document.getElementById("iconUrl").value = getSetting(ICON_KEY, DEFAULT_CONFIG.iconUrl);
-        document.getElementById("bgUrl").value = getSetting(BG_KEY, DEFAULT_CONFIG.bgUrl);
-      }
-
-      // ============================================================
-      // 4. RENDER DATA KE SEMUA TAB
-      // ============================================================
-      function renderAll() {
-        renderKas();
-        renderInventaris();
-        renderUndangan();
-        renderPengurus();
-        renderAspirasi();
-        renderGaleri();
-      }
-
-      function renderKas() {
-        const kasRows = appData.Kas_RT || [];
-        const rekapRows = appData.Rekap_Bulanan || [];
-
-        let totalMasuk = 0;
-        let totalKeluar = 0;
-        let saldoAkhir = 0;
-
-        kasRows.forEach((r) => {
-          const m = Number(String(r.Masuk ?? r.masuk ?? 0).replace(/[^0-9.-]/g, "")) || 0;
-          const k = Number(String(r.Keluar ?? r.keluar ?? 0).replace(/[^0-9.-]/g, "")) || 0;
-          totalMasuk += m;
-          totalKeluar += k;
-          if (r.Saldo !== undefined && r.Saldo !== "") {
-            saldoAkhir = Number(String(r.Saldo).replace(/[^0-9.-]/g, "")) || (totalMasuk - totalKeluar);
-          } else {
-            saldoAkhir = totalMasuk - totalKeluar;
-          }
-        });
-
-        if (!kasRows.length && rekapRows.length) {
-          const lastRekap = rekapRows[rekapRows.length - 1];
-          totalMasuk = Number(lastRekap.Masuk ?? lastRekap.masuk ?? 0) || 0;
-          totalKeluar = Number(lastRekap.Keluar ?? lastRekap.keluar ?? 0) || 0;
-          saldoAkhir = Number(lastRekap.Saldo_Akhir ?? lastRekap["Saldo Akhir"] ?? (totalMasuk - totalKeluar)) || 0;
-        }
-
-        document.getElementById("kasSaldoText").textContent = formatRupiah(saldoAkhir);
-        document.getElementById("kasMasukText").textContent = formatRupiah(totalMasuk);
-        document.getElementById("kasKeluarText").textContent = formatRupiah(totalKeluar);
-
-        const rekapBody = document.getElementById("rekapBody");
-        rekapBody.innerHTML = rekapRows.length
-          ? rekapRows.map((r) => `
-              <tr>
-                <td>${escapeHtml(r.Periode || "-")}</td>
-                <td>${escapeHtml(r.Bulan || "-")}</td>
-                <td style="color:var(--green);font-weight:700;">${formatRupiah(r.Masuk)}</td>
-                <td style="color:var(--red);font-weight:700;">${formatRupiah(r.Keluar)}</td>
-                <td>${formatRupiah(r.Selisih)}</td>
-                <td style="font-weight:700;">${formatRupiah(r.Saldo_Akhir ?? r["Saldo Akhir"])}</td>
-              </tr>`).join("")
-          : `<tr><td colspan="6" class="muted">Belum ada data rekap bulanan.</td></tr>`;
-
-        const kasBody = document.getElementById("kasBody");
-        kasBody.innerHTML = kasRows.length
-          ? kasRows.map((r) => {
-              const bukti = r.Bukti || r.Foto || "";
-              return `
-                <tr>
-                  <td>${escapeHtml(r.Tanggal || "-")}</td>
-                  <td>${escapeHtml(r.Periode || "-")}</td>
-                  <td>${escapeHtml(r.Kategori || "-")}</td>
-                  <td>${escapeHtml(r.Keterangan || "-")}</td>
-                  <td style="color:var(--green);">${formatRupiah(r.Masuk)}</td>
-                  <td style="color:var(--red);">${formatRupiah(r.Keluar)}</td>
-                  <td style="font-weight:700;">${formatRupiah(r.Saldo)}</td>
-                  <td>${bukti ? `<a href="${escapeHtml(bukti)}" target="_blank" rel="noopener">Lihat</a>` : "-"}</td>
-                </tr>`;
-            }).join("")
-          : `<tr><td colspan="8" class="muted">Belum ada transaksi buku kas.</td></tr>`;
-      }
-
-      function renderInventaris() {
-        const items = appData.Inventaris || [];
-        const rowsHtml = items.length
-          ? items.map((item, idx) => `
-              <tr>
-                <td>${escapeHtml(item.NO ?? item.No ?? idx + 1)}</td>
-                <td>${escapeHtml(item.KETERANGAN ?? item.Keterangan ?? "-")}</td>
-                <td style="font-weight:700;">${escapeHtml(item.JUMLAH ?? item.Jumlah ?? 0)}</td>
-              </tr>`).join("")
-          : `<tr><td colspan="3" class="muted" style="text-align:center;">Belum ada data inventaris di spreadsheet.</td></tr>`;
-
-        document.getElementById("invBerandaBody").innerHTML = rowsHtml;
-        document.getElementById("invFullBody").innerHTML = rowsHtml;
-      }
-
-      function renderUndangan() {
-        const items = appData.Undangan || [];
-        const homeEl = document.getElementById("pengumumanList");
-        const fullEl = document.getElementById("undanganList");
-
-        if (!items.length) {
-          const emptyMsg = `<div class="item-card muted">Belum ada pengumuman atau undangan warga.</div>`;
-          homeEl.innerHTML = emptyMsg;
-          fullEl.innerHTML = emptyMsg;
-          return;
-        }
-
-        const renderCard = (u) => `
-          <div class="item-card">
-            <div class="item-meta">
-              <span class="pill">${escapeHtml(u.Kategori || "Info Warga")}</span>
-              <span>${escapeHtml(u.Tanggal || "")}</span>
-            </div>
-            <div style="font-weight:700;font-size:0.86rem;margin-bottom:3px;">${escapeHtml(u.Judul || u.Acara || "-")}</div>
-            <div style="font-size:0.78rem;color:#334155;">${escapeHtml(u.Isi || u.Keterangan || "")}</div>
-            ${u.Lokasi ? `<div class="muted" style="margin-top:4px;">📍 ${escapeHtml(u.Lokasi)} ${u.Waktu ? "• " + escapeHtml(u.Waktu) : ""}</div>` : ""}
-          </div>`;
-
-        homeEl.innerHTML = items.slice(0, 3).map(renderCard).join("");
-        fullEl.innerHTML = items.map(renderCard).join("");
-      }
-
-      function renderPengurus() {
-        const items = appData.Pengurus || [];
-        const el = document.getElementById("pengurusList");
-        el.innerHTML = items.length
-          ? items.map((p) => `
-              <div class="item-card">
-                <div class="pill">${escapeHtml(p.Jabatan || "Pengurus")}</div>
-                <div style="font-weight:700;font-size:0.86rem;">${escapeHtml(p.Nama || "-")}</div>
-                ${p.Kontak || p.HP ? `<div class="muted">📞 ${escapeHtml(p.Kontak || p.HP)}</div>` : ""}
-              </div>`).join("")
-          : `<div class="muted">Data pengurus belum tersedia di spreadsheet.</div>`;
-      }
-
-      function renderAspirasi() {
-        const items = appData.Aspirasi || [];
-        const el = document.getElementById("aspirasiList");
-        el.innerHTML = items.length
-          ? items.slice().reverse().map((a) => {
-              const foto = normalizeImageUrl(a.Foto1 || a.Foto || "");
-              return `
-                <div class="item-card">
-                  <div class="item-meta">
-                    <span class="pill">${escapeHtml(a.Kategori || "Aspirasi")}</span>
-                    <span>${escapeHtml(a.Tanggal || "")}</span>
-                  </div>
-                  <div style="font-weight:700;font-size:0.84rem;">${escapeHtml(a.Nama || "Warga")}</div>
-                  <div style="font-size:0.78rem;margin-top:3px;">${escapeHtml(a.Pesan || "")}</div>
-                  ${foto ? `<div style="margin-top:6px;"><a href="${escapeHtml(foto)}" target="_blank" rel="noopener" style="font-size:0.74rem;color:#2563eb;">Lihat Lampiran Foto</a></div>` : ""}
-                </div>`;
-            }).join("")
-          : `<div class="muted">Belum ada aspirasi warga.</div>`;
-      }
-
-      function renderGaleri() {
-        const items = appData.Galeri || [];
-        const el = document.getElementById("galeriList");
-        if (!items.length) {
-          el.innerHTML = `<div class="muted">Belum ada foto kegiatan pada sheet Galeri.</div>`;
-          return;
-        }
-        el.innerHTML = `<div class="photo-grid">` + items.map((g) => {
-          const rawUrl = g.Foto || g.URL || g.Link || "";
-          const imgUrl = normalizeImageUrl(rawUrl);
-          const title = g.Judul || g.Keterangan || "Kegiatan Warga";
-          return `
-            <div class="photo-item">
-              <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(title)}" onerror="this.src='https://placehold.co/400x300?text=Foto+Kegiatan'" />
-              <a href="${escapeHtml(rawUrl || imgUrl)}" target="_blank" rel="noopener">${escapeHtml(title)}</a>
-            </div>`;
-        }).join("") + `</div>`;
-      }
-
-      // ============================================================
-      // 5. TARIK DATA REALTIME DARI GOOGLE SPREADSHEET
-      // ============================================================
-      async function syncFromSheet(showAlert = false) {
-        const url = getSetting(WEBHOOK_KEY, DEFAULT_CONFIG.webhookUrl);
-        const subEl = document.getElementById("topbarSub");
-
-        if (!url || url.includes("GANTI_DENGAN_ID")) {
-          subEl.textContent = "RT 005 / RW 011 • URL API belum diatur";
-          return;
-        }
-
-        subEl.textContent = "Menyinkronkan data...";
-        try {
-          const res = await fetch(`${url}${url.includes("?") ? "&" : "?"}t=${Date.now()}`);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const json = await res.json();
-
-          // Mendukung format langsung maupun terbungkus { data: {...} }
-          const payload = json.data ? json.data : json;
-          appData = {
-            Undangan: payload.Undangan || payload.undangan || [],
-            Kas_RT: payload.Kas_RT || payload.kas_rt || payload.Kas || [],
-            Rekap_Bulanan: payload.Rekap_Bulanan || payload.rekap_bulanan || [],
-            Pengurus: payload.Pengurus || payload.pengurus || [],
-            Aspirasi: payload.Aspirasi || payload.aspirasi || [],
-            Galeri: payload.Galeri || payload.galeri || [],
-            Inventaris: payload.Inventaris || payload.inventaris || []
-          };
-
-          saveCache();
-          renderAll();
-          const jam = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-          subEl.textContent = `RT 005 / RW 011 • Live ${jam}`;
-          if (showAlert) alert("Data berhasil disinkronkan dari Google Spreadsheet.");
-        } catch (err) {
-          console.error("Gagal sinkronisasi sheet:", err);
-          subEl.textContent = "RT 005 / RW 011 • Mode Offline";
-          if (showAlert) alert("Gagal menarik data dari Spreadsheet. Periksa URL Web App (/exec) dan izin akses Anyone.");
-        }
-      }
-
-      // ============================================================
-      // 6. KIRIM ASPIRASI & SIMPAN PENGATURAN
-      // ============================================================
-      document.getElementById("aspirasiForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const url = getSetting(WEBHOOK_KEY, DEFAULT_CONFIG.webhookUrl);
-        const newEntry = {
-          Tanggal: new Date().toLocaleDateString("id-ID"),
-          Nama: document.getElementById("aspNama").value.trim(),
-          Kategori: document.getElementById("aspKategori").value,
-          Pesan: document.getElementById("aspPesan").value.trim(),
-          Foto1: document.getElementById("aspFoto1").value.trim()
-        };
-
-        appData.Aspirasi.push(newEntry);
-        saveCache();
-        renderAspirasi();
-        e.target.reset();
-
-        const notice = document.getElementById("aspNotice");
-        notice.classList.add("show");
-        setTimeout(() => notice.classList.remove("show"), 3500);
-
-        if (url && !url.includes("GANTI_DENGAN_ID")) {
-          try {
-            await fetch(url, {
-              method: "POST",
-              mode: "no-cors",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ sheet: "Aspirasi", action: "append", row: newEntry })
-            });
-            setTimeout(() => syncFromSheet(false), 1500);
-          } catch (err) {
-            console.warn("Gagal kirim aspirasi ke server:", err);
-          }
-        }
-      });
-
-      document.getElementById("btnSaveSettings").addEventListener("click", () => {
-        localStorage.setItem(WEBHOOK_KEY, document.getElementById("webhookUrl").value.trim());
-        localStorage.setItem(ICON_KEY, document.getElementById("iconUrl").value.trim());
-        localStorage.setItem(BG_KEY, document.getElementById("bgUrl").value.trim());
-
-        applyVisualSettings();
-        const notice = document.getElementById("connNotice");
-        notice.classList.add("show");
-        setTimeout(() => notice.classList.remove("show"), 3000);
-        syncFromSheet(true);
-      });
-
-      document.getElementById("btnResetCache").addEventListener("click", () => {
-        localStorage.removeItem(CACHE_KEY);
-        appData = structuredClone(emptyData);
-        renderAll();
-        syncFromSheet(true);
-      });
-
-      // Inisialisasi awal saat halaman dibuka
-      updateRoleUI();
-      applyVisualSettings();
-      renderAll();
-      syncFromSheet(false);
-
-      // Pembaruan otomatis setiap 20 detik
-      setInterval(() => syncFromSheet(false), 20000);
-    })();
-  </script>
-</body>
-</html>
