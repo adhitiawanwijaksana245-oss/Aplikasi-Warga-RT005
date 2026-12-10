@@ -661,22 +661,24 @@
       return div.innerHTML;
     }
 
-    function formatTanggalId(val) {
-      if (val == null || val === "") return "";
-      const str = String(val).trim();
+   function formatTanggalId(val) {
+  if (val == null || val === "") return "";
+  const str = String(val).trim();
 
-      if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(str)) return str;
+  if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(str)) return str;
 
-      const d = new Date(str);
-      if (isNaN(d.getTime())) return str;
+  const d = new Date(str);
+  if (!isNaN(d.getTime())) {
+    return d.toLocaleDateString("id-ID", {
+      timeZone: "Asia/Jakarta",
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric"
+    });
+  }
 
-      return d.toLocaleDateString("id-ID", {
-        timeZone: "Asia/Jakarta",
-        day: "2-digit",
-        month: "short",
-        year: "numeric"
-      });
-    }
+  return str;
+}
 
     function formatRupiah(num) {
       const cleaned = Number(String(num || 0).replace(/[^\d.-]/g, ""));
