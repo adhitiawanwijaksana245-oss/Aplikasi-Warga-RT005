@@ -621,7 +621,7 @@
       <div class="card">
         <h2>Koneksi Google Sheets (Google Apps Script Web App)</h2>
         <p class="muted" style="margin-bottom:12px;">
-          Masukkan URL Web App Google Apps Script yang terhubung ke <em>spreadsheet</em> aplikasi Android Anda.
+          Masukkan URL Web App Google Apps Script yang terhubung ke <em>spreadsheet</em> aplikasi warga Anda.
         </p>
         <div class="form-group">
           <label for="webhookInput">URL Web App (/exec)</label>
@@ -659,6 +659,23 @@
       const div = document.createElement("div");
       div.textContent = val == null ? "" : String(val);
       return div.innerHTML;
+    }
+
+    function formatTanggalId(val) {
+      if (val == null || val === "") return "";
+      const str = String(val).trim();
+
+      if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(str)) return str;
+
+      const d = new Date(str);
+      if (isNaN(d.getTime())) return str;
+
+      return d.toLocaleDateString("id-ID", {
+        timeZone: "Asia/Jakarta",
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
     }
 
     function formatRupiah(num) {
@@ -817,7 +834,6 @@
       const inventaris = data.Inventaris || [];
       const canManage = getRole() === "pengurus" || getRole() === "admin";
 
-      // Beranda stats
       document.getElementById("countUndangan").textContent = String(undangan.length);
       document.getElementById("countAspirasi").textContent = String(aspirasi.length);
 
@@ -841,7 +857,7 @@
                 (u) => `
                   <div class="item-box">
                     <div class="item-meta">
-                      <span><strong>${escapeHtml(u.Tipe || "Undangan")}</strong> • ${escapeHtml(u.Tanggal)} (${escapeHtml(u.Waktu)})</span>
+                      <span><strong>${escapeHtml(u.Tipe || "Undangan")}</strong> • ${escapeHtml(formatTanggalId(u.Tanggal))} (${escapeHtml(u.Waktu)})</span>
                       <span>${escapeHtml(u.Lokasi)}</span>
                     </div>
                     <h3>${escapeHtml(u.Judul)}</h3>
@@ -914,7 +930,7 @@
                 return `
                   <div class="item-box">
                     <div class="item-meta">
-                      <span><strong>${escapeHtml(a.Nama)}</strong> • ${escapeHtml(a.Tanggal)}</span>
+                      <span><strong>${escapeHtml(a.Nama)}</strong> • ${escapeHtml(formatTanggalId(a.Tanggal))}</span>
                       <span class="pill pill-info" style="margin:0;">${escapeHtml(a.Status || "Menunggu Tinjauan")}</span>
                     </div>
                     <span class="pill pill-warn" style="margin-bottom:6px;">${escapeHtml(a.Kategori)}</span>
@@ -956,7 +972,7 @@
               .map(
                 (k) => `
                   <tr>
-                    <td>${escapeHtml(k.Tanggal)}</td>
+                    <td>${escapeHtml(formatTanggalId(k.Tanggal))}</td>
                     <td>${escapeHtml(k["periode-bulan"])}</td>
                     <td>${escapeHtml(k.Kategori)}</td>
                     <td>${escapeHtml(k.Keterangan)}</td>
@@ -1003,7 +1019,7 @@
                 return `
                   <div class="item-box">
                     <div class="item-meta">
-                      <span><strong>${escapeHtml(g.Kategori || "Kegiatan")}</strong> • ${escapeHtml(g.Tanggal)}</span>
+                      <span><strong>${escapeHtml(g.Kategori || "Kegiatan")}</strong> • ${escapeHtml(formatTanggalId(g.Tanggal))}</span>
                       <span>Petugas: ${escapeHtml(g.Petugas || "-")}</span>
                     </div>
                     <h3>${escapeHtml(g.Judul)}</h3>
@@ -1036,7 +1052,12 @@
       e.preventDefault();
       const entry = {
         ID: String(Date.now()),
-        Tanggal: new Date().toLocaleDateString("id-ID"),
+        Tanggal: new Date().toLocaleDateString("id-ID", {
+          timeZone: "Asia/Jakarta",
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric"
+        }),
         Nama: document.getElementById("aspNama").value.trim(),
         Kategori: document.getElementById("aspKategori").value,
         Pesan: document.getElementById("aspPesan").value.trim(),
