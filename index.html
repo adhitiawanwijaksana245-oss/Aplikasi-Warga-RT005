@@ -320,7 +320,8 @@
       font-weight: 700;
       font-size: 0.84rem;
     }
-        .inv-box {
+
+    .inv-box {
       border: 2px solid var(--sky-border);
       border-radius: 10px;
       padding: 10px;
@@ -462,7 +463,6 @@
       object-fit: cover;
       display: block;
     }
-
     .android-photo-body {
       padding: 8px 10px;
     }
@@ -663,7 +663,8 @@
       font-weight: 600;
       cursor: pointer;
     }
-        .bnav-btn span.bnav-ico {
+
+    .bnav-btn span.bnav-ico {
       font-size: 1rem;
       line-height: 1;
     }
@@ -750,8 +751,7 @@
             <tbody id="invBerandaBody"></tbody>
           </table>
         </div>
-
-        <div class="ann-header">
+                <div class="ann-header">
           <div class="ann-title">📢 Pengumuman Warga RT 005</div>
           <button type="button" class="see-all-btn" id="btnSeeAllUndangan">Lihat Semua</button>
         </div>
@@ -921,3 +921,544 @@
         <span>Aspirasi</span>
       </button>
       <button type="button" class="bnav-btn" data-tab="galeri">
+        <span class="bnav-ico">🖼️</span>
+        <span>Galeri</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal Lightbox Foto -->
+  <div class="photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-box">
+      <img id="lightboxImg" src="" alt="Preview Foto" />
+      <div class="lightbox-footer">
+        <div style="min-width:0;">
+          <div id="lightboxTitle" style="font-size:0.84rem;font-weight:700;"></div>
+          <div id="lightboxSub" style="font-size:0.72rem;color:#cbd5e1;"></div>
+        </div>
+        <button type="button" class="lightbox-close" id="btnCloseLightbox">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DEFAULT_CONFIG = {
+        webhookUrl: "https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOYMENT_ANDA/exec",
+        iconUrl: "",
+        bgUrl: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80",
+        fallbackGallery: [
+          {
+            Judul: "Gotong Royong Warga",
+            Keterangan: "RT 005 / RW 011 Mulyaharja",
+            Foto: "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=600&q=80"
+          },
+          {
+            Judul: "Musyawarah RT 005",
+            Keterangan: "RT 005 / RW 011 Mulyaharja",
+            Foto: "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=600&q=80"
+          }
+        ]
+      };
+
+      const CACHE_KEY = "rt005_mobile_web_v10";
+      const WEBHOOK_KEY = "rt005_apps_script_url_v1";
+      const ICON_KEY = "rt005_custom_icon_v1";
+      const BG_KEY = "rt005_custom_bg_v1";
+      const ROLE_KEY = "rt005_user_role_v1";
+
+      const emptyData = {
+        Undangan: [],
+        Kas_RT: [],
+        Rekap_Bulanan: [],
+        Aspirasi: [],
+        Pengurus: [],
+        Galeri: [],
+        Inventaris: []
+      };
+
+      let appData = loadCache();
+      let currentRole = localStorage.getItem(ROLE_KEY) || "Warga";
+
+      function loadCache() {
+        try {
+          const raw = localStorage.getItem(CACHE_KEY);
+          if (!raw) return structuredClone(emptyData);
+          return { ...structuredClone(emptyData), ...JSON.parse(raw) };
+        } catch (e) {
+          return structuredClone(emptyData);
+        }
+      }
+
+      function saveCache() {
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify(appData));
+        } catch (e) {}
+      }
+
+      function getSetting(key, fallback) {
+        const val = localStorage.getItem(key);
+        return val && val.trim() ? val.trim() : fallback;
+      }
+
+      function normalizeImageUrl(url) {
+        if (!url) return "";
+        const clean = String(url).trim();
+        const match = clean.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || clean.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        if (match && clean.includes("drive.google.com")) {
+          return `https://lh3.googleusercontent.com/d/${match[1]}=w1200`;
+        }
+        return clean;
+      }
+
+      function formatRupiah(val) {
+        const num = Number(String(val ?? 0).replace(/[^0-9.-]/g, "")) || 0;
+        return "Rp " + num.toLocaleString("id-ID");
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function pickField(row, keys, fallback = "") {
+        if (!row) return fallback;
+        for (const k of keys) {
+          if (row[k] !== undefined && row[k] !== null && String(row[k]).trim() !== "") {
+            return row[k];
+          }
+          const lower = k.toLowerCase();
+          if (row[lower] !== undefined && row[lower] !== null && String(row[lower]).trim() !== "") {
+            return row[lower];
+          }
+          const upper = k.toUpperCase();
+          if (row[upper] !== undefined && row[upper] !== null && String(row[upper]).trim() !== "") {
+            return row[upper];
+          }
+        }
+        return fallback;
+      }
+
+      window.openLightbox = function (src, title, sub) {
+        if (!src) return;
+        const modal = document.getElementById("photoLightbox");
+        document.getElementById("lightboxImg").src = src;
+        document.getElementById("lightboxTitle").textContent = title || "Foto Kegiatan";
+        document.getElementById("lightboxSub").textContent = sub || "RT 005 / RW 011 Mulyaharja";
+        modal.classList.add("open");
+      };
+
+      document.getElementById("btnCloseLightbox").addEventListener("click", () => {
+        document.getElementById("photoLightbox").classList.remove("open");
+      });
+
+      document.getElementById("photoLightbox").addEventListener("click", (e) => {
+        if (e.target.id === "photoLightbox") {
+          e.currentTarget.classList.remove("open");
+        }
+      });
+
+      function switchTab(tabId) {
+        document.querySelectorAll(".tab-panel").forEach((el) => {
+          el.classList.toggle("active", el.id === tabId);
+        });
+        document.querySelectorAll(".bnav-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.tab === tabId);
+        });
+        document.getElementById("moreMenu").classList.remove("open");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.querySelectorAll(".bnav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById("kasSummaryCard").addEventListener("click", () => switchTab("kas"));
+      document.getElementById("btnSeeAllUndangan").addEventListener("click", () => switchTab("undangan"));
+      document.getElementById("btnStarTop").addEventListener("click", () => switchTab("galeri"));
+
+      const moreMenu = document.getElementById("moreMenu");
+      document.getElementById("btnMoreTop").addEventListener("click", (e) => {
+        e.stopPropagation();
+        moreMenu.classList.toggle("open");
+      });
+      document.addEventListener("click", () => moreMenu.classList.remove("open"));
+
+      document.getElementById("menuSyncBtn").addEventListener("click", () => syncFromSheet(true));
+      document.getElementById("btnSyncTop").addEventListener("click", () => syncFromSheet(true));
+      document.getElementById("menuInvBtn").addEventListener("click", () => switchTab("inventaris"));
+      document.getElementById("menuConnBtn").addEventListener("click", () => switchTab("koneksi"));
+
+      function updateRoleUI() {
+        document.getElementById("roleBtnLabel").textContent = currentRole === "Pengurus" ? "Pengurus" : "Masuk";
+      }
+
+      document.getElementById("btnRoleCycle").addEventListener("click", () => {
+        if (currentRole === "Warga") {
+          const pin = prompt("Masukkan PIN Pengurus RT (default: 005011):");
+          if (pin === "005011") {
+            currentRole = "Pengurus";
+            localStorage.setItem(ROLE_KEY, currentRole);
+            updateRoleUI();
+            alert("Berhasil masuk sebagai Pengurus RT 005.");
+          } else if (pin !== null) {
+            alert("PIN salah.");
+          }
+        } else {
+          currentRole = "Warga";
+          localStorage.setItem(ROLE_KEY, currentRole);
+          updateRoleUI();
+        }
+      });
+            function applyVisualSettings() {
+        const iconSrc = normalizeImageUrl(getSetting(ICON_KEY, DEFAULT_CONFIG.iconUrl));
+        const bgSrc = normalizeImageUrl(getSetting(BG_KEY, DEFAULT_CONFIG.bgUrl)) || DEFAULT_CONFIG.bgUrl;
+
+        const avatarEl = document.getElementById("topbarAvatar");
+        if (iconSrc) {
+          avatarEl.innerHTML = `<img src="${escapeHtml(iconSrc)}" alt="Logo RT 05" onerror="this.parentElement.textContent='RT 05'" />`;
+        } else {
+          avatarEl.textContent = "RT 05";
+        }
+
+        const heroImg = document.getElementById("heroImg");
+        heroImg.src = bgSrc;
+        heroImg.onerror = function () {
+          if (this.src !== DEFAULT_CONFIG.bgUrl) {
+            this.src = DEFAULT_CONFIG.bgUrl;
+          } else {
+            this.style.display = "none";
+          }
+        };
+
+        document.getElementById("heroCard").onclick = function () {
+          window.openLightbox(
+            heroImg.src || DEFAULT_CONFIG.bgUrl,
+            "Paguyuban Warga RT 005 / RW 011 Mulyaharja",
+            "Transparansi Kas, Gotong Royong & Karang Taruna Digital"
+          );
+        };
+
+        document.getElementById("webhookUrl").value = getSetting(WEBHOOK_KEY, DEFAULT_CONFIG.webhookUrl);
+        document.getElementById("iconUrl").value = getSetting(ICON_KEY, DEFAULT_CONFIG.iconUrl);
+        document.getElementById("bgUrl").value = getSetting(BG_KEY, DEFAULT_CONFIG.bgUrl);
+      }
+
+      function renderAll() {
+        renderKas();
+        renderInventaris();
+        renderUndangan();
+        renderPengurus();
+        renderAspirasi();
+        renderGaleri();
+      }
+
+      function renderKas() {
+        const kasRows = appData.Kas_RT || [];
+        const rekapRows = appData.Rekap_Bulanan || [];
+
+        let totalMasuk = 0;
+        let totalKeluar = 0;
+        let saldoAkhir = 0;
+
+        kasRows.forEach((r) => {
+          const m = Number(String(pickField(r, ["Masuk", "Pemasukan", "Debit"], 0)).replace(/[^0-9.-]/g, "")) || 0;
+          const k = Number(String(pickField(r, ["Keluar", "Pengeluaran", "Kredit"], 0)).replace(/[^0-9.-]/g, "")) || 0;
+          totalMasuk += m;
+          totalKeluar += k;
+          const sVal = pickField(r, ["Saldo", "Saldo_Akhir"], "");
+          saldoAkhir = sVal !== ""
+            ? (Number(String(sVal).replace(/[^0-9.-]/g, "")) || (totalMasuk - totalKeluar))
+            : (totalMasuk - totalKeluar);
+        });
+
+        if (!kasRows.length && rekapRows.length) {
+          const last = rekapRows[rekapRows.length - 1];
+          totalMasuk = Number(String(pickField(last, ["Masuk"], 0)).replace(/[^0-9.-]/g, "")) || 0;
+          totalKeluar = Number(String(pickField(last, ["Keluar"], 0)).replace(/[^0-9.-]/g, "")) || 0;
+          saldoAkhir = Number(String(pickField(last, ["Saldo_Akhir", "Saldo Akhir", "Saldo"], totalMasuk - totalKeluar)).replace(/[^0-9.-]/g, "")) || 0;
+        }
+
+        document.getElementById("kasSaldoText").textContent = formatRupiah(saldoAkhir);
+        document.getElementById("kasMasukText").textContent = formatRupiah(totalMasuk);
+        document.getElementById("kasKeluarText").textContent = formatRupiah(totalKeluar);
+
+        const rekapBody = document.getElementById("rekapBody");
+        rekapBody.innerHTML = rekapRows.length
+          ? rekapRows.map((r) => `
+              <tr>
+                <td>${escapeHtml(pickField(r, ["Periode", "Tahun"], "-"))}</td>
+                <td>${escapeHtml(pickField(r, ["Bulan"], "-"))}</td>
+                <td style="color:var(--green);font-weight:700;">${formatRupiah(pickField(r, ["Masuk"], 0))}</td>
+                <td style="color:var(--red);font-weight:700;">${formatRupiah(pickField(r, ["Keluar"], 0))}</td>
+                <td>${formatRupiah(pickField(r, ["Selisih"], 0))}</td>
+                <td style="font-weight:700;">${formatRupiah(pickField(r, ["Saldo_Akhir", "Saldo Akhir", "Saldo"], 0))}</td>
+              </tr>`).join("")
+          : `<tr><td colspan="6" class="muted">Belum ada data rekap bulanan.</td></tr>`;
+
+        const kasBody = document.getElementById("kasBody");
+        kasBody.innerHTML = kasRows.length
+          ? kasRows.map((r) => {
+              const bukti = normalizeImageUrl(pickField(r, ["Bukti", "Foto", "Link"], ""));
+              return `
+                <tr>
+                  <td>${escapeHtml(pickField(r, ["Tanggal", "Tgl"], "-"))}</td>
+                  <td>${escapeHtml(pickField(r, ["Periode", "Bulan"], "-"))}</td>
+                  <td>${escapeHtml(pickField(r, ["Kategori", "Jenis"], "-"))}</td>
+                  <td>${escapeHtml(pickField(r, ["Keterangan", "Uraian"], "-"))}</td>
+                  <td style="color:var(--green);">${formatRupiah(pickField(r, ["Masuk"], 0))}</td>
+                  <td style="color:var(--red);">${formatRupiah(pickField(r, ["Keluar"], 0))}</td>
+                  <td style="font-weight:700;">${formatRupiah(pickField(r, ["Saldo"], 0))}</td>
+                  <td>${bukti ? `<button type="button" class="see-all-btn" onclick="openLightbox('${escapeHtml(bukti)}', 'Bukti Kas RT', '${escapeHtml(pickField(r, ["Keterangan"], ""))}')">Lihat</button>` : "-"}</td>
+                </tr>`;
+            }).join("")
+          : `<tr><td colspan="8" class="muted">Belum ada transaksi buku kas.</td></tr>`;
+      }
+
+      function renderInventaris() {
+        const items = (appData.Inventaris || []).filter((item) => {
+          const ket = String(pickField(item, ["KETERANGAN", "Keterangan", "Nama_Barang", "Barang"], "")).trim();
+          const jml = String(pickField(item, ["JUMLAH", "Jumlah", "Qty"], "")).trim();
+          return ket !== "" || jml !== "";
+        });
+
+        const rowsHtml = items.length
+          ? items.map((item, idx) => `
+              <tr>
+                <td>${escapeHtml(pickField(item, ["NO", "No"], idx + 1))}</td>
+                <td>${escapeHtml(pickField(item, ["KETERANGAN", "Keterangan", "Nama_Barang", "Barang"], "-"))}</td>
+                <td style="font-weight:700;">${escapeHtml(pickField(item, ["JUMLAH", "Jumlah", "Qty"], 0))}</td>
+              </tr>`).join("")
+          : `<tr><td colspan="3" class="muted" style="text-align:center;">Belum ada data inventaris.</td></tr>`;
+
+        document.getElementById("invBerandaBody").innerHTML = rowsHtml;
+        document.getElementById("invFullBody").innerHTML = rowsHtml;
+      }
+
+      function renderUndangan() {
+        const items = (appData.Undangan || []).filter((u) => {
+          const judul = String(pickField(u, ["Judul", "Acara", "Nama_Kegiatan", "Pengumuman"], "")).trim();
+          const isi = String(pickField(u, ["Isi", "Keterangan", "Deskripsi"], "")).trim();
+          return judul !== "" || isi !== "";
+        });
+
+        const homeEl = document.getElementById("pengumumanList");
+        const fullEl = document.getElementById("undanganList");
+
+        if (!items.length) {
+          const emptyMsg = `<div class="item-card muted">Belum ada pengumuman atau undangan warga.</div>`;
+          homeEl.innerHTML = emptyMsg;
+          fullEl.innerHTML = emptyMsg;
+          return;
+        }
+
+        const renderCard = (u) => {
+          const judul = pickField(u, ["Judul", "Acara", "Nama_Kegiatan", "Pengumuman"], "Pengumuman Warga");
+          const isi = pickField(u, ["Isi", "Keterangan", "Deskripsi"], "-");
+          const tgl = pickField(u, ["Tanggal", "Tgl"], "");
+          const kat = pickField(u, ["Kategori", "Jenis"], "Info Warga");
+          const lokasi = pickField(u, ["Lokasi", "Tempat"], "");
+          const waktu = pickField(u, ["Waktu", "Jam"], "");
+          return `
+            <div class="item-card">
+              <div class="item-meta">
+                <span class="pill">${escapeHtml(kat)}</span>
+                <span>${escapeHtml(tgl)}</span>
+              </div>
+              <div style="font-weight:700;font-size:0.86rem;margin-bottom:3px;">${escapeHtml(judul)}</div>
+              <div style="font-size:0.78rem;color:#334155;">${escapeHtml(isi)}</div>
+              ${lokasi || waktu ? `<div class="muted" style="margin-top:4px;">${lokasi ? "📍 " + escapeHtml(lokasi) : ""} ${waktu ? "• " + escapeHtml(waktu) : ""}</div>` : ""}
+            </div>`;
+        };
+
+        homeEl.innerHTML = items.slice(0, 3).map(renderCard).join("");
+        fullEl.innerHTML = items.map(renderCard).join("");
+      }
+
+      function renderPengurus() {
+        const items = (appData.Pengurus || []).filter((p) => {
+          return String(pickField(p, ["Nama", "Jabatan"], "")).trim() !== "";
+        });
+
+        const el = document.getElementById("pengurusList");
+        el.innerHTML = items.length
+          ? items.map((p) => {
+              const nama = pickField(p, ["Nama"], "-");
+              const jabatan = pickField(p, ["Jabatan", "Peran"], "Pengurus");
+              const kontak = pickField(p, ["Kontak", "HP", "No_HP", "Telepon", "WA"], "");
+              const foto = normalizeImageUrl(pickField(p, ["Foto", "Avatar", "Gambar"], ""));
+              return `
+                <div class="item-card" style="display:flex;align-items:center;gap:10px;">
+                  ${foto ? `<img src="${escapeHtml(foto)}" alt="${escapeHtml(nama)}" onclick="openLightbox('${escapeHtml(foto)}', '${escapeHtml(nama)}', '${escapeHtml(jabatan)}')" style="width:46px;height:46px;border-radius:50%;object-fit:cover;cursor:pointer;" onerror="this.style.display='none'" />` : ""}
+                  <div style="min-width:0;flex:1;">
+                    <div class="pill">${escapeHtml(jabatan)}</div>
+                    <div style="font-weight:700;font-size:0.86rem;">${escapeHtml(nama)}</div>
+                    ${kontak ? `<div class="muted">📞 ${escapeHtml(kontak)}</div>` : ""}
+                  </div>
+                </div>`;
+            }).join("")
+          : `<div class="muted">Data pengurus belum tersedia.</div>`;
+      }
+
+      function renderAspirasi() {
+        const items = (appData.Aspirasi || []).filter((a) => {
+          return String(pickField(a, ["Nama", "Pesan"], "")).trim() !== "";
+        });
+
+        const el = document.getElementById("aspirasiList");
+        el.innerHTML = items.length
+          ? items.slice().reverse().map((a) => {
+              const nama = pickField(a, ["Nama"], "Warga");
+              const pesan = pickField(a, ["Pesan", "Aspirasi", "Isi"], "");
+              const kat = pickField(a, ["Kategori"], "Aspirasi");
+              const tgl = pickField(a, ["Tanggal", "Tgl"], "");
+              const foto = normalizeImageUrl(pickField(a, ["Foto1", "Foto", "Gambar"], ""));
+              return `
+                <div class="item-card">
+                  <div class="item-meta">
+                    <span class="pill">${escapeHtml(kat)}</span>
+                    <span>${escapeHtml(tgl)}</span>
+                  </div>
+                  <div style="font-weight:700;font-size:0.84rem;">${escapeHtml(nama)}</div>
+                  <div style="font-size:0.78rem;margin-top:3px;">${escapeHtml(pesan)}</div>
+                  ${foto ? `<img src="${escapeHtml(foto)}" alt="Lampiran" class="attach-thumb" onclick="openLightbox('${escapeHtml(foto)}', '${escapeHtml(nama)}', '${escapeHtml(kat)}')" onerror="this.style.display='none'" />` : ""}
+                </div>`;
+            }).join("")
+          : `<div class="muted">Belum ada aspirasi warga.</div>`;
+      }
+
+      function renderGaleri() {
+        const sheetItems = (appData.Galeri || []).filter((g) => {
+          return String(pickField(g, ["Foto", "URL", "Link", "Gambar", "Judul", "Keterangan"], "")).trim() !== "";
+        });
+
+        const items = sheetItems.length ? sheetItems : DEFAULT_CONFIG.fallbackGallery;
+        const el = document.getElementById("galeriList");
+
+        el.innerHTML = `<div class="photo-grid">` + items.map((g, idx) => {
+          const fallbackObj = DEFAULT_CONFIG.fallbackGallery[idx % DEFAULT_CONFIG.fallbackGallery.length];
+          const rawUrl = pickField(g, ["Foto", "URL", "Link", "Gambar"], fallbackObj.Foto);
+          const imgUrl = normalizeImageUrl(rawUrl) || fallbackObj.Foto;
+          const title = pickField(g, ["Judul", "Nama", "Acara"], fallbackObj.Judul);
+          const sub = pickField(g, ["Keterangan", "Tanggal", "Deskripsi"], fallbackObj.Keterangan);
+
+          return `
+            <div class="android-photo-card" onclick="openLightbox('${escapeHtml(imgUrl)}', '${escapeHtml(title)}', '${escapeHtml(sub)}')">
+              <div class="android-photo-frame">
+                <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(title)}" onerror="this.src='${escapeHtml(fallbackObj.Foto)}'" />
+              </div>
+              <div class="android-photo-body">
+                <div class="android-photo-title">${escapeHtml(title)}</div>
+                <div class="android-photo-sub">${escapeHtml(sub)}</div>
+              </div>
+            </div>`;
+        }).join("") + `</div>`;
+      }
+
+      async function syncFromSheet(showAlert = false) {
+        const url = getSetting(WEBHOOK_KEY, DEFAULT_CONFIG.webhookUrl);
+        const subEl = document.getElementById("topbarSub");
+
+        if (!url || url.includes("GANTI_DENGAN_ID")) {
+          subEl.textContent = "RT 005 / RW 011 • Atur URL API";
+          return;
+        }
+
+        subEl.textContent = "Menyinkronkan...";
+        try {
+          const res = await fetch(`${url}${url.includes("?") ? "&" : "?"}t=${Date.now()}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const json = await res.json();
+          const src = json && json.data ? json.data : json;
+
+          appData = {
+            Undangan: src.Undangan || src.undangan || [],
+            Kas_RT: src.Kas_RT || src.kas_rt || src.Kas || src.kas || [],
+            Rekap_Bulanan: src.Rekap_Bulanan || src.rekap_bulanan || [],
+            Aspirasi: src.Aspirasi || src.aspirasi || [],
+            Pengurus: src.Pengurus || src.pengurus || [],
+            Galeri: src.Galeri || src.galeri || [],
+            Inventaris: src.Inventaris || src.inventaris || []
+          };
+
+          saveCache();
+          renderAll();
+
+          const jam = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+          subEl.textContent = `RT 005 / RW 011 • Live ${jam}`;
+          if (showAlert) alert("Data berhasil disinkronkan dari Google Spreadsheet.");
+        } catch (err) {
+          console.error("Sinkronisasi gagal:", err);
+          subEl.textContent = "RT 005 / RW 011 • Cek Koneksi API";
+          if (showAlert) alert("Gagal menarik data. Pastikan Web App Apps Script di-deploy dengan akses Anyone.");
+        }
+      }
+
+      document.getElementById("aspirasiForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const url = getSetting(WEBHOOK_KEY, DEFAULT_CONFIG.webhookUrl);
+        const newEntry = {
+          Tanggal: new Date().toLocaleDateString("id-ID"),
+          Nama: document.getElementById("aspNama").value.trim(),
+          Kategori: document.getElementById("aspKategori").value,
+          Pesan: document.getElementById("aspPesan").value.trim(),
+          Foto1: document.getElementById("aspFoto1").value.trim()
+        };
+
+        appData.Aspirasi.push(newEntry);
+        saveCache();
+        renderAspirasi();
+        e.target.reset();
+
+        const notice = document.getElementById("aspNotice");
+        notice.classList.add("show");
+        setTimeout(() => notice.classList.remove("show"), 3500);
+
+        if (url && !url.includes("GANTI_DENGAN_ID")) {
+          try {
+            await fetch(url, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ sheet: "Aspirasi", action: "append", row: newEntry })
+            });
+            setTimeout(() => syncFromSheet(false), 1500);
+          } catch (err) {}
+        }
+      });
+
+      document.getElementById("btnSaveSettings").addEventListener("click", () => {
+        localStorage.setItem(WEBHOOK_KEY, document.getElementById("webhookUrl").value.trim());
+        localStorage.setItem(ICON_KEY, document.getElementById("iconUrl").value.trim());
+        localStorage.setItem(BG_KEY, document.getElementById("bgUrl").value.trim());
+
+        applyVisualSettings();
+        const notice = document.getElementById("connNotice");
+        notice.classList.add("show");
+        setTimeout(() => notice.classList.remove("show"), 3000);
+        syncFromSheet(true);
+      });
+
+      document.getElementById("btnResetCache").addEventListener("click", () => {
+        localStorage.removeItem(CACHE_KEY);
+        localStorage.removeItem(ICON_KEY);
+        localStorage.removeItem(BG_KEY);
+        appData = structuredClone(emptyData);
+        applyVisualSettings();
+        renderAll();
+        syncFromSheet(true);
+      });
+
+      updateRoleUI();
+      applyVisualSettings();
+      renderAll();
+      syncFromSheet(false);
+      setInterval(() => syncFromSheet(false), 15000);
+    })();
+  </script>
+</body>
+</html>
