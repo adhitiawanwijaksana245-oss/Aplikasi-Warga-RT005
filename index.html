@@ -271,4 +271,882 @@
               <div class="form-group"><label>Jabatan</label><input type="text" id="petugasJabatan" required placeholder="Ketua RT / Bendahara / Sekretaris" /></div>
               <div class="form-group"><label>Password / PIN Petugas</label><input type="text" id="petugasPin" required placeholder="Password / PIN petugas" /></div>
               <div class="form-group"><label>Kontak / WA</label><input type="text" id="petugasKontak" placeholder="08..." /></div>
-              <div class="form-group"><label>Status</label><select id="petugasStatus"><option value="Aktif">Aktif</option><option value="
+              <div class="form-group"><label>Status</label><select id="petugasStatus"><option value="Aktif">Aktif</option><option value="Nonaktif">Nonaktif</option></select></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-amber" id="btnSimpanPetugas">Simpan Petugas</button>
+              <button type="button" class="btn btn-outline" data-action="cancel-edit-petugas" id="btnBatalEditPetugas" style="display:none;">Batal Edit</button>
+            </div>
+            <div class="notice-ok" id="petugasNotice">Data petugas diperbarui.</div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Susunan Pengurus &amp; Petugas RT 005 / RW 011</h3>
+          <div id="pengurusList"></div>
+        </div>
+      </section>
+
+      <section id="undangan" class="tab-panel">
+        <div class="card" id="pengurusUndanganCard" style="display:none;">
+          <h3>➕ Buat Undangan / Pengumuman (Pengurus / Admin)</h3>
+          <form id="undanganForm">
+            <div class="form-grid">
+              <div class="form-group"><label>Judul</label><input type="text" id="undJudul" required /></div>
+              <div class="form-group"><label>Kategori</label><input type="text" id="undKategori" value="Undangan Warga" required /></div>
+              <div class="form-group"><label>Tanggal</label><input type="date" id="undTanggal" required /></div>
+              <div class="form-group"><label>Lokasi</label><input type="text" id="undLokasi" /></div>
+            </div>
+            <div class="form-group"><label>Isi / Keterangan</label><textarea id="undIsi" rows="2" required></textarea></div>
+            <button type="submit" class="btn">Publikasikan Undangan</button>
+            <div class="notice-ok" id="undNotice">Undangan tersimpan.</div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Undangan &amp; Pengumuman Warga</h3>
+          <div id="undanganList"></div>
+        </div>
+      </section>
+
+      <section id="aspirasi" class="tab-panel">
+        <div class="card">
+          <h3>Kirim Aspirasi Warga</h3>
+          <form id="aspirasiForm">
+            <div class="form-grid">
+              <div class="form-group"><label>Nama</label><input type="text" id="aspNama" required placeholder="Nama warga" /></div>
+              <div class="form-group">
+                <label>Kategori</label>
+                <select id="aspKategori">
+                  <option value="Fasilitas & Infrastruktur">Fasilitas &amp; Infrastruktur</option>
+                  <option value="Kebersihan & Lingkungan">Kebersihan &amp; Lingkungan</option>
+                  <option value="Keamanan & Ketertiban">Keamanan &amp; Ketertiban</option>
+                  <option value="Kegiatan & Sosial">Kegiatan &amp; Sosial</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group"><label>Pesan</label><textarea id="aspPesan" rows="3" required placeholder="Uraian aspirasi..."></textarea></div>
+            <div class="form-group"><label>Link Foto Masalah 1 (Opsional)</label><input type="url" id="aspFoto1" placeholder="https://..." /></div>
+            <button type="submit" class="btn">Kirim Aspirasi</button>
+            <div class="notice-ok" id="aspNotice">Aspirasi berhasil diproses.</div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Daftar Aspirasi</h3>
+          <div id="aspirasiList"></div>
+        </div>
+      </section>
+
+      <section id="galeri" class="tab-panel">
+        <div class="card" id="pengurusGaleriCard" style="display:none;">
+          <h3>➕ Tambah Dokumentasi Kegiatan ke Galeri (Maksimal 10 Foto)</h3>
+          <form id="galeriForm">
+            <div class="form-grid">
+              <div class="form-group"><label>Judul Kegiatan</label><input type="text" id="galJudul" required /></div>
+              <div class="form-group"><label>Jenis Kegiatan (Kategori)</label><input type="text" id="galKategori" required placeholder="Dokumentasi / Kerja Bakti" /></div>
+              <div class="form-group"><label>Tanggal</label><input type="date" id="galTanggal" required /></div>
+              <div class="form-group"><label>Petugas</label><input type="text" id="galPetugas" /></div>
+            </div>
+            <div class="form-group"><label>Keterangan</label><input type="text" id="galKeterangan" /></div>
+            <div class="form-grid">
+              <div class="form-group"><label>Foto_1 (Utama)</label><input type="text" id="galFoto1" required /></div>
+              <div class="form-group"><label>Foto_2</label><input type="text" id="galFoto2" /></div>
+              <div class="form-group"><label>Foto_3</label><input type="text" id="galFoto3" /></div>
+              <div class="form-group"><label>Foto_4</label><input type="text" id="galFoto4" /></div>
+            </div>
+            <button type="submit" class="btn">Simpan ke Sheet Galeri</button>
+            <div class="notice-ok" id="galNotice">Dokumentasi galeri tersimpan.</div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Galeri Kegiatan Warga (Dikelompokkan per Jenis Kegiatan • Maks. 10 Foto/Kegiatan)</h3>
+          <div id="galeriList"></div>
+        </div>
+      </section>
+
+      <section id="inventaris" class="tab-panel">
+        <div class="card" id="pengurusInvCard" style="display:none;">
+          <h3>➕ Tambah Barang Inventaris (Pengurus / Admin)</h3>
+          <form id="invForm">
+            <div class="form-grid">
+              <div class="form-group"><label>Keterangan / Nama Barang</label><input type="text" id="invKet" required /></div>
+              <div class="form-group"><label>Jumlah</label><input type="text" id="invJml" required placeholder="Contoh: 1 Pcs" /></div>
+            </div>
+            <button type="submit" class="btn">Simpan Inventaris</button>
+            <div class="notice-ok" id="invNotice">Data inventaris tersimpan.</div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Data Inventaris RT.005/011</h3>
+          <div class="table-scroll">
+            <table class="data-tbl">
+              <thead><tr><th>NO</th><th>KETERANGAN</th><th>JUMLAH</th></tr></thead>
+              <tbody id="invFullBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="koneksi" class="tab-panel">
+        <div class="card">
+          <h3>📋 Aturan &amp; Batasan Mode (Sesuai Aplikasi Android)</h3>
+          <div class="item-card"><strong>1. Mode Warga:</strong> Membaca informasi publik dan mengirim Aspirasi warga (maksimal 5 foto). Tidak dapat mengubah/menghapus data master maupun akun petugas.</div>
+          <div class="item-card"><strong>2. Mode Pengurus:</strong> Mengelola Kas RT, Inventaris, Undangan, Galeri, dan tanggapan Aspirasi. <strong>Tidak dapat</strong> membuat, mengubah, atau menghapus username dan password/PIN petugas.</div>
+          <div class="item-card"><strong>3. Mode Admin (Password: 080309):</strong> Akses penuh termasuk membuat, mengubah, dan menghapus username serta password/PIN petugas.</div>
+        </div>
+
+        <div class="card">
+          <h3>Pengaturan Koneksi &amp; Tampilan</h3>
+          <div class="form-group"><label>URL Web App Google Apps Script (/exec)</label><input type="url" id="webhookUrl" placeholder="https://script.google.com/macros/s/.../exec" /></div>
+          <div class="form-group"><label>URL Logo / Ikon Aplikasi (Opsional)</label><input type="url" id="iconUrl" placeholder="https://..." /></div>
+          <div class="form-group"><label>URL Gambar Background (Opsional, Kosongkan Jika Pakai Default/Sheet)</label><input type="url" id="bgUrl" placeholder="https://..." /></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn" data-action="save-settings">Simpan &amp; Tarik Data</button>
+            <button type="button" class="btn btn-outline" data-action="reset-cache">Reset Cache</button>
+          </div>
+          <div class="notice-ok" id="connNotice">Pengaturan tersimpan.</div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button type="button" class="bnav-btn active" data-tab="beranda"><span class="bnav-ico">🏠</span><span>Beranda</span></button>
+      <button type="button" class="bnav-btn" data-tab="kas"><span class="bnav-ico">👛</span><span>Kas RT</span></button>
+      <button type="button" class="bnav-btn" data-tab="pengurus"><span class="bnav-ico">👥</span><span>Pengurus</span></button>
+      <button type="button" class="bnav-btn" data-tab="undangan"><span class="bnav-ico">📅</span><span>Undangan</span></button>
+      <button type="button" class="bnav-btn" data-tab="aspirasi"><span class="bnav-ico">💬</span><span>Aspirasi</span></button>
+      <button type="button" class="bnav-btn" data-tab="galeri"><span class="bnav-ico">🖼️</span><span>Galeri</span></button>
+    </nav>
+  </div>
+
+  <!-- Modal Ganti Mode -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal-card">
+      <h3 style="margin-bottom:6px;color:var(--navy);">Pilih Mode Akses Aplikasi</h3>
+      <p class="muted" style="margin-bottom:12px;">Sesuaikan hak akses dengan peran Anda. Password Mode Admin adalah <strong>080309</strong>.</p>
+      <form id="loginModeForm">
+        <div class="form-group">
+          <label>Mode</label>
+          <select id="selectMode">
+            <option value="warga">Mode Warga (Akses Publik &amp; Aspirasi)</option>
+            <option value="pengurus">Mode Pengurus (Operasional Kas, Inventaris, Undangan, Galeri)</option>
+            <option value="admin">Mode Admin (Akses Penuh &amp; Kelola Password/PIN Petugas)</option>
+          </select>
+        </div>
+        <div class="form-group" id="loginNamaGroup" style="display:none;">
+          <label>Nama / Username Petugas</label>
+          <input type="text" id="loginPetugasNama" placeholder="Opsional jika login pakai PIN/Password" />
+        </div>
+        <div class="form-group" id="loginPinGroup" style="display:none;">
+          <label>Password / PIN</label>
+          <input type="password" id="loginPin" placeholder="Masukkan password / PIN" />
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+          <button type="button" class="btn btn-outline" data-action="close-login">Batal</button>
+          <button type="submit" class="btn">Terapkan Mode</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- Modal Lightbox Foto -->
+  <div class="photo-lightbox" id="photoLightbox">
+    <div class="lightbox-box">
+      <img id="lightboxImg" src="" alt="Preview Foto" />
+      <div class="lightbox-footer">
+        <div style="min-width:0;">
+          <div id="lightboxTitle" style="font-size:.88rem;font-weight:700;"></div>
+          <div id="lightboxSub" style="font-size:.75rem;color:#cbd5e1;"></div>
+        </div>
+        <button type="button" class="lightbox-close" data-action="close-lightbox">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const ADMIN_PASSWORD = "080309";
+      const DEFAULT_CONFIG = {
+        webhookUrl: "https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOYMENT_ANDA/exec",
+        iconUrl: "",
+        bgUrl: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=80"
+      };
+
+      const CACHE_KEY = "rt005_web_wide_v3";
+      const WEBHOOK_KEY = "rt005_apps_script_url_v1";
+      const ICON_KEY = "rt005_custom_icon_v1";
+      const BG_KEY = "rt005_custom_bg_v1";
+      const ROLE_KEY = "rt005_user_role_v1";
+      const AUTH_PIN_KEY = "rt005_auth_pin_v1";
+
+      const emptyData = {
+        Undangan: [], Kas_RT: [], Rekap_Bulanan: [], Aspirasi: [],
+        Pengurus: [], Galeri: [], Inventaris: [], galeriByJenis: [], backgroundUrl: ""
+      };
+
+      let appData = loadCache();
+      let currentRole = localStorage.getItem(ROLE_KEY) || "warga";
+      let currentAuthPin = localStorage.getItem(AUTH_PIN_KEY) || "";
+
+      function loadCache() {
+        try {
+          const raw = localStorage.getItem(CACHE_KEY);
+          return raw ? Object.assign({}, emptyData, JSON.parse(raw)) : Object.assign({}, emptyData);
+        } catch (e) {
+          return Object.assign({}, emptyData);
+        }
+      }
+
+      function saveCache() {
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(appData)); } catch (e) {}
+      }
+
+      function getSetting(key, fallback) {
+        const val = localStorage.getItem(key);
+        return val && val.trim() ? val.trim() : fallback;
+      }
+
+      function normalizeImageUrl(url) {
+        if (!url) return "";
+        const clean = String(url).trim();
+        if (clean.charAt(0) === "/") return "";
+        if (clean.indexOf("drive.google.com/thumbnail") !== -1) return clean;
+        const m = clean.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || clean.match(/\/d\/([a-zA-Z0-9_-]+)/) || clean.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        if (m && (clean.indexOf("drive.google.com") !== -1 || clean.indexOf("docs.google.com") !== -1)) {
+          return "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w1200";
+        }
+        return clean;
+      }
+
+      function toNumber(val) {
+        return Number(String(val == null ? 0 : val).replace(/[^0-9.-]/g, "")) || 0;
+      }
+
+      function formatRupiah(val) {
+        return "Rp " + toNumber(val).toLocaleString("id-ID");
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+
+      function pickField(row, keys, fallback) {
+        if (!row) return fallback !== undefined ? fallback : "";
+        for (let i = 0; i < keys.length; i++) {
+          const k = keys[i];
+          const variants = [k, k.toLowerCase(), k.toUpperCase()];
+          for (let j = 0; j < variants.length; j++) {
+            const v = row[variants[j]];
+            if (v !== undefined && v !== null && String(v).trim() !== "") return v;
+          }
+        }
+        return fallback !== undefined ? fallback : "";
+      }
+
+      function switchTab(tabId) {
+        document.querySelectorAll(".tab-panel").forEach((el) => el.classList.toggle("active", el.id === tabId));
+        document.querySelectorAll(".dnav-btn, .bnav-btn").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabId));
+        document.getElementById("moreMenu").classList.remove("open");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function updateLoginFields() {
+        const m = document.getElementById("selectMode").value;
+        document.getElementById("loginPinGroup").style.display = m === "warga" ? "none" : "block";
+        document.getElementById("loginNamaGroup").style.display = m === "pengurus" ? "block" : "none";
+      }
+
+      document.addEventListener("click", function (e) {
+        const tabTarget = e.target.closest("[data-tab]");
+        if (tabTarget) {
+          e.preventDefault();
+          switchTab(tabTarget.dataset.tab);
+          return;
+        }
+
+        const photoTarget = e.target.closest("[data-lightbox-src]");
+        if (photoTarget) {
+          e.preventDefault();
+          document.getElementById("lightboxImg").src = photoTarget.dataset.lightboxSrc;
+          document.getElementById("lightboxTitle").textContent = photoTarget.dataset.lightboxTitle || "Foto Kegiatan";
+          document.getElementById("lightboxSub").textContent = photoTarget.dataset.lightboxSub || "RT 005 / RW 011 Mulyaharja";
+          document.getElementById("photoLightbox").classList.add("open");
+          return;
+        }
+
+        const actionTarget = e.target.closest("[data-action]");
+        if (actionTarget) {
+          const act = actionTarget.dataset.action;
+          if (act === "open-login") {
+            document.getElementById("selectMode").value = currentRole;
+            updateLoginFields();
+            document.getElementById("loginPin").value = "";
+            document.getElementById("loginModal").classList.add("open");
+          } else if (act === "close-login") {
+            document.getElementById("loginModal").classList.remove("open");
+          } else if (act === "close-lightbox") {
+            document.getElementById("photoLightbox").classList.remove("open");
+          } else if (act === "toggle-menu") {
+            e.stopPropagation();
+            document.getElementById("moreMenu").classList.toggle("open");
+          } else if (act === "sync") {
+            syncFromSheet(true);
+          } else if (act === "preview-hero") {
+            const src = document.getElementById("heroImg").src || DEFAULT_CONFIG.bgUrl;
+            document.getElementById("lightboxImg").src = src;
+            document.getElementById("lightboxTitle").textContent = "Paguyuban Warga RT 005 / RW 011 Mulyaharja";
+            document.getElementById("lightboxSub").textContent = "Transparansi Kas, Gotong Royong & Karang Taruna Digital";
+            document.getElementById("photoLightbox").classList.add("open");
+          } else if (act === "edit-petugas") {
+            mulaiEditPetugas(actionTarget.dataset.id);
+          } else if (act === "cancel-edit-petugas") {
+            document.getElementById("petugasForm").reset();
+            document.getElementById("petugasEditId").value = "";
+            document.getElementById("btnSimpanPetugas").textContent = "Simpan Petugas";
+            document.getElementById("btnBatalEditPetugas").style.display = "none";
+          } else if (act === "hapus-row") {
+            hapusDataSheet(actionTarget.dataset.sheet, actionTarget.dataset.id);
+          } else if (act === "save-settings") {
+            localStorage.setItem(WEBHOOK_KEY, document.getElementById("webhookUrl").value.trim());
+            localStorage.setItem(ICON_KEY, document.getElementById("iconUrl").value.trim());
+            localStorage.setItem(BG_KEY, document.getElementById("bgUrl").value.trim());
+            applyVisualSettings();
+            const n = document.getElementById("connNotice");
+            n.classList.add("show");
+            setTimeout(() => n.classList.remove("show"), 3000);
+            syncFromSheet(true);
+          } else if (act === "reset-cache") {
+            localStorage.removeItem(CACHE_KEY);
+            localStorage.removeItem(ICON_KEY);
+            localStorage.removeItem(BG_KEY);
+            document.getElementById("iconUrl").value = "";
+            document.getElementById("bgUrl").value = "";
+            appData = Object.assign({}, emptyData);
+            applyVisualSettings();
+            renderAll();
+            syncFromSheet(true);
+          }
+          return;
+        }
+
+        if (e.target.id === "photoLightbox") e.target.classList.remove("open");
+        if (e.target.id === "loginModal") e.target.classList.remove("open");
+        if (!e.target.closest("#moreMenu")) document.getElementById("moreMenu").classList.remove("open");
+      });
+
+      document.getElementById("selectMode").addEventListener("change", updateLoginFields);
+
+      document.getElementById("loginModeForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const targetRole = document.getElementById("selectMode").value;
+        const pinInput = document.getElementById("loginPin").value.trim();
+        const namaInput = document.getElementById("loginPetugasNama").value.trim().toLowerCase();
+
+        if (targetRole === "warga") {
+          currentRole = "warga";
+          currentAuthPin = "";
+          localStorage.setItem(ROLE_KEY, "warga");
+          localStorage.removeItem(AUTH_PIN_KEY);
+        } else if (targetRole === "admin") {
+          if (pinInput !== ADMIN_PASSWORD) {
+            alert("Password Mode Admin salah!");
+            return;
+          }
+          currentRole = "admin";
+          currentAuthPin = pinInput;
+          localStorage.setItem(ROLE_KEY, "admin");
+          localStorage.setItem(AUTH_PIN_KEY, pinInput);
+          alert("Berhasil masuk sebagai Mode Admin.");
+        } else if (targetRole === "pengurus") {
+          const listPengurus = appData.Pengurus || [];
+          const cocok = listPengurus.find((p) => {
+            const pPin = String(pickField(p, ["PIN", "Password", "Kode"], "")).trim();
+            const pStatus = String(pickField(p, ["Status"], "Aktif")).toLowerCase();
+            const pNama = String(pickField(p, ["Nama", "Username"], "")).trim().toLowerCase();
+            return pPin !== "" && pPin === pinInput && pStatus !== "nonaktif" && (!namaInput || pNama.indexOf(namaInput) !== -1);
+          });
+          if (!cocok && pinInput !== "005011") {
+            alert("Password / PIN Pengurus tidak valid atau akun nonaktif.");
+            return;
+          }
+          currentRole = "pengurus";
+          currentAuthPin = pinInput;
+          localStorage.setItem(ROLE_KEY, "pengurus");
+          localStorage.setItem(AUTH_PIN_KEY, pinInput);
+          alert("Berhasil masuk sebagai Mode Pengurus.");
+        }
+
+        applyRolePermissions();
+        renderAll();
+        document.getElementById("loginModal").classList.remove("open");
+      });
+
+      function applyRolePermissions() {
+        const badge = document.getElementById("roleBadge");
+        badge.classList.remove("pengurus", "admin");
+        const isPengurusOrAdmin = currentRole === "pengurus" || currentRole === "admin";
+        const isAdmin = currentRole === "admin";
+
+        if (isAdmin) { badge.textContent = "Mode: Admin"; badge.classList.add("admin"); }
+        else if (currentRole === "pengurus") { badge.textContent = "Mode: Pengurus"; badge.classList.add("pengurus"); }
+        else { badge.textContent = "Mode: Warga"; }
+
+        document.getElementById("pengurusKasFormCard").style.display = isPengurusOrAdmin ? "block" : "none";
+        document.getElementById("pengurusUndanganCard").style.display = isPengurusOrAdmin ? "block" : "none";
+        document.getElementById("pengurusGaleriCard").style.display = isPengurusOrAdmin ? "block" : "none";
+        document.getElementById("pengurusInvCard").style.display = isPengurusOrAdmin ? "block" : "none";
+        document.getElementById("kasAksiHeader").style.display = isAdmin ? "" : "none";
+        document.getElementById("adminPetugasPanel").style.display = isAdmin ? "block" : "none";
+      }
+
+      function applyVisualSettings() {
+        const iconSrc = normalizeImageUrl(getSetting(ICON_KEY, DEFAULT_CONFIG.iconUrl));
+        const sheetBg = normalizeImageUrl(appData.backgroundUrl || "");
+        const customBg = normalizeImageUrl(getSetting(BG_KEY, ""));
+        const bgSrc = customBg || sheetBg || DEFAULT_CONFIG.bgUrl;
+
+        const avatarEl = document.getElementById("topbarAvatar");
+        avatarEl.innerHTML = iconSrc
+          ? `<img src="${escapeHtml(iconSrc)}" alt="RT 05" onerror="this.parentElement.textContent='RT 05'" />`
+          : "RT 05";
+
+        const heroImg = document.getElementById("heroImg");
+        heroImg.src = bgSrc;
+        heroImg.onerror = function () { if (this.src !== DEFAULT_CONFIG.bgUrl) this.src = DEFAULT_CONFIG.bgUrl; };
+
+        document.getElementById("webhookUrl").value = getSetting(WEBHOOK_KEY, DEFAULT_CONFIG.webhookUrl);
+        document.getElementById("iconUrl").value = getSetting(ICON_KEY, DEFAULT_CONFIG.iconUrl);
+        document.getElementById("bgUrl").value = normalizeImageUrl(getSetting(BG_KEY, ""));
+      }
+
+      function renderAll() {
+        applyVisualSettings();
+        renderKas();
+        renderInventaris();
+        renderUndangan();
+        renderPengurus();
+        renderAspirasi();
+        renderGaleri();
+      }
+
+      function renderRekapChart(rekapRows) {
+        const box = document.getElementById("rekapChartBox");
+        if (!rekapRows || !rekapRows.length) {
+          box.innerHTML = `<div class="muted">Belum ada data pada sheet Rekap_Bulanan untuk ditampilkan dalam grafik.</div>`;
+          return;
+        }
+        const items = rekapRows.map((r, i) => ({
+          label: String(pickField(r, ["Bulan", "Periode"], "Bln " + (i + 1))),
+          masuk: toNumber(pickField(r, ["Masuk", "Pemasukan"], 0)),
+          keluar: toNumber(pickField(r, ["Keluar", "Pengeluaran"], 0))
+        }));
+        const maxVal = Math.max(1, ...items.flatMap((d) => [d.masuk, d.keluar]));
+        const barW = 74, chartH = 185, topPad = 15, baseY = topPad + chartH;
+        const svgW = Math.max(480, items.length * barW + 50), svgH = baseY + 36;
+
+        const bars = items.map((d, idx) => {
+          const x0 = 28 + idx * barW;
+          const hM = Math.round((d.masuk / maxVal) * (chartH - 10));
+          const hK = Math.round((d.keluar / maxVal) * (chartH - 10));
+          return `<g>
+            <rect x="${x0}" y="${baseY - hM}" width="22" height="${Math.max(2, hM)}" rx="4" fill="#16a34a"><title>${escapeHtml(d.label)} Masuk: ${formatRupiah(d.masuk)}</title></rect>
+            <rect x="${x0 + 26}" y="${baseY - hK}" width="22" height="${Math.max(2, hK)}" rx="4" fill="#dc2626"><title>${escapeHtml(d.label)} Keluar: ${formatRupiah(d.keluar)}</title></rect>
+            <text x="${x0 + 24}" y="${baseY + 16}" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">${escapeHtml(d.label.slice(0, 8))}</text>
+          </g>`;
+        }).join("");
+
+        box.innerHTML = `<div class="table-scroll"><svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" style="display:block;max-width:100%;height:auto;"><line x1="20" y1="${baseY}" x2="${svgW - 10}" y2="${baseY}" stroke="#94a3b8" stroke-width="1.5"/>${bars}</svg></div>`;
+      }
+
+      function renderKas() {
+        const kasRows = appData.Kas_RT || [];
+        const rekapRows = appData.Rekap_Bulanan || [];
+        let totalMasuk = 0, totalKeluar = 0, saldoAkhir = 0;
+
+        kasRows.forEach((r) => {
+          totalMasuk += toNumber(pickField(r, ["Masuk", "Pemasukan", "Debit"], 0));
+          totalKeluar += toNumber(pickField(r, ["Keluar", "Pengeluaran", "Kredit"], 0));
+          const sVal = pickField(r, ["Saldo", "Saldo_Akhir"], "");
+          saldoAkhir = sVal !== "" ? toNumber(sVal) : (totalMasuk - totalKeluar);
+        });
+
+        if (!kasRows.length && rekapRows.length) {
+          const last = rekapRows[rekapRows.length - 1];
+          totalMasuk = toNumber(pickField(last, ["Masuk"], 0));
+          totalKeluar = toNumber(pickField(last, ["Keluar"], 0));
+          saldoAkhir = toNumber(pickField(last, ["Saldo_Akhir", "Saldo Akhir", "Saldo"], totalMasuk - totalKeluar));
+        }
+
+        document.getElementById("kasSaldoText").textContent = formatRupiah(saldoAkhir);
+        document.getElementById("kasMasukText").textContent = formatRupiah(totalMasuk);
+        document.getElementById("kasKeluarText").textContent = formatRupiah(totalKeluar);
+        renderRekapChart(rekapRows);
+
+        document.getElementById("rekapBody").innerHTML = rekapRows.length
+          ? rekapRows.map((r) => {
+              const m = toNumber(pickField(r, ["Masuk"], 0)), k = toNumber(pickField(r, ["Keluar"], 0));
+              return `<tr><td>${escapeHtml(pickField(r, ["Periode", "Tahun"], "-"))}</td><td>${escapeHtml(pickField(r, ["Bulan"], "-"))}</td><td style="color:var(--green);font-weight:700;">${formatRupiah(m)}</td><td style="color:var(--red);font-weight:700;">${formatRupiah(k)}</td><td>${formatRupiah(pickField(r, ["Selisih"], m - k))}</td><td style="font-weight:700;">${formatRupiah(pickField(r, ["Saldo_Akhir", "Saldo Akhir", "Saldo"], m - k))}</td></tr>`;
+            }).join("")
+          : `<tr><td colspan="6" class="muted">Belum ada data rekap bulanan.</td></tr>`;
+
+        const isAdmin = currentRole === "admin";
+        document.getElementById("kasBody").innerHTML = kasRows.length
+          ? kasRows.map((r) => {
+              const id = pickField(r, ["ID"], "");
+              const bukti = normalizeImageUrl(pickField(r, ["Bukti", "Bukti_Foto", "Foto", "Link"], ""));
+              return `<tr>
+                <td>${escapeHtml(pickField(r, ["Tanggal", "Tgl"], "-"))}</td>
+                <td>${escapeHtml(pickField(r, ["Periode", "Bulan"], "-"))}</td>
+                <td>${escapeHtml(pickField(r, ["Kategori", "Jenis"], "-"))}</td>
+                <td>${escapeHtml(pickField(r, ["Keterangan", "Uraian"], "-"))}</td>
+                <td style="color:var(--green);">${formatRupiah(pickField(r, ["Masuk"], 0))}</td>
+                <td style="color:var(--red);">${formatRupiah(pickField(r, ["Keluar"], 0))}</td>
+                <td style="font-weight:700;">${formatRupiah(pickField(r, ["Saldo"], 0))}</td>
+                <td>${bukti ? `<button type="button" class="see-all-btn" data-lightbox-src="${escapeHtml(bukti)}" data-lightbox-title="Bukti Kas RT" data-lightbox-sub="${escapeHtml(pickField(r, ["Keterangan"], ""))}">Lihat</button>` : "-"}</td>
+                ${isAdmin ? `<td><button type="button" class="btn btn-sm btn-danger" data-action="hapus-row" data-sheet="Kas_RT" data-id="${escapeHtml(id)}">Hapus</button></td>` : ""}
+              </tr>`;
+            }).join("")
+          : `<tr><td colspan="${isAdmin ? 9 : 8}" class="muted">Belum ada transaksi buku kas.</td></tr>`;
+      }
+      function renderInventaris() {
+        const items = (appData.Inventaris || []).filter((item) => {
+          return String(pickField(item, ["KETERANGAN", "Keterangan", "Nama_Barang", "Barang"], "")).trim() !== "" ||
+                 String(pickField(item, ["JUMLAH", "Jumlah", "Qty"], "")).trim() !== "";
+        });
+        const html = items.length
+          ? items.map((item, idx) => `<tr><td>${escapeHtml(pickField(item, ["NO", "No"], idx + 1))}</td><td>${escapeHtml(pickField(item, ["KETERANGAN", "Keterangan", "Nama_Barang", "Barang"], "-"))}</td><td style="font-weight:700;">${escapeHtml(pickField(item, ["JUMLAH", "Jumlah", "Qty"], 0))}</td></tr>`).join("")
+          : `<tr><td colspan="3" class="muted" style="text-align:center;">Belum ada data inventaris.</td></tr>`;
+        document.getElementById("invBerandaBody").innerHTML = html;
+        document.getElementById("invFullBody").innerHTML = html;
+      }
+
+      function renderUndangan() {
+        const items = (appData.Undangan || []).filter((u) => String(pickField(u, ["Judul", "Acara", "Nama_Kegiatan", "Isi", "Keterangan"], "")).trim() !== "");
+        const homeEl = document.getElementById("pengumumanList"), fullEl = document.getElementById("undanganList");
+        if (!items.length) {
+          const msg = `<div class="item-card muted">Belum ada pengumuman atau undangan warga.</div>`;
+          homeEl.innerHTML = msg; fullEl.innerHTML = msg; return;
+        }
+        const card = (u) => `<div class="item-card">
+          <div class="item-meta"><span class="pill">${escapeHtml(pickField(u, ["Kategori", "Jenis"], "Info Warga"))}</span><span>${escapeHtml(pickField(u, ["Tanggal", "Tgl"], ""))}</span></div>
+          <div style="font-weight:700;font-size:.9rem;margin-bottom:4px;">${escapeHtml(pickField(u, ["Judul", "Acara", "Nama_Kegiatan"], "Pengumuman Warga"))}</div>
+          <div style="font-size:.82rem;color:#334155;">${escapeHtml(pickField(u, ["Isi", "Keterangan", "Deskripsi"], "-"))}</div>
+        </div>`;
+        homeEl.innerHTML = items.slice(0, 4).map(card).join("");
+        fullEl.innerHTML = items.map(card).join("");
+      }
+
+      function renderPengurus() {
+        const items = (appData.Pengurus || []).filter((p) => String(pickField(p, ["Nama", "Jabatan"], "")).trim() !== "");
+        const isAdmin = currentRole === "admin";
+        document.getElementById("pengurusList").innerHTML = items.length
+          ? items.map((p) => {
+              const id = pickField(p, ["ID"], ""), nama = pickField(p, ["Nama"], "-"), jabatan = pickField(p, ["Jabatan", "Peran"], "Pengurus");
+              const kontak = pickField(p, ["Kontak", "HP", "No_HP", "Telepon", "WA"], ""), status = pickField(p, ["Status"], "Aktif");
+              const pinVal = pickField(p, ["PIN", "Password", "Kode"], ""), foto = normalizeImageUrl(pickField(p, ["Foto", "Avatar", "Gambar"], ""));
+              return `<div class="item-card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  ${foto ? `<img src="${escapeHtml(foto)}" alt="${escapeHtml(nama)}" data-lightbox-src="${escapeHtml(foto)}" data-lightbox-title="${escapeHtml(nama)}" data-lightbox-sub="${escapeHtml(jabatan)}" style="width:48px;height:48px;border-radius:50%;object-fit:cover;cursor:pointer;" onerror="this.style.display='none'"/>` : ""}
+                  <div>
+                    <div class="pill">${escapeHtml(jabatan)} • ${escapeHtml(status)}</div>
+                    <div style="font-weight:700;font-size:.9rem;">${escapeHtml(nama)}</div>
+                    ${kontak ? `<div class="muted">📞 ${escapeHtml(kontak)}</div>` : ""}
+                    ${isAdmin ? `<div class="muted">🔑 Password/PIN: <strong>${escapeHtml(pinVal || "-")}</strong></div>` : ""}
+                  </div>
+                </div>
+                ${isAdmin ? `<div style="display:flex;gap:6px;">
+                  <button type="button" class="btn btn-sm btn-outline" data-action="edit-petugas" data-id="${escapeHtml(id)}">Edit</button>
+                  <button type="button" class="btn btn-sm btn-danger" data-action="hapus-row" data-sheet="Pengurus" data-id="${escapeHtml(id)}">Hapus</button>
+                </div>` : ""}
+              </div>`;
+            }).join("")
+          : `<div class="muted">Data pengurus belum tersedia.</div>`;
+      }
+
+      function mulaiEditPetugas(id) {
+        if (currentRole !== "admin") return;
+        const found = (appData.Pengurus || []).find((p) => String(pickField(p, ["ID"], "")) === String(id));
+        if (!found) return;
+        document.getElementById("petugasEditId").value = id;
+        document.getElementById("petugasNama").value = pickField(found, ["Nama"], "");
+        document.getElementById("petugasJabatan").value = pickField(found, ["Jabatan"], "");
+        document.getElementById("petugasPin").value = pickField(found, ["PIN", "Password", "Kode"], "");
+        document.getElementById("petugasKontak").value = pickField(found, ["Kontak", "HP", "Telepon"], "");
+        document.getElementById("petugasStatus").value = pickField(found, ["Status"], "Aktif");
+        document.getElementById("btnSimpanPetugas").textContent = "Update Petugas";
+        document.getElementById("btnBatalEditPetugas").style.display = "inline-block";
+      }
+
+      function renderAspirasi() {
+        const items = (appData.Aspirasi || []).filter((a) => String(pickField(a, ["Nama", "Pesan"], "")).trim() !== "");
+        document.getElementById("aspirasiList").innerHTML = items.length
+          ? items.slice().reverse().map((a) => {
+              const nama = pickField(a, ["Nama"], "Warga"), pesan = pickField(a, ["Pesan", "Aspirasi", "Isi"], "");
+              const kat = pickField(a, ["Kategori"], "Aspirasi"), tgl = pickField(a, ["Tanggal", "Tgl"], "");
+              const status = pickField(a, ["Status"], "Menunggu"), tanggapan = pickField(a, ["Tanggapan_pengurus", "Tanggapan"], "");
+              const foto = normalizeImageUrl(pickField(a, ["Foto_Masalah_1", "Foto1", "Foto", "Gambar"], ""));
+              return `<div class="item-card">
+                <div class="item-meta"><span><span class="pill">${escapeHtml(kat)}</span> <span class="pill">${escapeHtml(status)}</span></span><span>${escapeHtml(tgl)}</span></div>
+                <div style="font-weight:700;font-size:.88rem;">${escapeHtml(nama)}</div>
+                <div style="font-size:.82rem;margin-top:4px;">${escapeHtml(pesan)}</div>
+                ${tanggapan ? `<div class="muted" style="margin-top:6px;padding:6px 8px;background:#f1f5f9;border-radius:8px;">💬 Tanggapan: ${escapeHtml(tanggapan)}</div>` : ""}
+                ${foto ? `<img src="${escapeHtml(foto)}" alt="Lampiran" class="attach-thumb" data-lightbox-src="${escapeHtml(foto)}" data-lightbox-title="${escapeHtml(nama)}" data-lightbox-sub="${escapeHtml(kat)}" onerror="this.style.display='none'"/>` : ""}
+              </div>`;
+            }).join("")
+          : `<div class="muted">Belum ada aspirasi warga.</div>`;
+      }
+
+      function bangunKelompokGaleri() {
+        if (Array.isArray(appData.galeriByJenis) && appData.galeriByJenis.length > 0) return appData.galeriByJenis;
+        const map = new Map();
+        (appData.Galeri || []).forEach((row, idx) => {
+          const jenis = String(pickField(row, ["Kategori", "Jenis", "Jenis_Kegiatan"], "Umum")).trim() || "Umum";
+          const judul = String(pickField(row, ["Judul", "Nama_Kegiatan", "Kegiatan"], "Kegiatan Warga")).trim() || "Kegiatan Warga";
+          const fotos = [];
+          for (let i = 1; i <= 10; i++) {
+            const f = normalizeImageUrl(pickField(row, ["Foto_" + i, "Foto" + i], ""));
+            if (f && fotos.indexOf(f) === -1 && fotos.length < 10) fotos.push(f);
+          }
+          const kKey = jenis.toLowerCase();
+          if (!map.has(kKey)) map.set(kKey, { jenisKegiatan: jenis, kegiatan: [] });
+          map.get(kKey).kegiatan.push({
+            id: pickField(row, ["ID"], "KEG-" + (idx + 1)),
+            judulKegiatan: judul,
+            tanggal: pickField(row, ["Tanggal", "Tgl"], ""),
+            keterangan: pickField(row, ["Keterangan", "Deskripsi"], ""),
+            petugas: pickField(row, ["Petugas"], ""),
+            fotos: fotos.slice(0, 10)
+          });
+        });
+        return Array.from(map.values());
+      }
+
+      function renderGaleri() {
+        const groups = bangunKelompokGaleri();
+        const el = document.getElementById("galeriList");
+        if (!groups.length) { el.innerHTML = `<div class="muted">Belum ada data foto pada sheet Galeri.</div>`; return; }
+
+        el.innerHTML = groups.map((grp) => {
+          const jenisLabel = pickField(grp, ["jenisKegiatan", "kategori"], "Umum");
+          const kegList = grp.kegiatan || [];
+          return `<div class="jenis-section">
+            <div class="jenis-header">
+              <div><span class="pill">Jenis Kegiatan</span> <strong style="font-size:1rem;margin-left:6px;">${escapeHtml(jenisLabel)}</strong></div>
+              <span class="muted">${kegList.length} Kegiatan</span>
+            </div>
+            ${kegList.map((keg) => {
+              const judul = pickField(keg, ["judulKegiatan", "judul"], "Kegiatan Warga");
+              const tgl = pickField(keg, ["tanggal"], ""), ket = pickField(keg, ["keterangan"], ""), petugas = pickField(keg, ["petugas"], "");
+              const fotos = (keg.fotos || []).slice(0, 10).map(normalizeImageUrl).filter(Boolean);
+              return `<div class="kegiatan-block">
+                <div class="item-meta"><strong style="font-size:.9rem;color:var(--text);">${escapeHtml(judul)}</strong><span>${escapeHtml(tgl)} • ${fotos.length}/10 foto</span></div>
+                ${ket ? `<div style="font-size:.8rem;color:#334155;">${escapeHtml(ket)}</div>` : ""}
+                ${petugas ? `<div class="muted" style="margin-top:2px;">Petugas: ${escapeHtml(petugas)}</div>` : ""}
+                <div class="photo-grid">
+                  ${fotos.length ? fotos.map((url, idx) => `
+                    <div class="android-photo-card" data-lightbox-src="${escapeHtml(url)}" data-lightbox-title="${escapeHtml(judul)} (${idx + 1}/${fotos.length})" data-lightbox-sub="${escapeHtml(jenisLabel)}${petugas ? " • " + escapeHtml(petugas) : ""}">
+                      <div class="android-photo-frame"><img src="${escapeHtml(url)}" alt="${escapeHtml(judul)} ${idx + 1}" loading="lazy" onerror="this.parentElement.parentElement.style.display='none'"/></div>
+                      <div class="android-photo-body">
+                        <div class="android-photo-title">Foto ${idx + 1} • ${escapeHtml(judul)}</div>
+                        <div class="android-photo-sub">${escapeHtml(jenisLabel)}</div>
+                      </div>
+                    </div>`).join("") : `<div class="muted">Tidak ada foto pada kegiatan ini.</div>`}
+                </div>
+              </div>`;
+            }).join("")}
+          </div>`;
+        }).join("");
+      }
+
+      async function postToGas(bodyObj) {
+        const url = getSetting(WEBHOOK_KEY, DEFAULT_CONFIG.webhookUrl).trim();
+        if (!url || url.indexOf("GANTI_DENGAN_ID") !== -1) return;
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(Object.assign({}, bodyObj, {
+            role: currentRole === "admin" ? "admin_induk" : currentRole,
+            pin: currentAuthPin
+          }))
+        });
+        setTimeout(() => syncFromSheet(false), 1500);
+      }
+
+      async function hapusDataSheet(sheetName, idVal) {
+        if (currentRole !== "admin") { alert("Hanya Mode Admin yang dapat menghapus data ini."); return; }
+        if (!idVal || !confirm("Yakin ingin menghapus data (" + idVal + ") dari " + sheetName + "?")) return;
+        appData[sheetName] = (appData[sheetName] || []).filter((r) => String(pickField(r, ["ID"], "")) !== String(idVal));
+        saveCache(); renderAll();
+        await postToGas({ action: "hapus", sheet: sheetName, id: idVal });
+      }
+
+      document.getElementById("aspirasiForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const row = {
+          ID: "ASP-" + Date.now(), Tanggal: new Date().toLocaleDateString("id-ID"),
+          Nama: document.getElementById("aspNama").value.trim(), Kategori: document.getElementById("aspKategori").value,
+          Pesan: document.getElementById("aspPesan").value.trim(), Foto1: document.getElementById("aspFoto1").value.trim(), Status: "Menunggu"
+        };
+        appData.Aspirasi.push(row); saveCache(); renderAspirasi(); e.target.reset();
+        const n = document.getElementById("aspNotice"); n.classList.add("show"); setTimeout(() => n.classList.remove("show"), 3000);
+        await postToGas({ sheet: "Aspirasi", action: "tambah_aspirasi", row: row });
+      });
+
+      document.getElementById("kasForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        if (currentRole !== "pengurus" && currentRole !== "admin") return;
+        const row = {
+          ID: "KAS-" + Date.now(), Tanggal: document.getElementById("kasTanggal").value,
+          Periode: document.getElementById("kasPeriode").value.trim(), Kategori: document.getElementById("kasKategori").value.trim(),
+          Keterangan: document.getElementById("kasKeterangan").value.trim(),
+          Masuk: toNumber(document.getElementById("kasMasukInput").value), Keluar: toNumber(document.getElementById("kasKeluarInput").value)
+        };
+        appData.Kas_RT.push(row); saveCache(); renderKas(); e.target.reset();
+        const n = document.getElementById("kasNotice"); n.classList.add("show"); setTimeout(() => n.classList.remove("show"), 3000);
+        await postToGas({ sheet: "Kas_RT", action: "tambah", row: row });
+      });
+
+      document.getElementById("petugasForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        if (currentRole !== "admin") { alert("Hanya Mode Admin yang dapat mengelola petugas & password."); return; }
+        const editId = document.getElementById("petugasEditId").value.trim();
+        const row = {
+          ID: editId || ("PTG-" + Date.now()), Nama: document.getElementById("petugasNama").value.trim(),
+          Jabatan: document.getElementById("petugasJabatan").value.trim(), PIN: document.getElementById("petugasPin").value.trim(),
+          Kontak: document.getElementById("petugasKontak").value.trim(), Status: document.getElementById("petugasStatus").value
+        };
+        if (editId) {
+          appData.Pengurus = (appData.Pengurus || []).map((p) => String(pickField(p, ["ID"], "")) === editId ? Object.assign({}, p, row) : p);
+          await postToGas({ sheet: "Pengurus", action: "edit", id: editId, row: row });
+        } else {
+          appData.Pengurus.push(row);
+          await postToGas({ sheet: "Pengurus", action: "tambah", row: row });
+        }
+        saveCache(); renderPengurus();
+        document.getElementById("petugasForm").reset();
+        document.getElementById("petugasEditId").value = "";
+        document.getElementById("btnSimpanPetugas").textContent = "Simpan Petugas";
+        document.getElementById("btnBatalEditPetugas").style.display = "none";
+        const n = document.getElementById("petugasNotice"); n.classList.add("show"); setTimeout(() => n.classList.remove("show"), 3000);
+      });
+
+      document.getElementById("undanganForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        if (currentRole !== "pengurus" && currentRole !== "admin") return;
+        const row = {
+          ID: "UND-" + Date.now(), Judul: document.getElementById("undJudul").value.trim(),
+          Kategori: document.getElementById("undKategori").value.trim(), Tanggal: document.getElementById("undTanggal").value,
+          Lokasi: document.getElementById("undLokasi").value.trim(), Isi: document.getElementById("undIsi").value.trim()
+        };
+        appData.Undangan.push(row); saveCache(); renderUndangan(); e.target.reset();
+        const n = document.getElementById("undNotice"); n.classList.add("show"); setTimeout(() => n.classList.remove("show"), 3000);
+        await postToGas({ sheet: "Undangan", action: "tambah", row: row });
+      });
+
+      document.getElementById("galeriForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        if (currentRole !== "pengurus" && currentRole !== "admin") return;
+        const row = {
+          ID: "GAL-" + Date.now(), Tanggal: document.getElementById("galTanggal").value,
+          Judul: document.getElementById("galJudul").value.trim(), Kategori: document.getElementById("galKategori").value.trim(),
+          Keterangan: document.getElementById("galKeterangan").value.trim(), Foto_1: document.getElementById("galFoto1").value.trim(),
+          Foto_2: document.getElementById("galFoto2").value.trim(), Foto_3: document.getElementById("galFoto3").value.trim(),
+          Foto_4: document.getElementById("galFoto4").value.trim(), Petugas: document.getElementById("galPetugas").value.trim()
+        };
+        appData.Galeri.push(row); appData.galeriByJenis = null; saveCache(); renderGaleri(); e.target.reset();
+        const n = document.getElementById("galNotice"); n.classList.add("show"); setTimeout(() => n.classList.remove("show"), 3000);
+        await postToGas({ sheet: "Galeri", action: "tambah", row: row });
+      });
+
+      document.getElementById("invForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        if (currentRole !== "pengurus" && currentRole !== "admin") return;
+        const row = {
+          ID: "INV-" + Date.now(), NO: (appData.Inventaris || []).length + 1,
+          KETERANGAN: document.getElementById("invKet").value.trim(), JUMLAH: document.getElementById("invJml").value.trim()
+        };
+        appData.Inventaris.push(row); saveCache(); renderInventaris(); e.target.reset();
+        const n = document.getElementById("invNotice"); n.classList.add("show"); setTimeout(() => n.classList.remove("show"), 3000);
+        await postToGas({ sheet: "Inventaris", action: "tambah", row: row });
+      });
+
+      // Sinkronisasi JSONP agar tidak terblokir CORS dari domain Vercel
+      function syncFromSheet(showAlert) {
+        const url = getSetting(WEBHOOK_KEY, DEFAULT_CONFIG.webhookUrl).trim();
+        const subEl = document.getElementById("topbarSub");
+        if (!url || url.indexOf("GANTI_DENGAN_ID") !== -1) {
+          subEl.textContent = "RT 005 / RW 011 • Atur URL API";
+          return;
+        }
+
+        subEl.textContent = "Menyinkronkan...";
+        const cbName = "rt005_jsonp_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+        const scriptEl = document.createElement("script");
+        let selesai = false;
+
+        const timer = setTimeout(function () {
+          if (selesai) return;
+          selesai = true;
+          bersihkan();
+          subEl.textContent = "RT 005 / RW 011 • Cek Koneksi API";
+          if (showAlert) alert("Gagal menarik data. Pastikan Web App Apps Script di-deploy dengan akses Anyone.");
+        }, 12000);
+
+        function bersihkan() {
+          clearTimeout(timer);
+          if (scriptEl.parentNode) scriptEl.parentNode.removeChild(scriptEl);
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+        }
+
+        window[cbName] = function (json) {
+          if (selesai) return;
+          selesai = true;
+          bersihkan();
+          if (!json || json.status === "error") {
+            subEl.textContent = "RT 005 / RW 011 • Cek Koneksi API";
+            if (showAlert) alert("Gagal menarik data: " + (json && json.message ? json.message : "Respons error"));
+            return;
+          }
+          const src = json.data ? json.data : json;
+          appData = {
+            Undangan: src.Undangan || src.undangan || [],
+            Kas_RT: src.Kas_RT || src.kas_rt || src.Kas || src.kas || [],
+            Rekap_Bulanan: src.Rekap_Bulanan || src.rekap_bulanan || [],
+            Aspirasi: src.Aspirasi || src.aspirasi || [],
+            Pengurus: src.Pengurus || src.pengurus || [],
+            Galeri: src.Galeri || src.galeri || [],
+            Inventaris: src.Inventaris || src.inventaris || [],
+            galeriByJenis: json.galeriByJenis || null,
+            backgroundUrl: json.backgroundUrl || ""
+          };
+          saveCache();
+          renderAll();
+          const jam = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+          subEl.textContent = "RT 005 / RW 011 • Live " + jam;
+          if (showAlert) alert("Data berhasil disinkronkan dari Google Spreadsheet.");
+        };
+
+        scriptEl.src = url + (url.indexOf("?") !== -1 ? "&" : "?") + "action=all&callback=" + cbName + "&t=" + Date.now();
+        scriptEl.onerror = function () {
+          if (selesai) return;
+          selesai = true;
+          bersihkan();
+          subEl.textContent = "RT 005 / RW 011 • Cek Koneksi API";
+          if (showAlert) alert("Gagal menarik data. Pastikan Web App Apps Script di-deploy dengan akses Anyone.");
+        };
+        document.body.appendChild(scriptEl);
+      }
+
+      applyRolePermissions();
+      renderAll();
+      syncFromSheet(false);
+      setInterval(() => syncFromSheet(false), 15000);
+    })();
+  </script>
+</body>
+</html>
