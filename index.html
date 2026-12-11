@@ -1944,15 +1944,15 @@
       }
 
       async function requestGas(baseUrl, queryString) {
-        const sep = baseUrl.indexOf("?") !== -1 ? "&" : "?";
-        const bust = "_ts=" + Date.now();
-        const fullUrl = queryString ? (baseUrl + sep + queryString + "&" + bust) : (baseUrl + sep + bust);
-        try {
-          return await fetchEndpoint(fullUrl);
-        } catch (e) {
-          return await jsonpRequest(fullUrl);
-        }
-      }
+  const sep = baseUrl.indexOf("?") !== -1 ? "&" : "?";
+  const bust = "_ts=" + Date.now();
+  const fullUrl = queryString ? (baseUrl + sep + queryString + "&" + bust) : (baseUrl + sep + bust);
+  try {
+    return await jsonpRequest(fullUrl);
+  } catch (e) {
+    return await fetchEndpoint(fullUrl);
+  }
+}
 
       async function syncFromSheet(showAlert) {
         const url = getActiveWebhookUrl();
