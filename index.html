@@ -75,7 +75,7 @@
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(15,23,42,.04); }
     .card h3 { font-size: 1rem; margin-bottom: 10px; color: var(--navy); }
     .muted { color: var(--muted); font-size: .82rem; }
-    .item-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-top: 10px; background: #fff; }
+    .item-card { border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-top: 10px; background: #fff; }
     .item-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .75rem; color: var(--muted); margin-bottom: 6px; flex-wrap: wrap; }
     .pill { display: inline-block; font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #e0f2fe; color: var(--navy); }
     .jenis-section { border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 16px; background: #fff; }
@@ -89,13 +89,14 @@
     .android-photo-title { font-size: .78rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .android-photo-sub { font-size: .7rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .attach-thumb { width: 100%; max-width: 360px; aspect-ratio: 16/10; object-fit: cover; border-radius: 10px; margin-top: 10px; display: block; cursor: pointer; border: 1px solid #e2e8f0; }
+    .ann-photo-wide { width: 100%; max-width: 100%; max-height: 620px; object-fit: contain; background: #f8fafc; border-radius: 12px; margin-top: 12px; display: block; cursor: zoom-in; border: 1px solid #cbd5e1; padding: 4px; }
     .chart-box { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #fff; margin-bottom: 14px; }
     .chart-legend { display: flex; gap: 16px; font-size: .78rem; font-weight: 700; margin-bottom: 8px; flex-wrap: wrap; }
     .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
     .photo-lightbox, .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(2,6,23,.85); align-items: center; justify-content: center; padding: 16px; }
     .photo-lightbox.open, .modal-backdrop.open { display: flex; }
-    .lightbox-box { width: 100%; max-width: 780px; background: #0f172a; color: #fff; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,.14); }
-    .lightbox-box img { width: 100%; max-height: 72vh; object-fit: contain; background: #020617; display: block; }
+    .lightbox-box { width: 100%; max-width: 920px; background: #0f172a; color: #fff; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,.14); }
+    .lightbox-box img { width: 100%; max-height: 78vh; object-fit: contain; background: #020617; display: block; }
     .lightbox-footer { padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .lightbox-close { background: var(--amber); color: #0f172a; border: none; border-radius: 999px; padding: 6px 14px; font-size: .78rem; font-weight: 800; cursor: pointer; }
     .modal-card { width: 100%; max-width: 440px; background: #fff; color: var(--text); border-radius: 16px; padding: 18px; box-shadow: 0 20px 45px rgba(0,0,0,.35); }
@@ -121,6 +122,7 @@
       .hero-card img { height: 210px; }
       .hero-title { font-size: 1.08rem; }
       .photo-grid { grid-template-columns: repeat(2, 1fr); }
+      .ann-photo-wide { max-height: 420px; }
       .desktop-nav { display: none; }
       .app-content { padding: 12px 12px 84px; }
       .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; width: 100%; background: #fff; border-top: 1px solid #e2e8f0; display: grid; grid-template-columns: repeat(6, 1fr); padding: 5px 2px calc(5px + env(safe-area-inset-bottom)); z-index: 30; box-shadow: 0 -2px 10px rgba(15,23,42,.08); }
@@ -223,6 +225,7 @@
             <div class="muted">Memuat grafik dari sheet Rekap_Bulanan...</div>
           </div>
         </div>
+
         <div class="card" id="pengurusKasFormCard" style="display:none;">
           <h3>➕ Tambah Transaksi Buku Kas (Pengurus / Admin)</h3>
           <form id="kasForm">
@@ -413,7 +416,6 @@
         </div>
       </section>
     </main>
-
     <nav class="bottom-nav">
       <button type="button" class="bnav-btn active" data-tab="beranda"><span class="bnav-ico">🏠</span><span>Beranda</span></button>
       <button type="button" class="bnav-btn" data-tab="kas"><span class="bnav-ico">👛</span><span>Kas RT</span></button>
@@ -467,6 +469,7 @@
       </div>
     </div>
   </div>
+
   <script>
     (function () {
       const ADMIN_PASSWORD = "080309";
@@ -476,7 +479,7 @@
         bgUrl: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=80"
       };
 
-      const CACHE_KEY = "rt005_web_wide_v5";
+      const CACHE_KEY = "rt005_web_wide_v6";
       const WEBHOOK_KEY = "rt005_apps_script_url_v1";
       const ICON_KEY = "rt005_custom_icon_v1";
       const BG_KEY = "rt005_custom_bg_v1";
@@ -517,7 +520,7 @@
         if (clean.indexOf("drive.google.com/thumbnail") !== -1) return clean;
         const m = clean.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || clean.match(/\/d\/([a-zA-Z0-9_-]+)/) || clean.match(/[?&]id=([a-zA-Z0-9_-]+)/);
         if (m && (clean.indexOf("drive.google.com") !== -1 || clean.indexOf("docs.google.com") !== -1)) {
-          return "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w1200";
+          return "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w1600";
         }
         return clean;
       }
@@ -528,6 +531,16 @@
 
       function formatRupiah(val) {
         return "Rp " + toNumber(val).toLocaleString("id-ID");
+      }
+
+      function formatTanggalSingkat(val) {
+        const str = String(val == null ? "" : val).trim();
+        if (!str) return "";
+        const d = new Date(str);
+        if (!isNaN(d.getTime()) && (str.indexOf("T") !== -1 || /gmt|utc/i.test(str))) {
+          return d.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+        }
+        return str;
       }
 
       function formatLabelBulan(val, fallback) {
@@ -692,7 +705,6 @@
           localStorage.setItem(AUTH_PIN_KEY, pinInput);
           alert("Berhasil masuk sebagai Mode Pengurus.");
         }
-
         applyRolePermissions();
         renderAll();
         document.getElementById("loginModal").classList.remove("open");
@@ -821,6 +833,7 @@
               </tr>`;
             }).join("")
           : `<tr><td colspan="6" class="muted">Belum ada data rekap bulanan.</td></tr>`;
+
         const isAdmin = currentRole === "admin";
         document.getElementById("kasBody").innerHTML = kasRows.length
           ? kasRows.map((r) => {
@@ -865,11 +878,10 @@
           fullEl.innerHTML = msg;
           return;
         }
-
-        const card = (u) => {
+        function buildCard(u, isBeranda) {
           const judul = pickField(u, ["Judul", "Acara", "Nama_Kegiatan"], "Pengumuman Warga");
           const tipe = pickField(u, ["Tipe", "Kategori", "Jenis"], "Info Warga");
-          const tgl = pickField(u, ["Tanggal", "Tgl"], "");
+          const tgl = formatTanggalSingkat(pickField(u, ["Tanggal", "Tgl"], ""));
           const waktu = pickField(u, ["Waktu", "Jam"], "");
           const lokasi = pickField(u, ["Lokasi", "Tempat"], "");
           const ket = pickField(u, ["Keterangan", "Isi", "Deskripsi"], "-");
@@ -877,20 +889,21 @@
           const foto = normalizeImageUrl(fotoRaw);
 
           const infoMeta = [tgl, waktu, lokasi ? "📍 " + lokasi : ""].filter(Boolean).join(" • ");
+          const imgClass = isBeranda ? "ann-photo-wide" : "attach-thumb";
 
           return `<div class="item-card">
             <div class="item-meta">
               <span class="pill">${escapeHtml(tipe)}</span>
               <span>${escapeHtml(infoMeta)}</span>
             </div>
-            <div style="font-weight:700;font-size:.92rem;margin-bottom:4px;">${escapeHtml(judul)}</div>
-            <div style="font-size:.82rem;color:#334155;">${escapeHtml(ket)}</div>
-            ${foto ? `<img src="${escapeHtml(foto)}" alt="${escapeHtml(judul)}" class="attach-thumb" data-lightbox-src="${escapeHtml(foto)}" data-lightbox-title="${escapeHtml(judul)}" data-lightbox-sub="${escapeHtml(tipe + (infoMeta ? " • " + infoMeta : ""))}" onerror="this.style.display='none'" />` : ""}
+            <div style="font-weight:700;font-size:.95rem;margin-bottom:4px;">${escapeHtml(judul)}</div>
+            <div style="font-size:.84rem;color:#334155;">${escapeHtml(ket)}</div>
+            ${foto ? `<img src="${escapeHtml(foto)}" alt="${escapeHtml(judul)}" class="${imgClass}" data-lightbox-src="${escapeHtml(foto)}" data-lightbox-title="${escapeHtml(judul)}" data-lightbox-sub="${escapeHtml(tipe + (infoMeta ? " • " + infoMeta : ""))}" onerror="this.style.display='none'" />` : ""}
           </div>`;
-        };
+        }
 
-        homeEl.innerHTML = items.slice(0, 4).map(card).join("");
-        fullEl.innerHTML = items.map(card).join("");
+        homeEl.innerHTML = items.slice(0, 4).map((u) => buildCard(u, true)).join("");
+        fullEl.innerHTML = items.map((u) => buildCard(u, false)).join("");
       }
 
       function renderPengurus() {
@@ -1087,6 +1100,7 @@
         document.getElementById("btnBatalEditPetugas").style.display = "none";
         const n = document.getElementById("petugasNotice"); n.classList.add("show"); setTimeout(() => n.classList.remove("show"), 3000);
       });
+
       document.getElementById("undanganForm").addEventListener("submit", async function (e) {
         e.preventDefault();
         if (currentRole !== "pengurus" && currentRole !== "admin") return;
