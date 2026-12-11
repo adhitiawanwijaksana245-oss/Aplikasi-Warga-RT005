@@ -645,29 +645,45 @@
     // HELPER FOTO & RUMUS =IMAGE(...)
     // =========================================================================
     function resolvePhotoUrl(item) {
-      if (!item) return "";
-      if (item.imageUrl && /^https?:\/\//i.test(String(item.imageUrl).trim())) {
-        return normalizeDriveUrl(String(item.imageUrl).trim());
-      }
+  if (!item || typeof item !== "object") return "";
 
-      const candidates = [item.foto, item.gambar, item.image, item.imageFormula, item.photoUrl];
-      for (const raw of candidates) {
-        if (!raw) continue;
-        const str = String(raw).trim();
-        if (str.startsWith("data:image/")) return str;
+  const directKeys = [
+    "imageUrl", "imageurl", "photoUrl", "photourl", "urlFoto",
+    "foto", "gambar", "image", "imageFormula", "imageformula",
+    "fotoBarang", "fotobarang", "fotoPengurus", "fotopengurus", "bukti"
+  ];
 
-        // Ekstrak URL dari rumus =IMAGE("https://...", 1)
-        const formulaMatch = str.match(/^=IMAGE\(\s*["']([^"']+)["']/i);
-        if (formulaMatch && formulaMatch[1]) {
-          return normalizeDriveUrl(formulaMatch[1]);
-        }
+  const candidates = [];
+  directKeys.forEach((k) => {
+    if (item[k]) candidates.push(item[k]);
+  });
 
-        if (/^https?:\/\//i.test(str)) {
-          return normalizeDriveUrl(str);
-        }
-      }
-      return "";
+  // Fallback: cari nilai di properti manapun yang berisi rumus =IMAGE(...) atau link gambar
+  Object.values(item).forEach((val) => {
+    if (!val) return;
+    const s = String(val).trim();
+    if (/^=IMAGE\(/i.test(s) || /drive\.google\.com\/(file\/d|open\?id|uc\?id|thumbnail\?id)/i.test(s)) {
+      candidates.push(s);
     }
+  });
+
+  for (const raw of candidates) {
+    const str = String(raw).trim();
+    if (!str) continue;
+    if (str.startsWith("data:image/")) return str;
+
+    const formulaMatch = str.match(/^=IMAGE\(\s*["']([^"']+)["']/i);
+    if (formulaMatch && formulaMatch[1]) {
+      return normalizeDriveUrl(formulaMatch[1]);
+    }
+
+    if (/^https?:\/\//i.test(str)) {
+      return normalizeDriveUrl(str);
+    }
+  }
+
+  return "";
+}
 
     function normalizeDriveUrl(url) {
       const u = String(url || "").trim();
