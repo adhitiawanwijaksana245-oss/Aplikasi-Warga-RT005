@@ -48,7 +48,7 @@
       RT 05
     </div>
     <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Paguyuban Warga RT 005 / RW 011</h1>
-    <p class="text-sky-100 mt-1 text-sm sm:text-base">Kelurahan Mulyaharja • Transparansi Kas, Inventaris & Dokumentasi Warga</p>
+    <p class="text-sky-100 mt-1 text-sm sm:text-base">Kelurahan Mulyaharja • Transparansi Kas, Inventaris &amp; Dokumentasi Warga</p>
     <div class="mt-6 w-56 h-1.5 bg-white/20 rounded-full overflow-hidden">
       <div id="splashBar" class="h-full bg-amber-300 w-0 transition-all duration-[3800ms] ease-linear"></div>
     </div>
@@ -167,7 +167,7 @@
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
             <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">TOTAL ITEM INVENTARIS</div>
             <div id="homeTotalInventaris" class="text-2xl sm:text-3xl font-bold text-blue-700 mt-1">0 Item</div>
-            <div class="text-xs text-slate-500 mt-2">Aset &amp; perlengkapan warga RT 005</div>
+            <div id="homeInventarisDetail" class="text-xs text-slate-500 mt-2">Aset &amp; perlengkapan warga RT 005</div>
           </div>
         </div>
       </div>
@@ -201,7 +201,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-xl font-bold text-slate-900">Kas RT &amp; Grafik Rekap Bulanan</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Tersinkronisasi otomatis dengan sheet <code class="bg-slate-200 px-1.5 py-0.5 rounded">Rekap_Bulanan</code></p>
+          <p class="text-xs sm:text-sm text-slate-500">Tersinkronisasi otomatis dengan <code class="bg-slate-200 px-1.5 py-0.5 rounded">Kas_RT</code> &amp; <code class="bg-slate-200 px-1.5 py-0.5 rounded">Rekap_Bulanan</code></p>
         </div>
         <button onclick="openFormModal('kas')" class="admin-only hidden px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold shadow-sm">
           <i class="fa-solid fa-plus mr-1"></i> Tambah Transaksi Kas
@@ -236,9 +236,12 @@
             <thead class="bg-slate-100 text-slate-700 text-xs uppercase">
               <tr>
                 <th class="px-4 py-3">Tanggal</th>
-                <th class="px-4 py-3">Uraian</th>
-                <th class="px-4 py-3">Jenis</th>
-                <th class="px-4 py-3 text-right">Nominal</th>
+                <th class="px-4 py-3">Periode</th>
+                <th class="px-4 py-3">Kategori</th>
+                <th class="px-4 py-3">Keterangan</th>
+                <th class="px-4 py-3 text-right">Masuk</th>
+                <th class="px-4 py-3 text-right">Keluar</th>
+                <th class="px-4 py-3 text-right">Saldo</th>
                 <th class="px-4 py-3 text-center">Bukti</th>
                 <th class="px-4 py-3 text-center admin-only hidden">Aksi</th>
               </tr>
@@ -254,7 +257,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-xl font-bold text-slate-900">Inventaris &amp; Aset Warga</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Menampilkan foto aset dari rumus <code class="bg-slate-200 px-1.5 py-0.5 rounded">=IMAGE(...)</code> di Spreadsheet</p>
+          <p class="text-xs sm:text-sm text-slate-500">Tersinkronisasi dengan sheet <code class="bg-slate-200 px-1.5 py-0.5 rounded">Inventaris</code> (No, Keterangan, Jumlah)</p>
         </div>
         <button onclick="openFormModal('inventaris')" class="admin-only hidden px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold shadow-sm">
           <i class="fa-solid fa-plus mr-1"></i> Tambah Inventaris
@@ -268,7 +271,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-xl font-bold text-slate-900">Susunan Pengurus RT 005 / RW 011</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Data pengurus dan kontak layanan warga</p>
+          <p class="text-xs sm:text-sm text-slate-500">Data pengurus, masa bakti, dan kontak layanan warga</p>
         </div>
         <button onclick="openFormModal('pengurus')" class="admin-only hidden px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold shadow-sm">
           <i class="fa-solid fa-plus mr-1"></i> Tambah Pengurus
@@ -296,7 +299,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-xl font-bold text-slate-900">Usulan, Masukan &amp; Aspirasi Warga</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Sampaikan saran dan laporan lingkungan secara langsung</p>
+          <p class="text-xs sm:text-sm text-slate-500">Sampaikan saran, foto masalah, dan pantau tanggapan pengurus</p>
         </div>
         <button onclick="openFormModal('aspirasi')" class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold shadow-sm">
           <i class="fa-solid fa-paper-plane mr-1"></i> Kirim Aspirasi
@@ -412,7 +415,7 @@
       CACHE_DATA: "rt005_cache_data_v1",
       IS_ADMIN: "rt005_is_admin_v1"
     };
-    const AUTO_SYNC_INTERVAL_MS = 30000; // 30 detik
+    const AUTO_SYNC_INTERVAL_MS = 30000;
 
     let appState = {
       isAdmin: localStorage.getItem(STORAGE_KEYS.IS_ADMIN) === "true",
@@ -424,6 +427,7 @@
       kasChart: null,
       data: {
         kas: [],
+        rekapBulanan: [],
         inventaris: [],
         pengurus: [],
         undangan: [],
@@ -434,9 +438,11 @@
         saldoKas: 0,
         totalMasuk: 0,
         totalKeluar: 0,
-        totalInventaris: 0
+        totalInventaris: 0,
+        totalUnitInventaris: 0
       }
     };
+
     function getScriptUrl() {
       const saved = (localStorage.getItem(STORAGE_KEYS.SCRIPT_URL) || "").trim();
       return saved || DEFAULT_SCRIPT_URL;
@@ -461,7 +467,6 @@
       renderAll();
       syncFromSpreadsheet(true);
 
-      // Sinkronisasi otomatis berkala
       setInterval(() => {
         if (document.visibilityState === "visible" && navigator.onLine) {
           syncFromSpreadsheet(true);
@@ -575,7 +580,6 @@
         throw new Error("URL Web App Google Apps Script belum diatur.");
       }
 
-      // Menggunakan text/plain agar tidak memicu preflight OPTIONS yang sering bermasalah di Apps Script
       const response = await fetch(url, {
         method: "POST",
         mode: "cors",
@@ -604,7 +608,8 @@
     function applyRemotePayload(result) {
       if (result.data) {
         const d = result.data;
-        appState.data.kas = Array.isArray(d.kas) ? d.kas : (Array.isArray(d.rekapBulanan) ? d.rekapBulanan : appState.data.kas);
+        appState.data.kas = Array.isArray(d.kas) ? d.kas : (Array.isArray(d.kasRt) ? d.kasRt : appState.data.kas);
+        appState.data.rekapBulanan = Array.isArray(d.rekapBulanan) ? d.rekapBulanan : appState.data.rekapBulanan;
         appState.data.inventaris = Array.isArray(d.inventaris) ? d.inventaris : appState.data.inventaris;
         appState.data.pengurus = Array.isArray(d.pengurus) ? d.pengurus : appState.data.pengurus;
         appState.data.undangan = Array.isArray(d.undangan) ? d.undangan : appState.data.undangan;
@@ -620,73 +625,109 @@
     }
 
     function recomputeLocalSummary() {
+      const rekapRows = appState.data.rekapBulanan || [];
+      const kasRows = appState.data.kas || [];
       let masuk = 0;
       let keluar = 0;
-      (appState.data.kas || []).forEach((row) => {
-        const m = parseNumber(row.masuk || row.pemasukan || 0);
-        const k = parseNumber(row.keluar || row.pengeluaran || 0);
-        const jenis = String(row.jenis || row.tipe || "").toLowerCase();
-        const nom = parseNumber(row.nominal || row.jumlah || 0);
-        if (m > 0 || k > 0) {
-          masuk += m;
-          keluar += k;
-        } else if (nom > 0) {
-          if (jenis.includes("keluar") || jenis.includes("pengeluaran")) keluar += nom;
-          else masuk += nom;
-        }
-      });
+      let saldo = 0;
+
+      if (rekapRows.length > 0) {
+        rekapRows.forEach((r) => {
+          masuk += parseNumber(r.Total_Masuk || r.totalMasuk || 0);
+          keluar += parseNumber(r.Total_Keluar || r.totalKeluar || 0);
+        });
+        const last = rekapRows[rekapRows.length - 1];
+        saldo = (last && last.Saldo_Akhir !== "" && last.Saldo_Akhir !== undefined)
+          ? parseNumber(last.Saldo_Akhir)
+          : (masuk - keluar);
+      } else {
+        kasRows.forEach((r) => {
+          masuk += parseNumber(r.Masuk || r.masuk || 0);
+          keluar += parseNumber(r.Keluar || r.keluar || 0);
+        });
+        const lastKas = kasRows.length > 0 ? kasRows[kasRows.length - 1] : null;
+        saldo = (lastKas && lastKas.Saldo !== "" && lastKas.Saldo !== undefined)
+          ? parseNumber(lastKas.Saldo)
+          : (masuk - keluar);
+      }
+
+      const invRows = appState.data.inventaris || [];
+      const totalUnit = invRows.reduce((sum, item) => sum + parseNumber(item.Jumlah || item.jumlah || 0), 0);
+
       appState.summary.totalMasuk = masuk;
       appState.summary.totalKeluar = keluar;
-      appState.summary.saldoKas = masuk - keluar;
-      appState.summary.totalInventaris = (appState.data.inventaris || []).length;
+      appState.summary.saldoKas = saldo;
+      appState.summary.totalInventaris = invRows.length;
+      appState.summary.totalUnitInventaris = totalUnit;
     }
 
     // =========================================================================
-    // HELPER FOTO & RUMUS =IMAGE(...)
+    // HELPER FOTO & RUMUS =IMAGE(...) DI SEMUA SHEET
     // =========================================================================
+    function extractAllPhotoUrls(item) {
+      if (!item || typeof item !== "object") return [];
+      const urls = [];
+
+      if (Array.isArray(item.photoUrls)) {
+        item.photoUrls.forEach((u) => {
+          const norm = normalizeDriveUrl(u);
+          if (norm && !urls.includes(norm)) urls.push(norm);
+        });
+      }
+
+      const explicitKeys = [
+        "imageUrl", "Foto", "bukti-foto", "buktiFoto",
+        "Foto_1", "Foto_2", "Foto_3", "Foto_4", "Foto_5",
+        "Foto_6", "Foto_7", "Foto_8", "Foto_9", "Foto_10",
+        "Foto_Masalah_1", "Foto_Masalah_2", "Foto_Masalah_3", "Foto_Masalah_4", "Foto_Masalah_5",
+        "Foto_Pengerjaan_1", "Foto_Pengerjaan_2", "Foto_Pengerjaan_3", "Foto_Pengerjaan_4", "Foto_Pengerjaan_5",
+        "foto", "gambar", "image"
+      ];
+
+      explicitKeys.forEach((k) => {
+        const raw = item[k];
+        if (!raw) return;
+        const parsed = parsePhotoCandidate(raw);
+        if (parsed && !urls.includes(parsed)) urls.push(parsed);
+      });
+
+      Object.values(item).forEach((val) => {
+        if (!val || typeof val === "object") return;
+        const s = String(val).trim();
+        if (/^=IMAGE\(/i.test(s) || /drive\.google\.com/i.test(s) || /^https?:\/\/.*\.(jpg|jpeg|png|webp|gif)/i.test(s)) {
+          const parsed = parsePhotoCandidate(s);
+          if (parsed && !urls.includes(parsed)) urls.push(parsed);
+        }
+      });
+
+      return urls;
+    }
+
+    function parsePhotoCandidate(raw) {
+      const str = String(raw || "").trim();
+      if (!str) return "";
+      if (str.startsWith("data:image/")) return str;
+
+      const formulaMatch = str.match(/^=IMAGE\(\s*["']([^"']+)["']/i);
+      if (formulaMatch && formulaMatch[1]) {
+        return normalizeDriveUrl(formulaMatch[1]);
+      }
+
+      if (/^https?:\/\//i.test(str)) {
+        return normalizeDriveUrl(str);
+      }
+      return "";
+    }
+
     function resolvePhotoUrl(item) {
-  if (!item || typeof item !== "object") return "";
-
-  const directKeys = [
-    "imageUrl", "imageurl", "photoUrl", "photourl", "urlFoto",
-    "foto", "gambar", "image", "imageFormula", "imageformula",
-    "fotoBarang", "fotobarang", "fotoPengurus", "fotopengurus", "bukti"
-  ];
-
-  const candidates = [];
-  directKeys.forEach((k) => {
-    if (item[k]) candidates.push(item[k]);
-  });
-
-  // Fallback: cari nilai di properti manapun yang berisi rumus =IMAGE(...) atau link gambar
-  Object.values(item).forEach((val) => {
-    if (!val) return;
-    const s = String(val).trim();
-    if (/^=IMAGE\(/i.test(s) || /drive\.google\.com\/(file\/d|open\?id|uc\?id|thumbnail\?id)/i.test(s)) {
-      candidates.push(s);
+      const all = extractAllPhotoUrls(item);
+      return all.length > 0 ? all[0] : "";
     }
-  });
-
-  for (const raw of candidates) {
-    const str = String(raw).trim();
-    if (!str) continue;
-    if (str.startsWith("data:image/")) return str;
-
-    const formulaMatch = str.match(/^=IMAGE\(\s*["']([^"']+)["']/i);
-    if (formulaMatch && formulaMatch[1]) {
-      return normalizeDriveUrl(formulaMatch[1]);
-    }
-
-    if (/^https?:\/\//i.test(str)) {
-      return normalizeDriveUrl(str);
-    }
-  }
-
-  return "";
-}
 
     function normalizeDriveUrl(url) {
       const u = String(url || "").trim();
+      if (!u) return "";
+      if (u.startsWith("data:image/")) return u;
       const fileMatch = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
       if (fileMatch && fileMatch[1]) {
         return `https://drive.google.com/uc?export=view&id=${fileMatch[1]}`;
@@ -720,7 +761,7 @@
     function showPhotoPreview(src) {
       const box = document.getElementById("photoPreviewBox");
       const img = document.getElementById("photoPreviewImg");
-      const resolved = resolvePhotoUrl({ imageUrl: src }) || src;
+      const resolved = parsePhotoCandidate(src) || src;
       if (resolved && box && img) {
         img.src = resolved;
         box.classList.remove("hidden");
@@ -745,13 +786,14 @@
       const saldo = Number(appState.summary.saldoKas || 0);
       const masuk = Number(appState.summary.totalMasuk || 0);
       const keluar = Number(appState.summary.totalKeluar || 0);
-      const invCount = Number(appState.summary.totalInventaris || (appState.data.inventaris || []).length);
+      const invCount = Number(appState.summary.totalInventaris || 0);
+      const invUnit = Number(appState.summary.totalUnitInventaris || 0);
 
       document.getElementById("homeSaldoKas").textContent = formatRupiah(saldo);
       document.getElementById("homeKasDetail").textContent = `Masuk: ${formatRupiah(masuk)} • Keluar: ${formatRupiah(keluar)}`;
-      document.getElementById("homeTotalInventaris").textContent = `${invCount} Item`;
+      document.getElementById("homeTotalInventaris").textContent = `${invCount} Jenis`;
+      document.getElementById("homeInventarisDetail").textContent = `Total ${invUnit} unit aset & perlengkapan warga RT 005`;
 
-      // Galeri di Beranda
       const galeriBox = document.getElementById("homeGaleriList");
       const galeriItems = (appState.data.galeri || []).slice(0, 6);
       if (galeriItems.length === 0) {
@@ -759,7 +801,7 @@
       } else {
         galeriBox.innerHTML = galeriItems.map((item) => {
           const imgSrc = resolvePhotoUrl(item) || "https://via.placeholder.com/300x200?text=Foto+Warga";
-          const title = item.judul || item.nama || "Dokumentasi";
+          const title = item.Judul || item.judul || "Dokumentasi";
           return `
             <div class="group rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
               <div class="aspect-video bg-slate-200 overflow-hidden">
@@ -771,7 +813,6 @@
         }).join("");
       }
 
-      // Undangan di Beranda
       const undanganBox = document.getElementById("homeUndanganList");
       const undanganItems = (appState.data.undangan || []).slice(0, 4);
       if (undanganItems.length === 0) {
@@ -779,8 +820,12 @@
       } else {
         undanganBox.innerHTML = undanganItems.map((u) => `
           <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70">
-            <div class="font-semibold text-sm text-slate-800">${escapeHtml(u.judul || u.nama || "Kegiatan Warga")}</div>
-            <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(u.tanggal || "")} ${u.lokasi ? "• " + escapeHtml(u.lokasi) : ""}</div>
+            <div class="font-semibold text-sm text-slate-800">${escapeHtml(u.Judul || u.judul || "Kegiatan Warga")}</div>
+            <div class="text-xs text-slate-500 mt-0.5">
+              ${escapeHtml(formatDateCell(u.Tanggal || u.tanggal || ""))}
+              ${u.Waktu ? ` • ${escapeHtml(u.Waktu)}` : ""}
+              ${u.Lokasi ? ` • ${escapeHtml(u.Lokasi)}` : ""}
+            </div>
           </div>
         `).join("");
       }
@@ -788,6 +833,7 @@
 
     function renderKas() {
       const rows = appState.data.kas || [];
+      const rekapRows = appState.data.rekapBulanan || [];
       const masuk = Number(appState.summary.totalMasuk || 0);
       const keluar = Number(appState.summary.totalKeluar || 0);
       const saldo = Number(appState.summary.saldoKas || 0);
@@ -798,31 +844,30 @@
 
       const tbody = document.getElementById("kasTableBody");
       if (rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">Belum ada data transaksi kas.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="px-4 py-6 text-center text-slate-400">Belum ada data transaksi di sheet Kas_RT.</td></tr>`;
       } else {
         tbody.innerHTML = rows.map((r) => {
-          const m = parseNumber(r.masuk || r.pemasukan || 0);
-          const k = parseNumber(r.keluar || r.pengeluaran || 0);
-          const nom = m > 0 ? m : (k > 0 ? k : parseNumber(r.nominal || r.jumlah || 0));
-          const isKeluar = k > 0 || String(r.jenis || r.tipe || "").toLowerCase().includes("keluar");
+          const m = parseNumber(r.Masuk || r.masuk || 0);
+          const k = parseNumber(r.Keluar || r.keluar || 0);
+          const s = parseNumber(r.Saldo || r.saldo || 0);
           const photoUrl = resolvePhotoUrl(r);
+          const rowId = r.ID || r.id || "";
+          const ket = r.Keterangan || r.keterangan || "-";
+
           return `
             <tr class="hover:bg-slate-50">
-              <td class="px-4 py-3 whitespace-nowrap text-xs text-slate-600">${escapeHtml(r.tanggal || "-")}</td>
-              <td class="px-4 py-3 font-medium text-slate-800">${escapeHtml(r.uraian || r.keterangan || r.judul || "-")}</td>
-              <td class="px-4 py-3 whitespace-nowrap">
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${isKeluar ? "bg-rose-100 text-rose-700" : "bg-emerald-100 text-emerald-700"}">
-                  ${isKeluar ? "Pengeluaran" : "Pemasukan"}
-                </span>
-              </td>
-              <td class="px-4 py-3 whitespace-nowrap text-right font-semibold ${isKeluar ? "text-rose-600" : "text-emerald-700"}">
-                ${formatRupiah(nom)}
-              </td>
+              <td class="px-4 py-3 whitespace-nowrap text-xs text-slate-600">${escapeHtml(formatDateCell(r.Tanggal || r.tanggal || "-"))}</td>
+              <td class="px-4 py-3 whitespace-nowrap text-xs text-slate-600">${escapeHtml(r["periode-bulan"] || r.periodeBulan || "-")}</td>
+              <td class="px-4 py-3 whitespace-nowrap text-xs font-medium text-slate-700">${escapeHtml(r.Kategori || r.kategori || "Kas RT")}</td>
+              <td class="px-4 py-3 font-medium text-slate-800">${escapeHtml(ket)}</td>
+              <td class="px-4 py-3 whitespace-nowrap text-right font-semibold text-emerald-700">${m > 0 ? formatRupiah(m) : "-"}</td>
+              <td class="px-4 py-3 whitespace-nowrap text-right font-semibold text-rose-600">${k > 0 ? formatRupiah(k) : "-"}</td>
+              <td class="px-4 py-3 whitespace-nowrap text-right font-semibold text-blue-700">${formatRupiah(s)}</td>
               <td class="px-4 py-3 text-center">
-                ${photoUrl ? `<a href="${escapeAttr(photoUrl)}" target="_blank" class="text-blue-600 hover:underline text-xs">Lihat Foto</a>` : `<span class="text-slate-300">-</span>`}
+                ${photoUrl ? `<a href="${escapeAttr(photoUrl)}" target="_blank" class="text-blue-600 hover:underline text-xs font-medium">Lihat Foto</a>` : `<span class="text-slate-300">-</span>`}
               </td>
               <td class="px-4 py-3 text-center admin-only ${appState.isAdmin ? "" : "hidden"}">
-                <button onclick="deleteItem('kas', '${escapeAttr(r.id || "")}', '${escapeAttr(r.uraian || r.keterangan || "")}')" class="text-rose-600 hover:text-rose-800 text-xs">
+                <button onclick="deleteItem('kas', '${escapeAttr(rowId)}', '', '${escapeAttr(ket)}')" class="text-rose-600 hover:text-rose-800 text-xs">
                   <i class="fa-solid fa-trash"></i>
                 </button>
               </td>
@@ -831,26 +876,26 @@
         }).join("");
       }
 
-      updateKasChart(rows);
+      updateKasChart(rekapRows.length > 0 ? rekapRows : rows, rekapRows.length > 0);
     }
 
-    function updateKasChart(rows) {
+    function updateKasChart(sourceRows, isRekap) {
       const canvas = document.getElementById("kasChartCanvas");
       if (!canvas || typeof Chart === "undefined") return;
 
-      const labels = rows.slice(-10).map((r, idx) => r.tanggal || r.bulan || `Item ${idx + 1}`);
-      const pemasukanSeries = rows.slice(-10).map((r) => {
-        const m = parseNumber(r.masuk || r.pemasukan || 0);
-        if (m > 0) return m;
-        const isKeluar = String(r.jenis || r.tipe || "").toLowerCase().includes("keluar");
-        return isKeluar ? 0 : parseNumber(r.nominal || r.jumlah || 0);
-      });
-      const pengeluaranSeries = rows.slice(-10).map((r) => {
-        const k = parseNumber(r.keluar || r.pengeluaran || 0);
-        if (k > 0) return k;
-        const isKeluar = String(r.jenis || r.tipe || "").toLowerCase().includes("keluar");
-        return isKeluar ? parseNumber(r.nominal || r.jumlah || 0) : 0;
-      });
+      const sliceRows = sourceRows.slice(-10);
+      const labels = sliceRows.map((r, idx) =>
+        isRekap
+          ? (r.Bulan || r.Periode || `Periode ${idx + 1}`)
+          : (formatDateCell(r.Tanggal || r["periode-bulan"] || `Item ${idx + 1}`))
+      );
+
+      const pemasukanSeries = sliceRows.map((r) =>
+        isRekap ? parseNumber(r.Total_Masuk || 0) : parseNumber(r.Masuk || 0)
+      );
+      const pengeluaranSeries = sliceRows.map((r) =>
+        isRekap ? parseNumber(r.Total_Keluar || 0) : parseNumber(r.Keluar || 0)
+      );
 
       if (appState.kasChart) {
         appState.kasChart.destroy();
@@ -879,34 +924,27 @@
       const grid = document.getElementById("inventarisGrid");
       const items = appState.data.inventaris || [];
       if (items.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-400 border border-slate-200">Belum ada data inventaris.</div>`;
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-400 border border-slate-200">Belum ada data di sheet Inventaris.</div>`;
         return;
       }
 
-      grid.innerHTML = items.map((item) => {
-        const photo = resolvePhotoUrl(item) || "https://via.placeholder.com/400x250?text=Inventaris+RT+05";
-        const nama = item.nama || item.namaBarang || item.judul || "Barang Inventaris";
-        const jumlah = item.jumlah || item.qty || 1;
-        const kondisi = item.kondisi || "Baik";
+      grid.innerHTML = items.map((item, idx) => {
+        const no = item.No !== undefined && item.No !== "" ? item.No : (idx + 1);
+        const ket = item.Keterangan || item.keterangan || "Barang Inventaris";
+        const jumlah = parseNumber(item.Jumlah !== undefined ? item.Jumlah : (item.jumlah || 0));
 
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
-            <div class="aspect-video bg-slate-100 overflow-hidden">
-              <img src="${escapeAttr(photo)}" alt="${escapeAttr(nama)}" class="img-cover-safe" onerror="this.src='https://via.placeholder.com/400x250?text=Foto+Drive'" />
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700">No. ${escapeHtml(String(no))}</span>
+                <span class="px-3 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700">${escapeHtml(String(jumlah))} Unit</span>
+              </div>
+              <h4 class="font-bold text-slate-900 text-base">${escapeHtml(ket)}</h4>
             </div>
-            <div class="p-4 flex-1 flex flex-col justify-between">
-              <div>
-                <div class="flex items-start justify-between gap-2">
-                  <h4 class="font-bold text-slate-800">${escapeHtml(nama)}</h4>
-                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 whitespace-nowrap">${escapeHtml(String(jumlah))} unit</span>
-                </div>
-                <p class="text-xs text-slate-500 mt-1">Kondisi: <strong>${escapeHtml(kondisi)}</strong></p>
-                ${item.keterangan ? `<p class="text-xs text-slate-600 mt-2">${escapeHtml(item.keterangan)}</p>` : ""}
-              </div>
-              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-                <span>${escapeHtml(item.lokasi || "Sekretariat RT 005")}</span>
-                ${appState.isAdmin ? `<button onclick="deleteItem('inventaris', '${escapeAttr(item.id || "")}', '${escapeAttr(nama)}')" class="text-rose-600 hover:underline font-semibold">Hapus</button>` : ""}
-              </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+              <span>Inventaris RT 005 / RW 011</span>
+              ${appState.isAdmin ? `<button onclick="deleteItem('inventaris', '', '${escapeAttr(String(no))}', '${escapeAttr(ket)}')" class="text-rose-600 hover:underline font-semibold">Hapus</button>` : ""}
             </div>
           </div>
         `;
@@ -923,16 +961,23 @@
 
       grid.innerHTML = items.map((p) => {
         const photo = resolvePhotoUrl(p) || "https://via.placeholder.com/300x300?text=Pengurus";
-        const nama = p.nama || "Pengurus RT 005";
-        const jabatan = p.jabatan || p.peran || "Pengurus";
+        const nama = p.Nama || p.nama || "Pengurus RT 005";
+        const jabatan = p.Jabatan || p.jabatan || "Pengurus";
+        const noHp = p["No HP"] || p.noHp || p.kontak || "";
+        const alamat = p.Alamat || p.alamat || "";
+        const masaBakti = p.Masa_Bakti || p.masaBakti || "";
+        const id = p.ID || p.id || "";
+
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-start gap-4">
             <img src="${escapeAttr(photo)}" alt="${escapeAttr(nama)}" class="w-16 h-16 rounded-2xl object-cover bg-slate-100 shrink-0 border border-slate-200" onerror="this.src='https://via.placeholder.com/150?text=RT+05'" />
             <div class="min-w-0 flex-1">
               <div class="font-bold text-slate-800 truncate">${escapeHtml(nama)}</div>
               <div class="text-xs font-semibold text-blue-700">${escapeHtml(jabatan)}</div>
-              ${p.kontak || p.hp || p.wa ? `<div class="text-xs text-slate-500 mt-1"><i class="fa-solid fa-phone mr-1"></i>${escapeHtml(p.kontak || p.hp || p.wa)}</div>` : ""}
-              ${appState.isAdmin ? `<button onclick="deleteItem('pengurus', '${escapeAttr(p.id || "")}', '${escapeAttr(nama)}')" class="text-[11px] text-rose-600 hover:underline mt-1">Hapus</button>` : ""}
+              ${masaBakti ? `<div class="text-[11px] text-slate-500 mt-0.5">Masa Bakti: ${escapeHtml(masaBakti)}</div>` : ""}
+              ${noHp ? `<div class="text-xs text-slate-600 mt-1"><i class="fa-solid fa-phone mr-1 text-slate-400"></i>${escapeHtml(String(noHp))}</div>` : ""}
+              ${alamat ? `<div class="text-xs text-slate-500 mt-0.5"><i class="fa-solid fa-location-dot mr-1 text-slate-400"></i>${escapeHtml(alamat)}</div>` : ""}
+              ${appState.isAdmin ? `<button onclick="deleteItem('pengurus', '${escapeAttr(id)}', '', '${escapeAttr(nama)}')" class="text-[11px] text-rose-600 hover:underline mt-2 inline-block">Hapus</button>` : ""}
             </div>
           </div>
         `;
@@ -949,20 +994,30 @@
 
       list.innerHTML = items.map((u) => {
         const photo = resolvePhotoUrl(u);
-        const judul = u.judul || u.nama || "Undangan Warga";
+        const judul = u.Judul || u.judul || "Undangan Warga";
+        const tanggal = formatDateCell(u.Tanggal || u.tanggal || "-");
+        const waktu = u.Waktu || u.waktu || "";
+        const lokasi = u.Lokasi || u.lokasi || "";
+        const tipe = u.Tipe || u.tipe || "";
+        const ket = u.Keterangan || u.keterangan || "";
+        const id = u.ID || u.id || "";
+
         return `
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
-            ${photo ? `<div class="aspect-video rounded-xl overflow-hidden bg-slate-100"><img src="${escapeAttr(photo)}" alt="${escapeAttr(judul)}" class="img-cover-safe" /></div>` : ""}
+            ${photo ? `<div class="aspect-video rounded-xl overflow-hidden bg-slate-100"><img src="${escapeAttr(photo)}" alt="${escapeAttr(judul)}" class="img-cover-safe" onerror="this.src='https://via.placeholder.com/600x340?text=Undangan+RT+05'" /></div>` : ""}
             <div class="flex items-start justify-between gap-2">
-              <h4 class="font-bold text-slate-900 text-base">${escapeHtml(judul)}</h4>
-              ${appState.isAdmin ? `<button onclick="deleteItem('undangan', '${escapeAttr(u.id || "")}', '${escapeAttr(judul)}')" class="text-xs text-rose-600 hover:underline">Hapus</button>` : ""}
+              <div>
+                ${tipe ? `<span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 mb-1">${escapeHtml(tipe)}</span>` : ""}
+                <h4 class="font-bold text-slate-900 text-base">${escapeHtml(judul)}</h4>
+              </div>
+              ${appState.isAdmin ? `<button onclick="deleteItem('undangan', '${escapeAttr(id)}', '', '${escapeAttr(judul)}')" class="text-xs text-rose-600 hover:underline">Hapus</button>` : ""}
             </div>
             <div class="text-xs text-blue-700 font-medium">
-              <i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(u.tanggal || "-")}
-              ${u.waktu ? ` • ${escapeHtml(u.waktu)}` : ""}
-              ${u.lokasi ? ` • <i class="fa-solid fa-location-dot ml-1"></i> ${escapeHtml(u.lokasi)}` : ""}
+              <i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(tanggal)}
+              ${waktu ? ` • ${escapeHtml(waktu)}` : ""}
+              ${lokasi ? ` • <i class="fa-solid fa-location-dot ml-1"></i> ${escapeHtml(lokasi)}` : ""}
             </div>
-            <p class="text-sm text-slate-600 whitespace-pre-line">${escapeHtml(u.deskripsi || u.keterangan || u.isi || "")}</p>
+            <p class="text-sm text-slate-600 whitespace-pre-line">${escapeHtml(ket)}</p>
           </div>
         `;
       }).join("");
@@ -977,21 +1032,66 @@
       }
 
       list.innerHTML = items.map((a) => {
-        const pengirim = a.nama || a.pengirim || "Warga RT 005";
-        const pesan = a.pesan || a.aspirasi || a.isi || a.masukan || "";
+        const nama = a.Nama || a.nama || "Warga RT 005";
+        const kategori = a.Kategori || a.kategori || "";
+        const pesan = a.Pesan || a.pesan || "";
+        const tanggal = formatDateCell(a.Tanggal || a.tanggal || "");
+        const status = a.Status || a.status || "Menunggu";
+        const tanggapan = a.Tanggapan_Pengurus || a.tanggapanPengurus || "";
+        const pengurusNama = a.Nama_Pengurus || a.namaPengurus || "";
+        const id = a.ID || a.id || "";
+
+        const masalahPhotos = [
+          a.Foto_Masalah_1, a.Foto_Masalah_2, a.Foto_Masalah_3, a.Foto_Masalah_4, a.Foto_Masalah_5
+        ].map(parsePhotoCandidate).filter(Boolean);
+
+        const pengerjaanPhotos = [
+          a.Foto_Pengerjaan_1, a.Foto_Pengerjaan_2, a.Foto_Pengerjaan_3, a.Foto_Pengerjaan_4, a.Foto_Pengerjaan_5
+        ].map(parsePhotoCandidate).filter(Boolean);
+
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-sm text-slate-800">${escapeHtml(pengirim)}</span>
-              <span class="text-[11px] text-slate-400">${escapeHtml(a.tanggal || a.updatedAt || "")}</span>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-bold text-sm text-slate-800">${escapeHtml(nama)}</span>
+                ${kategori ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-700">${escapeHtml(kategori)}</span>` : ""}
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">${escapeHtml(status)}</span>
+              </div>
+              <div class="flex items-center gap-3 text-[11px] text-slate-400">
+                <span>${escapeHtml(tanggal)}</span>
+                ${appState.isAdmin ? `<button onclick="deleteItem('aspirasi', '${escapeAttr(id)}', '', '${escapeAttr(nama)}')" class="text-rose-600 hover:underline font-semibold">Hapus</button>` : ""}
+              </div>
             </div>
-            <p class="text-sm text-slate-600 mt-2 whitespace-pre-line">${escapeHtml(pesan)}</p>
-            ${appState.isAdmin ? `<div class="mt-2 text-right"><button onclick="deleteItem('aspirasi', '${escapeAttr(a.id || "")}', '${escapeAttr(pengirim)}')" class="text-xs text-rose-600 hover:underline">Hapus</button></div>` : ""}
+            <p class="text-sm text-slate-700 whitespace-pre-line">${escapeHtml(pesan)}</p>
+
+            ${masalahPhotos.length > 0 ? `
+              <div>
+                <div class="text-[11px] font-semibold text-slate-500 mb-1.5">Foto Masalah:</div>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                  ${masalahPhotos.map((u) => `<a href="${escapeAttr(u)}" target="_blank" class="aspect-video rounded-lg overflow-hidden bg-slate-100 border border-slate-200 block"><img src="${escapeAttr(u)}" class="img-cover-safe" /></a>`).join("")}
+                </div>
+              </div>
+            ` : ""}
+
+            ${tanggapan ? `
+              <div class="p-3 rounded-xl bg-blue-50/80 border border-blue-100 text-xs text-slate-700">
+                <div class="font-semibold text-blue-800 mb-0.5">Tanggapan Pengurus ${pengurusNama ? `(${escapeHtml(pengurusNama)})` : ""}:</div>
+                <div class="whitespace-pre-line">${escapeHtml(tanggapan)}</div>
+              </div>
+            ` : ""}
+
+            ${pengerjaanPhotos.length > 0 ? `
+              <div>
+                <div class="text-[11px] font-semibold text-emerald-700 mb-1.5">Foto Pengerjaan:</div>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                  ${pengerjaanPhotos.map((u) => `<a href="${escapeAttr(u)}" target="_blank" class="aspect-video rounded-lg overflow-hidden bg-slate-100 border border-emerald-200 block"><img src="${escapeAttr(u)}" class="img-cover-safe" /></a>`).join("")}
+                </div>
+              </div>
+            ` : ""}
           </div>
         `;
       }).join("");
     }
-
     function renderGaleri() {
       const grid = document.getElementById("galeriGrid");
       const items = appState.data.galeri || [];
@@ -1001,21 +1101,33 @@
       }
 
       grid.innerHTML = items.map((g) => {
-        const photo = resolvePhotoUrl(g) || "https://via.placeholder.com/400x300?text=Galeri+Warga";
-        const judul = g.judul || g.nama || "Dokumentasi Warga";
+        const allPhotos = extractAllPhotoUrls(g);
+        const primaryPhoto = allPhotos[0] || "https://via.placeholder.com/400x300?text=Galeri+Warga";
+        const judul = g.Judul || g.judul || "Dokumentasi Warga";
+        const ket = g.Keterangan || g.keterangan || "";
+        const tanggal = formatDateCell(g.Tanggal || g.tanggal || "");
+        const petugas = g.Petugas || g.petugas || "";
+        const id = g.ID || g.id || "";
+
         return `
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
-            <a href="${escapeAttr(photo)}" target="_blank" class="block aspect-video bg-slate-100 overflow-hidden">
-              <img src="${escapeAttr(photo)}" alt="${escapeAttr(judul)}" class="img-cover-safe hover:scale-105 transition duration-300" onerror="this.src='https://via.placeholder.com/400x300?text=Foto+Drive'" />
+            <a href="${escapeAttr(primaryPhoto)}" target="_blank" class="block aspect-video bg-slate-100 overflow-hidden relative">
+              <img src="${escapeAttr(primaryPhoto)}" alt="${escapeAttr(judul)}" class="img-cover-safe hover:scale-105 transition duration-300" onerror="this.src='https://via.placeholder.com/400x300?text=Foto+Drive'" />
+              ${allPhotos.length > 1 ? `<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-900/75 text-white">+${allPhotos.length - 1} foto</span>` : ""}
             </a>
             <div class="p-3.5 flex-1 flex flex-col justify-between">
               <div>
                 <h4 class="font-bold text-sm text-slate-800">${escapeHtml(judul)}</h4>
-                ${g.keterangan || g.deskripsi ? `<p class="text-xs text-slate-500 mt-1">${escapeHtml(g.keterangan || g.deskripsi)}</p>` : ""}
+                ${ket ? `<p class="text-xs text-slate-500 mt-1">${escapeHtml(ket)}</p>` : ""}
+                ${allPhotos.length > 1 ? `
+                  <div class="flex items-center gap-1.5 mt-2 overflow-x-auto pb-1">
+                    ${allPhotos.slice(1).map((u) => `<a href="${escapeAttr(u)}" target="_blank" class="w-9 h-9 rounded-md overflow-hidden border border-slate-200 shrink-0"><img src="${escapeAttr(u)}" class="img-cover-safe" /></a>`).join("")}
+                  </div>
+                ` : ""}
               </div>
               <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-                <span>${escapeHtml(g.tanggal || "")}</span>
-                ${appState.isAdmin ? `<button onclick="deleteItem('galeri', '${escapeAttr(g.id || "")}', '${escapeAttr(judul)}')" class="text-rose-600 hover:underline font-semibold">Hapus</button>` : ""}
+                <span>${escapeHtml([tanggal, petugas].filter(Boolean).join(" • "))}</span>
+                ${appState.isAdmin ? `<button onclick="deleteItem('galeri', '${escapeAttr(id)}', '', '${escapeAttr(judul)}')" class="text-rose-600 hover:underline font-semibold">Hapus</button>` : ""}
               </div>
             </div>
           </div>
@@ -1119,8 +1231,11 @@
       document.getElementById("photoUrlInput").value = "";
       document.getElementById("photoPreviewBox").classList.add("hidden");
 
+      const photoWrapper = document.getElementById("photoInputWrapper");
+      photoWrapper.classList.toggle("hidden", category === "inventaris");
+
       const titleMap = {
-        kas: "Tambah Transaksi Kas",
+        kas: "Tambah Transaksi Kas_RT",
         inventaris: "Tambah Barang Inventaris",
         pengurus: "Tambah Data Pengurus",
         undangan: "Buat Undangan / Kegiatan",
@@ -1131,55 +1246,76 @@
 
       const fieldsEl = document.getElementById("dynamicFields");
       const today = new Date().toISOString().slice(0, 10);
+      const periodeNow = today.slice(0, 7);
 
       if (category === "kas") {
         fieldsEl.innerHTML = `
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label><input name="tanggal" type="date" value="${today}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Jenis</label>
-            <select name="jenis" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-              <option value="Pemasukan">Pemasukan</option>
-              <option value="Pengeluaran">Pengeluaran</option>
-            </select>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label><input name="Tanggal" type="date" value="${today}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Periode Bulan</label><input name="periode-bulan" type="text" value="${periodeNow}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Jenis Transaksi</label>
+              <select name="jenis" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                <option value="Pemasukan">Pemasukan</option>
+                <option value="Pengeluaran">Pengeluaran</option>
+              </select>
+            </div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label><input name="Kategori" type="text" value="Kas RT" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           </div>
           <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nominal (Rp)</label><input name="nominal" type="number" min="0" required placeholder="Contoh: 150000" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Uraian</label><input name="uraian" type="text" required placeholder="Keterangan transaksi..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan</label><input name="Keterangan" type="text" required placeholder="Uraian transaksi..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
         `;
       } else if (category === "inventaris") {
         fieldsEl.innerHTML = `
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nama Barang</label><input name="nama" type="text" required placeholder="Contoh: Tenda Terpal 3x3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-          <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Jumlah</label><input name="jumlah" type="number" min="1" value="1" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Kondisi</label><input name="kondisi" type="text" value="Baik" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-          </div>
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan</label><textarea name="keterangan" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan Barang / Aset</label><input name="Keterangan" type="text" required placeholder="Contoh: Tenda Terpal 3x3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Jumlah</label><input name="Jumlah" type="number" min="1" value="1" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
         `;
       } else if (category === "pengurus") {
         fieldsEl.innerHTML = `
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap</label><input name="nama" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Jabatan</label><input name="jabatan" type="text" required placeholder="Contoh: Ketua RT 005 / Bendahara" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">No. HP / WA</label><input name="kontak" type="text" placeholder="08..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap</label><input name="Nama" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Jabatan</label><input name="Jabatan" type="text" required placeholder="Ketua RT / Bendahara" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">No HP</label><input name="No HP" type="text" placeholder="08..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Alamat</label><input name="Alamat" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Masa Bakti</label><input name="Masa_Bakti" type="text" placeholder="2025 - 2030" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          </div>
         `;
       } else if (category === "undangan") {
         fieldsEl.innerHTML = `
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Judul Acara / Undangan</label><input name="judul" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Judul</label><input name="Judul" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label><input name="tanggal" type="date" value="${today}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Lokasi</label><input name="lokasi" type="text" placeholder="Balai RT / Pos Ronda" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label><input name="Tanggal" type="date" value="${today}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Waktu</label><input name="Waktu" type="text" placeholder="19.30 WIB" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           </div>
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Isi Undangan / Keterangan</label><textarea name="deskripsi" rows="3" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Lokasi</label><input name="Lokasi" type="text" placeholder="Balai Warga" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tipe</label><input name="Tipe" type="text" value="Undangan" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          </div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan</label><textarea name="Keterangan" rows="3" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea></div>
         `;
       } else if (category === "aspirasi") {
         fieldsEl.innerHTML = `
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nama Warga</label><input name="nama" type="text" required placeholder="Nama Anda" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Usulan / Masukan / Kritik</label><textarea name="pesan" rows="3" required placeholder="Tulis aspirasi Anda..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nama Warga</label><input name="Nama" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label><input name="Kategori" type="text" value="Lingkungan" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          </div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Pesan / Usulan / Masukan</label><textarea name="Pesan" rows="3" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea></div>
         `;
       } else {
         fieldsEl.innerHTML = `
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Judul Dokumentasi</label><input name="judul" type="text" required placeholder="Contoh: Kerja Bakti Lingkungan" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label><input name="tanggal" type="date" value="${today}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan</label><textarea name="keterangan" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Judul Dokumentasi</label><input name="Judul" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label><input name="Tanggal" type="date" value="${today}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label><input name="Kategori" type="text" value="Dokumentasi" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          </div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Petugas</label><input name="Petugas" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan</label><textarea name="Keterangan" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea></div>
         `;
       }
+
       document.getElementById("formModal").classList.remove("hidden");
     }
 
@@ -1201,8 +1337,8 @@
       if (category === "kas") {
         const nom = parseNumber(item.nominal);
         const isKeluar = String(item.jenis || "").toLowerCase().includes("keluar");
-        item.masuk = isKeluar ? 0 : nom;
-        item.keluar = isKeluar ? nom : 0;
+        item.Masuk = isKeluar ? 0 : nom;
+        item.Keluar = isKeluar ? nom : 0;
       }
 
       const photoUrlInput = document.getElementById("photoUrlInput").value.trim();
@@ -1210,8 +1346,11 @@
         item.fotoBase64 = appState.currentPhotoBase64;
         item.mimeType = appState.currentPhotoMime;
       } else if (photoUrlInput) {
-        item.foto = photoUrlInput.startsWith("=") ? photoUrlInput : buildImageFormulaPreview(photoUrlInput);
-        item.imageUrl = photoUrlInput;
+        const formulaVal = photoUrlInput.startsWith("=") ? photoUrlInput : buildImageFormulaPreview(photoUrlInput);
+        if (category === "kas") item["bukti-foto"] = formulaVal;
+        else if (category === "galeri") item.Foto_1 = formulaVal;
+        else if (category === "aspirasi") item.Foto_Masalah_1 = formulaVal;
+        else item.Foto = formulaVal;
       }
 
       const btn = document.getElementById("submitFormBtn");
@@ -1234,15 +1373,16 @@
       }
     }
 
-    async function deleteItem(category, id, title) {
+    async function deleteItem(category, id, no, title) {
       if (!appState.isAdmin) return;
-      if (!confirm(`Hapus data "${title || id}"?`)) return;
+      if (!confirm(`Hapus data "${title || id || no}"?`)) return;
 
       try {
         await postToSpreadsheet({
           action: "deleteItem",
           sheet: category,
           id,
+          no,
           title
         });
         showAlert("success", "Data berhasil dihapus dari Spreadsheet.");
@@ -1299,6 +1439,14 @@
       return "Rp " + Number(num || 0).toLocaleString("id-ID");
     }
 
+    function formatDateCell(val) {
+      if (!val) return "";
+      const s = String(val).trim();
+      const isoMatch = s.match(/^(\d{4}-\d{2}-\d{2})T/);
+      if (isoMatch) return isoMatch[1];
+      return s;
+    }
+
     function parseNumber(val) {
       if (typeof val === "number") return isFinite(val) ? val : 0;
       const cleaned = String(val || "0").replace(/[^0-9.-]+/g, "");
@@ -1319,4 +1467,4 @@
     }
   </script>
 </body>
-</html>
+</htm
