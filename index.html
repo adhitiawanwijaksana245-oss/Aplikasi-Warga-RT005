@@ -8,8 +8,9 @@
     :root {
       --navy: #0f294a;
       --navy-dark: #091b33;
+      --navy-soft: #1e3a8a;
       --amber: #f59e0b;
-      --bg-outer: #e2e8f0;
+      --bg-outer: #eef2f6;
       --bg-app: #f8fafc;
       --card: #ffffff;
       --text: #0f172a;
@@ -31,51 +32,51 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-outer);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.5;
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
     }
 
-    .phone-shell {
+    /* Layout Web Diperlebar & Responsif */
+    .web-shell {
       width: 100%;
-      max-width: 440px;
+      max-width: 1280px;
+      margin: 0 auto;
       min-height: 100vh;
       background-color: var(--bg-app);
-      position: relative;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.18);
+      box-shadow: 0 10px 35px rgba(15, 23, 42, 0.08);
     }
 
     .app-topbar {
       background: linear-gradient(135deg, var(--navy-dark), var(--navy));
       color: #fff;
-      padding: 10px 12px;
+      padding: 12px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 12px;
       position: sticky;
       top: 0;
       z-index: 30;
+      flex-wrap: wrap;
     }
 
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 11px;
       min-width: 0;
     }
 
     .topbar-avatar {
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: #fff;
       color: var(--navy);
       font-weight: 800;
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -91,16 +92,16 @@
     }
 
     .topbar-title {
-      font-size: 0.92rem;
-      font-weight: 700;
+      font-size: 1rem;
+      font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .topbar-sub {
-      font-size: 0.7rem;
-      opacity: 0.88;
+      font-size: 0.75rem;
+      opacity: 0.9;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -109,66 +110,125 @@
     .topbar-right {
       display: flex;
       align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .role-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    .role-badge.pengurus {
+      background: #16a34a;
+      border-color: #22c55e;
+      color: #fff;
+    }
+
+    .role-badge.admin {
+      background: var(--amber);
+      border-color: #fbbf24;
+      color: #0f172a;
     }
 
     .login-pill-btn {
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: #ffffff;
+      color: var(--navy-dark);
+      border: none;
       border-radius: 999px;
-      padding: 4px 9px;
-      font-size: 0.72rem;
-      font-weight: 700;
+      padding: 5px 12px;
+      font-size: 0.76rem;
+      font-weight: 800;
       cursor: pointer;
     }
 
     .icon-btn {
-      background: none;
+      background: rgba(255, 255, 255, 0.1);
       border: none;
       color: #fff;
-      width: 28px;
-      height: 28px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
     }
 
     .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Navigasi Tab Bar Responsif di Web */
+    .desktop-nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 6px 18px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      position: sticky;
+      top: 64px;
+      z-index: 25;
+    }
+
+    .dnav-btn {
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dnav-btn:hover {
+      background: #f1f5f9;
+      color: var(--navy);
+    }
+
+    .dnav-btn.active {
+      background: var(--navy);
+      color: #ffffff;
     }
 
     .more-menu {
       display: none;
       position: absolute;
-      top: 48px;
-      right: 10px;
+      top: 56px;
+      right: 18px;
       background: #fff;
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
-      z-index: 40;
-      min-width: 185px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+      z-index: 45;
+      min-width: 210px;
       overflow: hidden;
     }
 
     .more-menu.open {
       display: block;
     }
-
-    .more-menu button {
+        .more-menu button {
       width: 100%;
       background: none;
       border: none;
       border-bottom: 1px solid #f1f5f9;
-      padding: 9px 12px;
+      padding: 10px 14px;
       text-align: left;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--text);
       cursor: pointer;
@@ -184,7 +244,7 @@
 
     .app-content {
       flex: 1;
-      padding: 12px 12px 84px;
+      padding: 18px 18px 84px;
     }
 
     .tab-panel {
@@ -195,26 +255,23 @@
       display: block;
     }
 
+    /* Hero Banner Diperlebar */
     .hero-card {
       position: relative;
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
-      min-height: 195px;
-      background: linear-gradient(135deg, #0f294a, #1e3a8a);
+      min-height: 240px;
+      max-height: 360px;
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy-soft));
       color: #fff;
-      margin-bottom: 12px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
       cursor: pointer;
-      transition: transform 0.14s ease;
-    }
-
-    .hero-card:active {
-      transform: scale(0.985);
     }
 
     .hero-card img {
       width: 100%;
-      height: 195px;
+      height: 300px;
       object-fit: cover;
       display: block;
     }
@@ -222,8 +279,8 @@
     .hero-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 12%, rgba(15, 23, 42, 0.35) 65%, rgba(15, 23, 42, 0.12));
-      padding: 12px 14px;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 10%, rgba(15, 23, 42, 0.35) 65%, rgba(15, 23, 42, 0.12));
+      padding: 18px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -233,31 +290,49 @@
       align-self: flex-start;
       background: var(--amber);
       color: #1e293b;
-      font-size: 0.65rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 5px;
+      padding: 4px 10px;
+      border-radius: 6px;
     }
 
     .hero-title {
-      font-size: 1.05rem;
+      font-size: 1.35rem;
       font-weight: 800;
       line-height: 1.25;
-      margin-bottom: 2px;
+      margin-bottom: 4px;
     }
 
     .hero-subtitle {
-      font-size: 0.72rem;
+      font-size: 0.85rem;
       opacity: 0.92;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .hero-card img {
+        height: 210px;
+      }
+      .hero-title {
+        font-size: 1.08rem;
+      }
     }
 
     .kas-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
       cursor: pointer;
     }
 
@@ -265,23 +340,23 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     .kas-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .rp-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       background: #ede9fe;
       color: #5b21b6;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.95rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -289,11 +364,12 @@
     }
 
     .kas-label {
-      font-size: 0.74rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
-        .kas-amount {
-      font-size: 1.28rem;
+
+    .kas-amount {
+      font-size: 1.45rem;
       font-weight: 800;
       color: var(--text);
     }
@@ -301,71 +377,71 @@
     .kas-flow {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
-      padding-top: 8px;
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 10px;
       border-top: 1px solid #f1f5f9;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
     }
 
     .flow-in {
       color: var(--green);
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.95rem;
     }
 
     .flow-out {
       color: var(--red);
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.95rem;
     }
 
     .inv-box {
       border: 2px solid var(--sky-border);
-      border-radius: 10px;
-      padding: 10px;
+      border-radius: 12px;
+      padding: 14px;
       background: var(--card);
-      margin-bottom: 14px;
     }
 
     .inv-heading {
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.85rem;
       font-weight: 800;
       letter-spacing: 0.04em;
       color: var(--text);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .inv-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
     }
 
     .inv-table th {
       background: var(--sky-head);
       color: var(--text);
       border: 1px solid #94a3b8;
-      padding: 6px 8px;
+      padding: 7px 10px;
       text-align: left;
-      font-size: 0.72rem;
+      font-size: 0.76rem;
     }
 
     .inv-table td {
       border: 1px solid #cbd5e1;
-      padding: 6px 8px;
+      padding: 7px 10px;
     }
 
     .ann-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+      margin-top: 8px;
     }
 
     .ann-title {
-      font-size: 0.88rem;
+      font-size: 0.96rem;
       font-weight: 800;
       color: var(--text);
     }
@@ -374,79 +450,119 @@
       background: none;
       border: none;
       color: #2563eb;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
     }
-
+    
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
 
     .card h3 {
-      font-size: 0.92rem;
-      margin-bottom: 6px;
+      font-size: 1rem;
+      margin-bottom: 10px;
       color: var(--navy);
     }
 
     .muted {
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.82rem;
     }
 
     .item-card {
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      margin-top: 8px;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
       background: #fff;
     }
 
     .item-meta {
       display: flex;
       justify-content: space-between;
-      gap: 6px;
-      font-size: 0.72rem;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
     }
 
     .pill {
       display: inline-block;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: #e0f2fe;
       color: var(--navy);
-      margin-bottom: 4px;
     }
 
-    /* Gaya Foto Ala Aplikasi Android */
+    /* Galeri Kelompok Jenis Kegiatan & Maksimal 10 Foto */
+    .jenis-section {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+      background: #ffffff;
+    }
+
+    .jenis-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f1f5f9;
+      flex-wrap: wrap;
+    }
+
+    .kegiatan-block {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      background: #f8fafc;
+    }
+
     .photo-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 10px;
-      margin-top: 8px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 1024px) {
+      .photo-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     .android-photo-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
       cursor: pointer;
+      transition: transform 0.14s ease;
     }
 
-    .android-photo-card:active {
-      transform: scale(0.97);
+    .android-photo-card:hover {
+      transform: translateY(-2px);
     }
 
     .android-photo-frame {
@@ -462,22 +578,23 @@
       object-fit: cover;
       display: block;
     }
+
     .android-photo-body {
       padding: 8px 10px;
     }
 
     .android-photo-title {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: #0f172a;
+      color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .android-photo-sub {
-      font-size: 0.68rem;
-      color: #64748b;
+      font-size: 0.7rem;
+      color: var(--muted);
       margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
@@ -486,61 +603,84 @@
 
     .attach-thumb {
       width: 100%;
+      max-width: 340px;
       aspect-ratio: 16 / 10;
       object-fit: cover;
-      border-radius: 12px;
+      border-radius: 10px;
       margin-top: 8px;
       display: block;
       cursor: pointer;
       border: 1px solid #e2e8f0;
-      transition: transform 0.14s ease;
     }
 
-    .attach-thumb:active {
-      transform: scale(0.98);
+    /* Grafik Pemasukan & Pengeluaran Rekap_Bulanan */
+    .chart-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #ffffff;
+      margin-bottom: 14px;
     }
 
-    /* Modal Lightbox ala Android */
-    .photo-lightbox {
+    .chart-legend {
+      display: flex;
+      gap: 16px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    /* Modal Lightbox & Modal Login */
+    .photo-lightbox,
+    .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(2, 6, 23, 0.9);
+      background: rgba(2, 6, 23, 0.85);
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
 
-    .photo-lightbox.open {
+    .photo-lightbox.open,
+    .modal-backdrop.open {
       display: flex;
     }
 
     .lightbox-box {
       width: 100%;
-      max-width: 420px;
+      max-width: 780px;
       background: #0f172a;
       color: #ffffff;
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
     }
 
     .lightbox-box img {
       width: 100%;
-      max-height: 65vh;
+      max-height: 72vh;
       object-fit: contain;
       background: #020617;
       display: block;
     }
 
     .lightbox-footer {
-      padding: 12px 14px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     .lightbox-close {
@@ -548,11 +688,26 @@
       color: #0f172a;
       border: none;
       border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 0.75rem;
+      padding: 6px 14px;
+      font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
-      flex-shrink: 0;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
     }
 
     .form-group {
@@ -562,19 +717,20 @@
     label {
       display: block;
       font-size: 0.78rem;
-      font-weight: 600;
-      margin-bottom: 3px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
     }
 
     input,
     select,
     textarea {
       width: 100%;
-      padding: 7px 9px;
+      padding: 8px 10px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       background: #fff;
     }
 
@@ -583,10 +739,26 @@
       color: #fff;
       border: none;
       border-radius: 8px;
-      padding: 7px 12px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
       cursor: pointer;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      border-radius: 6px;
+    }
+
+    .btn-danger {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #0f172a;
     }
 
     .btn-outline {
@@ -603,28 +775,28 @@
     table.data-tbl {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.76rem;
+      font-size: 0.8rem;
     }
 
     table.data-tbl th,
     table.data-tbl td {
       border-bottom: 1px solid var(--border);
-      padding: 6px 8px;
+      padding: 8px 10px;
       text-align: left;
       white-space: nowrap;
     }
 
     table.data-tbl th {
       background: #f1f5f9;
+      font-weight: 700;
     }
-
     .notice-ok {
       margin-top: 8px;
-      padding: 8px 10px;
+      padding: 8px 12px;
       border-radius: 8px;
       background: #dcfce7;
       color: #166534;
-      font-size: 0.76rem;
+      font-size: 0.8rem;
       display: none;
     }
 
@@ -632,50 +804,69 @@
       display: block;
     }
 
+    .lock-banner {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      margin-bottom: 12px;
+    }
+
+    /* Bottom nav hanya untuk layar kecil/HP */
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 440px;
-      background: #ffffff;
-      border-top: 1px solid #e2e8f0;
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      padding: 5px 2px calc(5px + env(safe-area-inset-bottom));
-      z-index: 30;
-      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.08);
+      display: none;
     }
 
-    .bnav-btn {
-      background: none;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      padding: 4px 2px;
-      color: #64748b;
-      font-size: 0.65rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .bnav-btn span.bnav-ico {
-      font-size: 1rem;
-      line-height: 1;
-    }
-
-    .bnav-btn.active {
-      color: var(--navy);
-      font-weight: 800;
+    @media (max-width: 768px) {
+      .desktop-nav {
+        display: none;
+      }
+      .app-content {
+        padding: 12px 12px 84px;
+      }
+      .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        background: #ffffff;
+        border-top: 1px solid #e2e8f0;
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        padding: 5px 2px calc(5px + env(safe-area-inset-bottom));
+        z-index: 30;
+        box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.08);
+      }
+      .bnav-btn {
+        background: none;
+        border: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        padding: 4px 2px;
+        color: #64748b;
+        font-size: 0.65rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .bnav-btn span.bnav-ico {
+        font-size: 1rem;
+        line-height: 1;
+      }
+      .bnav-btn.active {
+        color: var(--navy);
+        font-weight: 800;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="phone-shell" id="phoneShell">
+  <div class="web-shell" id="webShell">
     <header class="app-topbar">
       <div class="topbar-left">
         <div class="topbar-avatar" id="topbarAvatar">RT 05</div>
@@ -684,24 +875,35 @@
           <div class="topbar-sub" id="topbarSub">RT 005 / RW 011 Mulyaharja</div>
         </div>
       </div>
+
       <div class="topbar-right">
-        <button type="button" class="login-pill-btn" id="btnRoleCycle">
-          <span>🔒</span>
-          <span id="roleBtnLabel">Masuk</span>
-        </button>
-        <button type="button" class="icon-btn" id="btnSyncTop" title="Sinkronkan Sheet">🔔</button>
-        <button type="button" class="icon-btn" id="btnStarTop" title="Galeri">★</button>
+        <span class="role-badge" id="roleBadge">Mode: Warga</span>
+        <button type="button" class="login-pill-btn" id="btnOpenLogin">🔐 Ganti Mode</button>
+        <button type="button" class="icon-btn" id="btnSyncTop" title="Sinkronkan Sheet">🔄</button>
+        <button type="button" class="icon-btn" id="btnStarTop" title="Galeri">🖼️</button>
         <button type="button" class="icon-btn" id="btnMoreTop" title="Menu Lainnya">⋮</button>
       </div>
 
       <div class="more-menu" id="moreMenu">
-        <button type="button" id="menuSyncBtn">🔄 Sinkronkan Sheet</button>
+        <button type="button" id="menuSyncBtn">🔄 Sinkronkan Sheet Realtime</button>
         <button type="button" id="menuInvBtn">📦 Daftar Inventaris</button>
-        <button type="button" id="menuConnBtn">🔗 Koneksi Data &amp; URL</button>
+        <button type="button" id="menuConnBtn">🔗 Koneksi &amp; Pengaturan</button>
       </div>
     </header>
 
+    <div class="desktop-nav" aria-label="Navigasi Utama Web">
+      <button type="button" class="dnav-btn active" data-tab="beranda">🏠 Beranda</button>
+      <button type="button" class="dnav-btn" data-tab="kas">👛 Kas RT &amp; Grafik</button>
+      <button type="button" class="dnav-btn" data-tab="pengurus">👥 Pengurus</button>
+      <button type="button" class="dnav-btn" data-tab="undangan">📅 Undangan</button>
+      <button type="button" class="dnav-btn" data-tab="aspirasi">💬 Aspirasi</button>
+      <button type="button" class="dnav-btn" data-tab="galeri">🖼️ Galeri Kegiatan</button>
+      <button type="button" class="dnav-btn" data-tab="inventaris">📦 Inventaris</button>
+      <button type="button" class="dnav-btn" data-tab="koneksi">⚙️ Koneksi &amp; Aturan</button>
+    </div>
+
     <main class="app-content">
+      <!-- BERANDA -->
       <section id="beranda" class="tab-panel active">
         <div class="hero-card" id="heroCard">
           <img id="heroImg" src="" alt="Banner RT 005 / RW 011 Mulyaharja" />
@@ -714,50 +916,99 @@
           </div>
         </div>
 
-        <div class="kas-card" id="kasSummaryCard">
-          <div class="kas-header">
-            <div class="kas-left">
-              <div class="rp-icon">Rp</div>
+        <div class="grid-2">
+          <div class="kas-card" id="kasSummaryCard">
+            <div class="kas-header">
+              <div class="kas-left">
+                <div class="rp-icon">Rp</div>
+                <div>
+                  <div class="kas-label" id="kasPeriodeText">Saldo Kas RT 005</div>
+                  <div class="kas-amount" id="kasSaldoText">Rp 0</div>
+                </div>
+              </div>
+              <span class="muted" style="font-size:1rem;">→</span>
+            </div>
+            <div class="kas-flow">
               <div>
-                <div class="kas-label" id="kasPeriodeText">Saldo Kas RT 005</div>
-                <div class="kas-amount" id="kasSaldoText">Rp 0</div>
+                <div class="muted">↗ Masuk</div>
+                <div class="flow-in" id="kasMasukText">Rp 0</div>
+              </div>
+              <div>
+                <div class="muted">↘ Keluar</div>
+                <div class="flow-out" id="kasKeluarText">Rp 0</div>
               </div>
             </div>
-            <span class="muted" style="font-size:1rem;">→</span>
           </div>
-          <div class="kas-flow">
-            <div>
-              <div class="muted">↗ Masuk</div>
-              <div class="flow-in" id="kasMasukText">Rp 0</div>
-            </div>
-            <div>
-              <div class="muted">↘ Keluar</div>
-              <div class="flow-out" id="kasKeluarText">Rp 0</div>
-            </div>
+
+          <div class="inv-box">
+            <div class="inv-heading">DATA INVENTARIS RT.005/011</div>
+            <table class="inv-table">
+              <thead>
+                <tr>
+                  <th>NO</th>
+                  <th>KETERANGAN</th>
+                  <th>JUMLAH</th>
+                </tr>
+              </thead>
+              <tbody id="invBerandaBody"></tbody>
+            </table>
           </div>
         </div>
 
-        <div class="inv-box">
-          <div class="inv-heading">DATA INVENTARIS RT.005/011</div>
-          <table class="inv-table">
-            <thead>
-              <tr>
-                <th>NO</th>
-                <th>KETERANGAN</th>
-                <th>JUMLAH</th>
-              </tr>
-            </thead>
-            <tbody id="invBerandaBody"></tbody>
-          </table>
-        </div>
-                <div class="ann-header">
+        <div class="ann-header">
           <div class="ann-title">📢 Pengumuman Warga RT 005</div>
-          <button type="button" class="see-all-btn" id="btnSeeAllUndangan">Lihat Semua</button>
+          <button type="button" class="see-all-btn" id="btnSeeAllUndangan">Lihat Semua →</button>
         </div>
         <div id="pengumumanList"></div>
       </section>
 
+      <!-- KAS RT & GRAFIK REKAP BULANAN -->
       <section id="kas" class="tab-panel">
+        <div class="card">
+          <h3>📊 Grafik Pemasukan &amp; Pengeluaran (Sheet Rekap_Bulanan)</h3>
+          <div class="chart-legend">
+            <span><i class="legend-dot" style="background:#16a34a;"></i>Pemasukan (Masuk)</span>
+            <span><i class="legend-dot" style="background:#dc2626;"></i>Pengeluaran (Keluar)</span>
+          </div>
+          <div class="chart-box" id="rekapChartBox">
+            <div class="muted">Memuat grafik dari sheet Rekap_Bulanan...</div>
+          </div>
+        </div>
+
+        <div class="card" id="pengurusKasFormCard" style="display:none;">
+          <h3>➕ Tambah Transaksi Buku Kas (Pengurus / Admin)</h3>
+          <form id="kasForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="kasTanggal">Tanggal</label>
+                <input type="date" id="kasTanggal" required />
+              </div>
+              <div class="form-group">
+                <label for="kasPeriode">Periode / Bulan</label>
+                <input type="text" id="kasPeriode" placeholder="Contoh: Desember 2026" required />
+              </div>
+              <div class="form-group">
+                <label for="kasKategori">Kategori</label>
+                <input type="text" id="kasKategori" placeholder="Iuran Warga / Kegiatan / Kebersihan" required />
+              </div>
+              <div class="form-group">
+                <label for="kasKeterangan">Keterangan</label>
+                <input type="text" id="kasKeterangan" placeholder="Uraian transaksi" required />
+              </div>
+              <div class="form-group">
+                <label for="kasMasukInput">Masuk (Rp)</label>
+                <input type="number" id="kasMasukInput" min="0" value="0" />
+              </div>
+              <div class="form-group">
+                <label for="kasKeluarInput">Keluar (Rp)</label>
+                <input type="number" id="kasKeluarInput" min="0" value="0" />
+              </div>
+            </div>
+            <button type="submit" class="btn">Simpan ke Kas_RT</button>
+            <div class="notice-ok" id="kasNotice">Transaksi Kas RT diproses.</div>
+          </form>
+        </div>
+
         <div class="card">
           <h3>Rekap Bulanan Kas RT</h3>
           <div class="table-scroll">
@@ -776,7 +1027,8 @@
             </table>
           </div>
         </div>
-                <div class="card">
+
+        <div class="card">
           <h3>Buku Kas RT</h3>
           <div class="table-scroll">
             <table class="data-tbl">
@@ -790,6 +1042,7 @@
                   <th>Keluar</th>
                   <th>Saldo</th>
                   <th>Bukti</th>
+                  <th id="kasAksiHeader" style="display:none;">Aksi</th>
                 </tr>
               </thead>
               <tbody id="kasBody"></tbody>
@@ -798,664 +1051,19 @@
         </div>
       </section>
 
+      <!-- PENGURUS & KELOLA PETUGAS (KHUSUS ADMIN) -->
       <section id="pengurus" class="tab-panel">
-        <div class="card">
-          <h3>Susunan Pengurus RT 005 / RW 011</h3>
-          <div id="pengurusList"></div>
-        </div>
-      </section>
-
-      <section id="undangan" class="tab-panel">
-        <div class="card">
-          <h3>Undangan &amp; Pengumuman Warga</h3>
-          <div id="undanganList"></div>
-        </div>
-      </section>
-
-      <section id="aspirasi" class="tab-panel">
-        <div class="card">
-          <h3>Kirim Aspirasi Warga</h3>
-          <form id="aspirasiForm">
-            <div class="form-group">
-              <label for="aspNama">Nama</label>
-              <input type="text" id="aspNama" required placeholder="Nama warga" />
-            </div>
-            <div class="form-group">
-              <label for="aspKategori">Kategori</label>
-              <select id="aspKategori">
-                <option value="Fasilitas & Infrastruktur">Fasilitas &amp; Infrastruktur</option>
-                <option value="Kebersihan & Lingkungan">Kebersihan &amp; Lingkungan</option>
-                <option value="Keamanan & Ketertiban">Keamanan &amp; Ketertiban</option>
-                <option value="Kegiatan & Sosial">Kegiatan &amp; Sosial</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="aspPesan">Pesan</label>
-              <textarea id="aspPesan" rows="3" required placeholder="Uraian aspirasi..."></textarea>
-            </div>
-            <div class="form-group">
-              <label for="aspFoto1">Link Foto Masalah 1 (Opsional)</label>
-              <input type="url" id="aspFoto1" placeholder="https://..." />
-            </div>
-            <button type="submit" class="btn">Kirim Aspirasi</button>
-            <div class="notice-ok" id="aspNotice">Aspirasi berhasil diproses.</div>
-          </form>
-        </div>
-
-        <div class="card">
-          <h3>Daftar Aspirasi</h3>
-          <div id="aspirasiList"></div>
-        </div>
-      </section>
-
-      <section id="galeri" class="tab-panel">
-        <div class="card">
-          <h3>Galeri Kegiatan Warga</h3>
-          <div id="galeriList"></div>
-        </div>
-      </section>
-
-      <section id="inventaris" class="tab-panel">
-        <div class="card">
-          <h3>Data Inventaris RT.005/011</h3>
-          <div class="table-scroll">
-            <table class="data-tbl">
-              <thead>
-                <tr>
-                  <th>NO</th>
-                  <th>KETERANGAN</th>
-                  <th>JUMLAH</th>
-                </tr>
-              </thead>
-              <tbody id="invFullBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <section id="koneksi" class="tab-panel">
-        <div class="card">
-          <h3>Pengaturan Koneksi &amp; Tampilan</h3>
-          <div class="form-group">
-            <label for="webhookUrl">URL Web App Google Apps Script (/exec)</label>
-            <input type="url" id="webhookUrl" placeholder="https://script.google.com/macros/s/.../exec" />
-          </div>
-          <div class="form-group">
-            <label for="iconUrl">URL Logo / Ikon Aplikasi (Opsional)</label>
-            <input type="url" id="iconUrl" placeholder="https://..." />
-          </div>
-          <div class="form-group">
-            <label for="bgUrl">URL Gambar Background (Opsional)</label>
-            <input type="url" id="bgUrl" placeholder="https://..." />
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn" id="btnSaveSettings">Simpan &amp; Tarik Data</button>
-            <button type="button" class="btn btn-outline" id="btnResetCache">Reset Cache</button>
-          </div>
-          <div class="notice-ok" id="connNotice">Pengaturan tersimpan.</div>
-        </div>
-      </section>
-    </main>
-
-    <nav class="bottom-nav" aria-label="Navigasi Bawah">
-      <button type="button" class="bnav-btn active" data-tab="beranda">
-        <span class="bnav-ico">🏠</span>
-        <span>Beranda</span>
-      </button>
-      <button type="button" class="bnav-btn" data-tab="kas">
-        <span class="bnav-ico">👛</span>
-        <span>Kas RT</span>
-      </button>
-      <button type="button" class="bnav-btn" data-tab="pengurus">
-        <span class="bnav-ico">👥</span>
-        <span>Pengurus</span>
-      </button>
-      <button type="button" class="bnav-btn" data-tab="undangan">
-        <span class="bnav-ico">📅</span>
-        <span>Undangan</span>
-      </button>
-      <button type="button" class="bnav-btn" data-tab="aspirasi">
-        <span class="bnav-ico">💬</span>
-        <span>Aspirasi</span>
-      </button>
-      <button type="button" class="bnav-btn" data-tab="galeri">
-        <span class="bnav-ico">🖼️</span>
-        <span>Galeri</span>
-      </button>
-    </nav>
-  </div>
-
-  <!-- Modal Lightbox Foto -->
-  <div class="photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true">
-    <div class="lightbox-box">
-      <img id="lightboxImg" src="" alt="Preview Foto" />
-      <div class="lightbox-footer">
-        <div style="min-width:0;">
-          <div id="lightboxTitle" style="font-size:0.84rem;font-weight:700;"></div>
-          <div id="lightboxSub" style="font-size:0.72rem;color:#cbd5e1;"></div>
-        </div>
-        <button type="button" class="lightbox-close" id="btnCloseLightbox">Tutup</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      const DEFAULT_CONFIG = {
-        webhookUrl: "https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOYMENT_ANDA/exec",
-        iconUrl: "",
-        bgUrl: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80",
-        fallbackGallery: [
-          {
-            Judul: "Gotong Royong Warga",
-            Keterangan: "RT 005 / RW 011 Mulyaharja",
-            Foto: "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=600&q=80"
-          },
-          {
-            Judul: "Musyawarah RT 005",
-            Keterangan: "RT 005 / RW 011 Mulyaharja",
-            Foto: "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=600&q=80"
-          }
-        ]
-      };
-
-      const CACHE_KEY = "rt005_mobile_web_v10";
-      const WEBHOOK_KEY = "rt005_apps_script_url_v1";
-      const ICON_KEY = "rt005_custom_icon_v1";
-      const BG_KEY = "rt005_custom_bg_v1";
-      const ROLE_KEY = "rt005_user_role_v1";
-
-      const emptyData = {
-        Undangan: [],
-        Kas_RT: [],
-        Rekap_Bulanan: [],
-        Aspirasi: [],
-        Pengurus: [],
-        Galeri: [],
-        Inventaris: []
-      };
-
-      let appData = loadCache();
-      let currentRole = localStorage.getItem(ROLE_KEY) || "Warga";
-
-      function loadCache() {
-        try {
-          const raw = localStorage.getItem(CACHE_KEY);
-          if (!raw) return structuredClone(emptyData);
-          return { ...structuredClone(emptyData), ...JSON.parse(raw) };
-        } catch (e) {
-          return structuredClone(emptyData);
-        }
-      }
-
-      function saveCache() {
-        try {
-          localStorage.setItem(CACHE_KEY, JSON.stringify(appData));
-        } catch (e) {}
-      }
-
-      function getSetting(key, fallback) {
-        const val = localStorage.getItem(key);
-        return val && val.trim() ? val.trim() : fallback;
-      }
-
-      function normalizeImageUrl(url) {
-        if (!url) return "";
-        const clean = String(url).trim();
-        const match = clean.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || clean.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-        if (match && clean.includes("drive.google.com")) {
-          return `https://lh3.googleusercontent.com/d/${match[1]}=w1200`;
-        }
-        return clean;
-      }
-
-      function formatRupiah(val) {
-        const num = Number(String(val ?? 0).replace(/[^0-9.-]/g, "")) || 0;
-        return "Rp " + num.toLocaleString("id-ID");
-      }
-
-      function escapeHtml(str) {
-        return String(str ?? "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
-      }
-
-      function pickField(row, keys, fallback = "") {
-        if (!row) return fallback;
-        for (const k of keys) {
-          if (row[k] !== undefined && row[k] !== null && String(row[k]).trim() !== "") {
-            return row[k];
-          }
-          const lower = k.toLowerCase();
-          if (row[lower] !== undefined && row[lower] !== null && String(row[lower]).trim() !== "") {
-            return row[lower];
-          }
-          const upper = k.toUpperCase();
-          if (row[upper] !== undefined && row[upper] !== null && String(row[upper]).trim() !== "") {
-            return row[upper];
-          }
-        }
-        return fallback;
-      }
-
-      window.openLightbox = function (src, title, sub) {
-        if (!src) return;
-        const modal = document.getElementById("photoLightbox");
-        document.getElementById("lightboxImg").src = src;
-        document.getElementById("lightboxTitle").textContent = title || "Foto Kegiatan";
-        document.getElementById("lightboxSub").textContent = sub || "RT 005 / RW 011 Mulyaharja";
-        modal.classList.add("open");
-      };
-
-      document.getElementById("btnCloseLightbox").addEventListener("click", () => {
-        document.getElementById("photoLightbox").classList.remove("open");
-      });
-
-      document.getElementById("photoLightbox").addEventListener("click", (e) => {
-        if (e.target.id === "photoLightbox") {
-          e.currentTarget.classList.remove("open");
-        }
-      });
-
-      function switchTab(tabId) {
-        document.querySelectorAll(".tab-panel").forEach((el) => {
-          el.classList.toggle("active", el.id === tabId);
-        });
-        document.querySelectorAll(".bnav-btn").forEach((btn) => {
-          btn.classList.toggle("active", btn.dataset.tab === tabId);
-        });
-        document.getElementById("moreMenu").classList.remove("open");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      document.querySelectorAll(".bnav-btn").forEach((btn) => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-      });
-
-      document.getElementById("kasSummaryCard").addEventListener("click", () => switchTab("kas"));
-      document.getElementById("btnSeeAllUndangan").addEventListener("click", () => switchTab("undangan"));
-      document.getElementById("btnStarTop").addEventListener("click", () => switchTab("galeri"));
-
-      const moreMenu = document.getElementById("moreMenu");
-      document.getElementById("btnMoreTop").addEventListener("click", (e) => {
-        e.stopPropagation();
-        moreMenu.classList.toggle("open");
-      });
-      document.addEventListener("click", () => moreMenu.classList.remove("open"));
-
-      document.getElementById("menuSyncBtn").addEventListener("click", () => syncFromSheet(true));
-      document.getElementById("btnSyncTop").addEventListener("click", () => syncFromSheet(true));
-      document.getElementById("menuInvBtn").addEventListener("click", () => switchTab("inventaris"));
-      document.getElementById("menuConnBtn").addEventListener("click", () => switchTab("koneksi"));
-
-      function updateRoleUI() {
-        document.getElementById("roleBtnLabel").textContent = currentRole === "Pengurus" ? "Pengurus" : "Masuk";
-      }
-
-      document.getElementById("btnRoleCycle").addEventListener("click", () => {
-        if (currentRole === "Warga") {
-          const pin = prompt("Masukkan PIN Pengurus RT (default: 005011):");
-          if (pin === "005011") {
-            currentRole = "Pengurus";
-            localStorage.setItem(ROLE_KEY, currentRole);
-            updateRoleUI();
-            alert("Berhasil masuk sebagai Pengurus RT 005.");
-          } else if (pin !== null) {
-            alert("PIN salah.");
-          }
-        } else {
-          currentRole = "Warga";
-          localStorage.setItem(ROLE_KEY, currentRole);
-          updateRoleUI();
-        }
-      });
-            function applyVisualSettings() {
-        const iconSrc = normalizeImageUrl(getSetting(ICON_KEY, DEFAULT_CONFIG.iconUrl));
-        const bgSrc = normalizeImageUrl(getSetting(BG_KEY, DEFAULT_CONFIG.bgUrl)) || DEFAULT_CONFIG.bgUrl;
-
-        const avatarEl = document.getElementById("topbarAvatar");
-        if (iconSrc) {
-          avatarEl.innerHTML = `<img src="${escapeHtml(iconSrc)}" alt="Logo RT 05" onerror="this.parentElement.textContent='RT 05'" />`;
-        } else {
-          avatarEl.textContent = "RT 05";
-        }
-
-        const heroImg = document.getElementById("heroImg");
-        heroImg.src = bgSrc;
-        heroImg.onerror = function () {
-          if (this.src !== DEFAULT_CONFIG.bgUrl) {
-            this.src = DEFAULT_CONFIG.bgUrl;
-          } else {
-            this.style.display = "none";
-          }
-        };
-        document.getElementById("heroCard").onclick = function () {
-          window.openLightbox(
-            heroImg.src || DEFAULT_CONFIG.bgUrl,
-            "Paguyuban Warga RT 005 / RW 011 Mulyaharja",
-            "Transparansi Kas, Gotong Royong & Karang Taruna Digital"
-          );
-        };
-
-        document.getElementById("webhookUrl").value = getSetting(WEBHOOK_KEY, DEFAULT_CONFIG.webhookUrl);
-        document.getElementById("iconUrl").value = getSetting(ICON_KEY, DEFAULT_CONFIG.iconUrl);
-        document.getElementById("bgUrl").value = getSetting(BG_KEY, DEFAULT_CONFIG.bgUrl);
-      }
-
-      function renderAll() {
-        renderKas();
-        renderInventaris();
-        renderUndangan();
-        renderPengurus();
-        renderAspirasi();
-        renderGaleri();
-      }
-
-      function renderKas() {
-        const kasRows = appData.Kas_RT || [];
-        const rekapRows = appData.Rekap_Bulanan || [];
-
-        let totalMasuk = 0;
-        let totalKeluar = 0;
-        let saldoAkhir = 0;
-
-        kasRows.forEach((r) => {
-          const m = Number(String(pickField(r, ["Masuk", "Pemasukan", "Debit"], 0)).replace(/[^0-9.-]/g, "")) || 0;
-          const k = Number(String(pickField(r, ["Keluar", "Pengeluaran", "Kredit"], 0)).replace(/[^0-9.-]/g, "")) || 0;
-          totalMasuk += m;
-          totalKeluar += k;
-          const sVal = pickField(r, ["Saldo", "Saldo_Akhir"], "");
-          saldoAkhir = sVal !== ""
-            ? (Number(String(sVal).replace(/[^0-9.-]/g, "")) || (totalMasuk - totalKeluar))
-            : (totalMasuk - totalKeluar);
-        });
-
-        if (!kasRows.length && rekapRows.length) {
-          const last = rekapRows[rekapRows.length - 1];
-          totalMasuk = Number(String(pickField(last, ["Masuk"], 0)).replace(/[^0-9.-]/g, "")) || 0;
-          totalKeluar = Number(String(pickField(last, ["Keluar"], 0)).replace(/[^0-9.-]/g, "")) || 0;
-          saldoAkhir = Number(String(pickField(last, ["Saldo_Akhir", "Saldo Akhir", "Saldo"], totalMasuk - totalKeluar)).replace(/[^0-9.-]/g, "")) || 0;
-        }
-
-        document.getElementById("kasSaldoText").textContent = formatRupiah(saldoAkhir);
-        document.getElementById("kasMasukText").textContent = formatRupiah(totalMasuk);
-        document.getElementById("kasKeluarText").textContent = formatRupiah(totalKeluar);
-
-        const rekapBody = document.getElementById("rekapBody");
-        rekapBody.innerHTML = rekapRows.length
-          ? rekapRows.map((r) => `
-              <tr>
-                <td>${escapeHtml(pickField(r, ["Periode", "Tahun"], "-"))}</td>
-                <td>${escapeHtml(pickField(r, ["Bulan"], "-"))}</td>
-                <td style="color:var(--green);font-weight:700;">${formatRupiah(pickField(r, ["Masuk"], 0))}</td>
-                <td style="color:var(--red);font-weight:700;">${formatRupiah(pickField(r, ["Keluar"], 0))}</td>
-                <td>${formatRupiah(pickField(r, ["Selisih"], 0))}</td>
-                <td style="font-weight:700;">${formatRupiah(pickField(r, ["Saldo_Akhir", "Saldo Akhir", "Saldo"], 0))}</td>
-              </tr>`).join("")
-          : `<tr><td colspan="6" class="muted">Belum ada data rekap bulanan.</td></tr>`;
-
-        const kasBody = document.getElementById("kasBody");
-        kasBody.innerHTML = kasRows.length
-          ? kasRows.map((r) => {
-              const bukti = normalizeImageUrl(pickField(r, ["Bukti", "Foto", "Link"], ""));
-              return `
-                <tr>
-                  <td>${escapeHtml(pickField(r, ["Tanggal", "Tgl"], "-"))}</td>
-                  <td>${escapeHtml(pickField(r, ["Periode", "Bulan"], "-"))}</td>
-                  <td>${escapeHtml(pickField(r, ["Kategori", "Jenis"], "-"))}</td>
-                  <td>${escapeHtml(pickField(r, ["Keterangan", "Uraian"], "-"))}</td>
-                  <td style="color:var(--green);">${formatRupiah(pickField(r, ["Masuk"], 0))}</td>
-                  <td style="color:var(--red);">${formatRupiah(pickField(r, ["Keluar"], 0))}</td>
-                  <td style="font-weight:700;">${formatRupiah(pickField(r, ["Saldo"], 0))}</td>
-                  <td>${bukti ? `<button type="button" class="see-all-btn" onclick="openLightbox('${escapeHtml(bukti)}', 'Bukti Kas RT', '${escapeHtml(pickField(r, ["Keterangan"], ""))}')">Lihat</button>` : "-"}</td>
-                </tr>`;
-            }).join("")
-          : `<tr><td colspan="8" class="muted">Belum ada transaksi buku kas.</td></tr>`;
-      }
-
-      function renderInventaris() {
-        const items = (appData.Inventaris || []).filter((item) => {
-          const ket = String(pickField(item, ["KETERANGAN", "Keterangan", "Nama_Barang", "Barang"], "")).trim();
-          const jml = String(pickField(item, ["JUMLAH", "Jumlah", "Qty"], "")).trim();
-          return ket !== "" || jml !== "";
-        });
-
-        const rowsHtml = items.length
-          ? items.map((item, idx) => `
-              <tr>
-                <td>${escapeHtml(pickField(item, ["NO", "No"], idx + 1))}</td>
-                <td>${escapeHtml(pickField(item, ["KETERANGAN", "Keterangan", "Nama_Barang", "Barang"], "-"))}</td>
-                <td style="font-weight:700;">${escapeHtml(pickField(item, ["JUMLAH", "Jumlah", "Qty"], 0))}</td>
-              </tr>`).join("")
-          : `<tr><td colspan="3" class="muted" style="text-align:center;">Belum ada data inventaris.</td></tr>`;
-
-        document.getElementById("invBerandaBody").innerHTML = rowsHtml;
-        document.getElementById("invFullBody").innerHTML = rowsHtml;
-      }
-
-      function renderUndangan() {
-        const items = (appData.Undangan || []).filter((u) => {
-          const judul = String(pickField(u, ["Judul", "Acara", "Nama_Kegiatan", "Pengumuman"], "")).trim();
-          const isi = String(pickField(u, ["Isi", "Keterangan", "Deskripsi"], "")).trim();
-          return judul !== "" || isi !== "";
-        });
-
-        const homeEl = document.getElementById("pengumumanList");
-        const fullEl = document.getElementById("undanganList");
-
-        if (!items.length) {
-          const emptyMsg = `<div class="item-card muted">Belum ada pengumuman atau undangan warga.</div>`;
-          homeEl.innerHTML = emptyMsg;
-          fullEl.innerHTML = emptyMsg;
-          return;
-        }
-
-        const renderCard = (u) => {
-          const judul = pickField(u, ["Judul", "Acara", "Nama_Kegiatan", "Pengumuman"], "Pengumuman Warga");
-          const isi = pickField(u, ["Isi", "Keterangan", "Deskripsi"], "-");
-          const tgl = pickField(u, ["Tanggal", "Tgl"], "");
-          const kat = pickField(u, ["Kategori", "Jenis"], "Info Warga");
-          const lokasi = pickField(u, ["Lokasi", "Tempat"], "");
-          const waktu = pickField(u, ["Waktu", "Jam"], "");
-          return `
-            <div class="item-card">
-              <div class="item-meta">
-                <span class="pill">${escapeHtml(kat)}</span>
-                <span>${escapeHtml(tgl)}</span>
+        <div class="card" id="adminPetugasPanel" style="display:none;">
+          <h3>🛡️ Kelola Username &amp; Password/PIN Petugas (Khusus Mode Admin)</h3>
+          <p class="muted" style="margin-bottom:10px;">
+            Hanya <strong>Mode Admin</strong> yang dapat membuat, mengubah, atau menghapus akun petugas/pengurus beserta password/PIN-nya.
+          </p>
+          <form id="petugasForm">
+            <input type="hidden" id="petugasEditId" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="petugasNama">Nama / Username Petugas</label>
+                <input type="text" id="petugasNama" required placeholder="Nama atau username petugas" />
               </div>
-              <div style="font-weight:700;font-size:0.86rem;margin-bottom:3px;">${escapeHtml(judul)}</div>
-              <div style="font-size:0.78rem;color:#334155;">${escapeHtml(isi)}</div>
-              ${lokasi || waktu ? `<div class="muted" style="margin-top:4px;">${lokasi ? "📍 " + escapeHtml(lokasi) : ""} ${waktu ? "• " + escapeHtml(waktu) : ""}</div>` : ""}
-            </div>`;
-        };
-
-        homeEl.innerHTML = items.slice(0, 3).map(renderCard).join("");
-        fullEl.innerHTML = items.map(renderCard).join("");
-      }
-
-      function renderPengurus() {
-        const items = (appData.Pengurus || []).filter((p) => {
-          return String(pickField(p, ["Nama", "Jabatan"], "")).trim() !== "";
-        });
-
-        const el = document.getElementById("pengurusList");
-        el.innerHTML = items.length
-          ? items.map((p) => {
-              const nama = pickField(p, ["Nama"], "-");
-              const jabatan = pickField(p, ["Jabatan", "Peran"], "Pengurus");
-              const kontak = pickField(p, ["Kontak", "HP", "No_HP", "Telepon", "WA"], "");
-              const foto = normalizeImageUrl(pickField(p, ["Foto", "Avatar", "Gambar"], ""));
-              return `
-                <div class="item-card" style="display:flex;align-items:center;gap:10px;">
-                  ${foto ? `<img src="${escapeHtml(foto)}" alt="${escapeHtml(nama)}" onclick="openLightbox('${escapeHtml(foto)}', '${escapeHtml(nama)}', '${escapeHtml(jabatan)}')" style="width:46px;height:46px;border-radius:50%;object-fit:cover;cursor:pointer;" onerror="this.style.display='none'" />` : ""}
-                  <div style="min-width:0;flex:1;">
-                    <div class="pill">${escapeHtml(jabatan)}</div>
-                    <div style="font-weight:700;font-size:0.86rem;">${escapeHtml(nama)}</div>
-                    ${kontak ? `<div class="muted">📞 ${escapeHtml(kontak)}</div>` : ""}
-                  </div>
-                </div>`;
-            }).join("")
-          : `<div class="muted">Data pengurus belum tersedia.</div>`;
-      }
-
-      function renderAspirasi() {
-        const items = (appData.Aspirasi || []).filter((a) => {
-          return String(pickField(a, ["Nama", "Pesan"], "")).trim() !== "";
-        });
-
-        const el = document.getElementById("aspirasiList");
-        el.innerHTML = items.length
-          ? items.slice().reverse().map((a) => {
-              const nama = pickField(a, ["Nama"], "Warga");
-              const pesan = pickField(a, ["Pesan", "Aspirasi", "Isi"], "");
-              const kat = pickField(a, ["Kategori"], "Aspirasi");
-              const tgl = pickField(a, ["Tanggal", "Tgl"], "");
-              const foto = normalizeImageUrl(pickField(a, ["Foto1", "Foto", "Gambar"], ""));
-              return `
-                <div class="item-card">
-                  <div class="item-meta">
-                    <span class="pill">${escapeHtml(kat)}</span>
-                    <span>${escapeHtml(tgl)}</span>
-                  </div>
-                  <div style="font-weight:700;font-size:0.84rem;">${escapeHtml(nama)}</div>
-                  <div style="font-size:0.78rem;margin-top:3px;">${escapeHtml(pesan)}</div>
-                  ${foto ? `<img src="${escapeHtml(foto)}" alt="Lampiran" class="attach-thumb" onclick="openLightbox('${escapeHtml(foto)}', '${escapeHtml(nama)}', '${escapeHtml(kat)}')" onerror="this.style.display='none'" />` : ""}
-                </div>`;
-            }).join("")
-          : `<div class="muted">Belum ada aspirasi warga.</div>`;
-      }
-
-      function renderGaleri() {
-        const sheetItems = (appData.Galeri || []).filter((g) => {
-          return String(pickField(g, ["Foto", "URL", "Link", "Gambar", "Judul", "Keterangan"], "")).trim() !== "";
-        });
-
-        const items = sheetItems.length ? sheetItems : DEFAULT_CONFIG.fallbackGallery;
-        const el = document.getElementById("galeriList");
-
-        el.innerHTML = `<div class="photo-grid">` + items.map((g, idx) => {
-          const fallbackObj = DEFAULT_CONFIG.fallbackGallery[idx % DEFAULT_CONFIG.fallbackGallery.length];
-          const rawUrl = pickField(g, ["Foto", "URL", "Link", "Gambar"], fallbackObj.Foto);
-          const imgUrl = normalizeImageUrl(rawUrl) || fallbackObj.Foto;
-          const title = pickField(g, ["Judul", "Nama", "Acara"], fallbackObj.Judul);
-          const sub = pickField(g, ["Keterangan", "Tanggal", "Deskripsi"], fallbackObj.Keterangan);
-
-          return `
-            <div class="android-photo-card" onclick="openLightbox('${escapeHtml(imgUrl)}', '${escapeHtml(title)}', '${escapeHtml(sub)}')">
-              <div class="android-photo-frame">
-                <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(title)}" onerror="this.src='${escapeHtml(fallbackObj.Foto)}'" />
-              </div>
-              <div class="android-photo-body">
-                <div class="android-photo-title">${escapeHtml(title)}</div>
-                <div class="android-photo-sub">${escapeHtml(sub)}</div>
-              </div>
-            </div>`;
-        }).join("") + `</div>`;
-      }
-
-      async function syncFromSheet(showAlert = false) {
-        const url = getSetting(WEBHOOK_KEY, DEFAULT_CONFIG.webhookUrl);
-        const subEl = document.getElementById("topbarSub");
-
-        if (!url || url.includes("GANTI_DENGAN_ID")) {
-          subEl.textContent = "RT 005 / RW 011 • Atur URL API";
-          return;
-        }
-
-        subEl.textContent = "Menyinkronkan...";
-        try {
-          const res = await fetch(`${url}${url.includes("?") ? "&" : "?"}t=${Date.now()}`);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const json = await res.json();
-          const src = json && json.data ? json.data : json;
-
-          appData = {
-            Undangan: src.Undangan || src.undangan || [],
-            Kas_RT: src.Kas_RT || src.kas_rt || src.Kas || src.kas || [],
-            Rekap_Bulanan: src.Rekap_Bulanan || src.rekap_bulanan || [],
-            Aspirasi: src.Aspirasi || src.aspirasi || [],
-            Pengurus: src.Pengurus || src.pengurus || [],
-            Galeri: src.Galeri || src.galeri || [],
-            Inventaris: src.Inventaris || src.inventaris || []
-          };
-
-          saveCache();
-          renderAll();
-
-          const jam = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-          subEl.textContent = `RT 005 / RW 011 • Live ${jam}`;
-          if (showAlert) alert("Data berhasil disinkronkan dari Google Spreadsheet.");
-        } catch (err) {
-          console.error("Sinkronisasi gagal:", err);
-          subEl.textContent = "RT 005 / RW 011 • Cek Koneksi API";
-          if (showAlert) alert("Gagal menarik data. Pastikan Web App Apps Script di-deploy dengan akses Anyone.");
-        }
-      }
-
-      document.getElementById("aspirasiForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const url = getSetting(WEBHOOK_KEY, DEFAULT_CONFIG.webhookUrl);
-        const newEntry = {
-          Tanggal: new Date().toLocaleDateString("id-ID"),
-          Nama: document.getElementById("aspNama").value.trim(),
-          Kategori: document.getElementById("aspKategori").value,
-          Pesan: document.getElementById("aspPesan").value.trim(),
-          Foto1: document.getElementById("aspFoto1").value.trim()
-        };
-
-        appData.Aspirasi.push(newEntry);
-        saveCache();
-        renderAspirasi();
-        e.target.reset();
-
-        const notice = document.getElementById("aspNotice");
-        notice.classList.add("show");
-        setTimeout(() => notice.classList.remove("show"), 3500);
-
-        if (url && !url.includes("GANTI_DENGAN_ID")) {
-          try {
-            await fetch(url, {
-              method: "POST",
-              mode: "no-cors",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ sheet: "Aspirasi", action: "append", row: newEntry })
-            });
-            setTimeout(() => syncFromSheet(false), 1500);
-          } catch (err) {}
-        }
-      });
-
-      document.getElementById("btnSaveSettings").addEventListener("click", () => {
-        localStorage.setItem(WEBHOOK_KEY, document.getElementById("webhookUrl").value.trim());
-        localStorage.setItem(ICON_KEY, document.getElementById("iconUrl").value.trim());
-        localStorage.setItem(BG_KEY, document.getElementById("bgUrl").value.trim());
-
-        applyVisualSettings();
-        const notice = document.getElementById("connNotice");
-        notice.classList.add("show");
-        setTimeout(() => notice.classList.remove("show"), 3000);
-        syncFromSheet(true);
-      });
-
-      document.getElementById("btnResetCache").addEventListener("click", () => {
-        localStorage.removeItem(CACHE_KEY);
-        localStorage.removeItem(ICON_KEY);
-        localStorage.removeItem(BG_KEY);
-        appData = structuredClone(emptyData);
-        applyVisualSettings();
-        renderAll();
-        syncFromSheet(true);
-      });
-
-      updateRoleUI();
-      applyVisualSettings();
-      renderAll();
-      syncFromSheet(false);
-      setInterval(() => syncFromSheet(false), 15000);
-    })();
-  </script>
-</body>
-</html>
+              <div class="form-group">
+                <label for="petugasJabatan
