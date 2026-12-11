@@ -172,7 +172,7 @@
 </head>
 <body>
   <div class="splash-screen" id="splashScreen">
-    <img id="splashImg" src="1.jpg" alt="Aplikasi Warga RT.005/011 Kelurahan Mulyaharja" />
+    <img id="splashImg" src="1.jpg" alt="Aplikasi Warga RT.005/011 Kelurahan Mulyaharja" referrerPolicy="no-referrer" />
   </div>
 
   <div class="web-shell" id="webShell">
@@ -187,7 +187,6 @@
       <div class="topbar-right">
         <button type="button" class="role-badge" id="roleBadge" data-action="badge-click">Mode: Warga</button>
         <button type="button" class="icon-btn" data-action="sync" title="Sinkronkan Sheet">🔄</button>
-        <button type="button" class="icon-btn" data-tab="galeri" title="Galeri">🖼️</button>
         <button type="button" class="icon-btn" id="btnMoreMenu" data-action="toggle-menu" title="Menu Lainnya" style="display:none;">⋮</button>
       </div>
       <div class="more-menu" id="moreMenu">
@@ -211,7 +210,7 @@
     <main class="app-content">
       <section id="beranda" class="tab-panel active">
         <div class="hero-card" id="heroCard" data-action="preview-hero">
-          <img id="heroImg" src="Gerbang Selamat Datang P2WKSS.png" alt="Banner RT 005 / RW 011 Mulyaharja" />
+          <img id="heroImg" src="Gerbang Selamat Datang P2WKSS.png" alt="Banner RT 005 / RW 011 Mulyaharja" referrerPolicy="no-referrer" />
           <div class="hero-scrim">
             <span class="hero-badge">RT 005 / RW 011 MULYAHARJA</span>
             <div>
@@ -318,7 +317,6 @@
           </div>
         </div>
       </section>
-
       <section id="pengurus" class="tab-panel">
         <div class="card" id="adminPetugasPanel" style="display:none;">
           <div class="card-head-row">
@@ -559,7 +557,7 @@
 
   <div class="photo-lightbox" id="photoLightbox">
     <div class="lightbox-box">
-      <img id="lightboxImg" src="" alt="Preview Foto" />
+      <img id="lightboxImg" src="" alt="Preview Foto" referrerPolicy="no-referrer" />
       <div class="lightbox-footer">
         <div style="min-width:0;">
           <div id="lightboxTitle" style="font-size:.88rem;font-weight:700;"></div>
@@ -580,7 +578,7 @@
         splashUrl: "1.jpg"
       };
 
-      const CACHE_KEY = "rt005_web_wide_v11";
+      const CACHE_KEY = "rt005_web_wide_v12";
       const WEBHOOK_KEY = "rt005_apps_script_url_v1";
       const ICON_KEY = "rt005_custom_icon_v1";
       const BG_KEY = "rt005_custom_bg_v1";
@@ -673,6 +671,9 @@
         const clean = String(url).trim();
         if (clean.indexOf("data:image/") === 0) return clean;
         if (clean.charAt(0) === "/") return "";
+        if (/^[a-zA-Z0-9_-]{20,}$/.test(clean)) {
+          return "https://drive.google.com/thumbnail?id=" + clean + "&sz=w1600";
+        }
         if (clean.indexOf("drive.google.com/thumbnail") !== -1) return clean;
         const m = clean.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || clean.match(/\/d\/([a-zA-Z0-9_-]+)/) || clean.match(/[?&]id=([a-zA-Z0-9_-]+)/);
         if (m && (clean.indexOf("drive.google.com") !== -1 || clean.indexOf("docs.google.com") !== -1)) {
@@ -795,7 +796,7 @@
         statusEl.textContent = aspSelectedPhotos.length + " dari 5 foto siap diunggah sesuai urutan kolom.";
         grid.innerHTML = aspSelectedPhotos.map((item, idx) => `
           <div class="upload-preview-item">
-            <img src="${escapeHtml(item.dataUrl)}" alt="Foto ${idx + 1}" />
+            <img src="${escapeHtml(item.dataUrl)}" alt="Foto ${idx + 1}" referrerPolicy="no-referrer" />
             <div class="upload-preview-tag">Foto_Masalah_${idx + 1}</div>
           </div>
         `).join("");
@@ -864,7 +865,6 @@
         }
         renderAll();
       }
-
       function verifyPasswordAndSwitch(rawPass) {
         const pw = String(rawPass || "").trim();
         if (!pw) return { ok: false, msg: "Maaf salah broooo......." };
@@ -1064,7 +1064,7 @@
         if (!adminOnly) {
           document.getElementById("moreMenu").classList.remove("open");
         }
-       document.getElementById("kasFormCard").style.display = fullManage ? "block" : "none";
+        document.getElementById("kasFormCard").style.display = fullManage ? "block" : "none";
         document.getElementById("btnQuickPlusKas").style.display = fullManage ? "inline-flex" : "none";
         document.getElementById("kasAksiHeader").style.display = fullManage ? "" : "none";
 
@@ -1093,7 +1093,7 @@
 
         const avatarEl = document.getElementById("topbarAvatar");
         avatarEl.innerHTML = iconSrc
-          ? `<img src="${escapeHtml(iconSrc)}" alt="RT 05" onerror="this.parentElement.textContent='RT 05'" />`
+          ? `<img src="${escapeHtml(iconSrc)}" alt="RT 05" referrerPolicy="no-referrer" onerror="this.parentElement.textContent='RT 05'" />`
           : "RT 05";
 
         const heroImg = document.getElementById("heroImg");
@@ -1353,7 +1353,7 @@
             </div>
             <div style="font-weight:700;font-size:.95rem;margin-bottom:4px;">${escapeHtml(judul)}</div>
             <div style="font-size:.84rem;color:#334155;">${escapeHtml(ket)}</div>
-            ${foto ? `<img src="${escapeHtml(foto)}" alt="${escapeHtml(judul)}" class="${imgClass}" data-lightbox-src="${escapeHtml(foto)}" data-lightbox-title="${escapeHtml(judul)}" data-lightbox-sub="${escapeHtml(tipe + (infoMeta ? " • " + infoMeta : ""))}" onerror="this.style.display='none'" />` : ""}
+            ${foto ? `<img src="${escapeHtml(foto)}" alt="${escapeHtml(judul)}" class="${imgClass}" referrerPolicy="no-referrer" data-lightbox-src="${escapeHtml(foto)}" data-lightbox-title="${escapeHtml(judul)}" data-lightbox-sub="${escapeHtml(tipe + (infoMeta ? " • " + infoMeta : ""))}" onerror="this.style.display='none'" />` : ""}
             ${actions}
           </div>`;
         }
@@ -1368,7 +1368,6 @@
         document.getElementById("btnSimpanUndangan").textContent = "+ Simpan Undangan";
         document.getElementById("btnBatalUndangan").style.display = "none";
       }
-
       function mulaiEditUndangan(id) {
         if (!canManageModules()) return;
         const found = (appData.Undangan || []).find((u) => String(pickField(u, ["ID"], "")) === String(id));
@@ -1396,7 +1395,7 @@
               const pinVal = pickField(p, ["PIN", "Password", "Kode"], ""), foto = normalizeImageUrl(pickField(p, ["Foto", "Avatar", "Gambar"], ""));
               return `<div class="item-card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
                 <div style="display:flex;align-items:center;gap:12px;">
-                  ${foto ? `<img src="${escapeHtml(foto)}" alt="${escapeHtml(nama)}" data-lightbox-src="${escapeHtml(foto)}" data-lightbox-title="${escapeHtml(nama)}" data-lightbox-sub="${escapeHtml(jabatan)}" style="width:48px;height:48px;border-radius:50%;object-fit:cover;cursor:pointer;" onerror="this.style.display='none'"/>` : ""}
+                  ${foto ? `<img src="${escapeHtml(foto)}" alt="${escapeHtml(nama)}" referrerPolicy="no-referrer" data-lightbox-src="${escapeHtml(foto)}" data-lightbox-title="${escapeHtml(nama)}" data-lightbox-sub="${escapeHtml(jabatan)}" style="width:48px;height:48px;border-radius:50%;object-fit:cover;cursor:pointer;" onerror="this.style.display='none'"/>` : ""}
                   <div>
                     <div class="pill">${escapeHtml(jabatan)} • ${escapeHtml(status)}</div>
                     <div style="font-weight:700;font-size:.9rem;">${escapeHtml(nama)}</div>
@@ -1477,7 +1476,7 @@
               }
 
               const fotosHtml = fotos.length
-                ? `<div class="asp-photo-strip">${fotos.map((f, idx) => `<img src="${escapeHtml(f)}" alt="Lampiran ${idx + 1}" data-lightbox-src="${escapeHtml(f)}" data-lightbox-title="${escapeHtml(nama)} (Foto ${idx + 1}/${fotos.length})" data-lightbox-sub="${escapeHtml(kat)}" onerror="this.style.display='none'"/>`).join("")}</div>`
+                ? `<div class="asp-photo-strip">${fotos.map((f, idx) => `<img src="${escapeHtml(f)}" alt="Lampiran ${idx + 1}" referrerPolicy="no-referrer" data-lightbox-src="${escapeHtml(f)}" data-lightbox-title="${escapeHtml(nama)} (Foto ${idx + 1}/${fotos.length})" data-lightbox-sub="${escapeHtml(kat)}" onerror="this.style.display='none'"/>`).join("")}</div>`
                 : "";
 
               return `<div class="item-card">
@@ -1595,7 +1594,7 @@
                 <div class="photo-grid">
                   ${fotos.length ? fotos.map((url, idx) => `
                     <div class="android-photo-card" data-lightbox-src="${escapeHtml(url)}" data-lightbox-title="${escapeHtml(judul)} (${idx + 1}/${fotos.length})" data-lightbox-sub="${escapeHtml(jenisLabel)}${petugas ? " • " + escapeHtml(petugas) : ""}">
-                      <div class="android-photo-frame"><img src="${escapeHtml(url)}" alt="${escapeHtml(judul)} ${idx + 1}" loading="lazy" onerror="this.parentElement.parentElement.style.display='none'"/></div>
+                      <div class="android-photo-frame"><img src="${escapeHtml(url)}" alt="${escapeHtml(judul)} ${idx + 1}" loading="lazy" referrerPolicy="no-referrer" onerror="this.alt='Foto tidak dapat dimuat'"/></div>
                       <div class="android-photo-body">
                         <div class="android-photo-title">Foto ${idx + 1} • ${escapeHtml(judul)}</div>
                         <div class="android-photo-sub">${escapeHtml(jenisLabel)}</div>
@@ -1704,8 +1703,7 @@
             appData.Aspirasi.push(row);
             await postToGas({ sheet: "Aspirasi", action: "tambah_aspirasi", row: row });
           }
-
-          saveCache();
+         saveCache();
           renderAspirasi();
           resetAspirasiForm();
           const n = document.getElementById("aspNotice");
@@ -1798,7 +1796,7 @@
         resetUndanganForm();
         const n = document.getElementById("undNotice");
         n.classList.add("show");
-        setTimeout(() => n.classList.remove("show"), 3000);
+        setTimeout(() => n.classList.remove("show"), 3500);
       });
 
       document.getElementById("galeriForm").addEventListener("submit", async function (e) {
@@ -1898,7 +1896,7 @@
             done = true;
             cleanup();
             reject(new Error("JSONP timeout"));
-          }, 8000);
+          }, 9000);
 
           function cleanup() {
             clearTimeout(timer);
@@ -1914,7 +1912,7 @@
           };
 
           const sep = urlWithParams.indexOf("?") !== -1 ? "&" : "?";
-          scriptEl.src = urlWithParams + sep + "callback=" + cbName + "&t=" + Date.now();
+          scriptEl.src = urlWithParams + sep + "callback=" + cbName + "&_cb=" + Date.now();
           scriptEl.onerror = function () {
             if (done) return;
             done = true;
@@ -1927,11 +1925,12 @@
 
       async function requestGas(baseUrl, queryString) {
         const sep = baseUrl.indexOf("?") !== -1 ? "&" : "?";
-        const fullUrl = queryString ? (baseUrl + sep + queryString) : baseUrl;
+        const bust = "_ts=" + Date.now();
+        const fullUrl = queryString ? (baseUrl + sep + queryString + "&" + bust) : (baseUrl + sep + bust);
         try {
           return await jsonpRequest(fullUrl);
         } catch (e) {
-          return await fetchEndpoint(fullUrl + (fullUrl.indexOf("?") !== -1 ? "&" : "?") + "t=" + Date.now());
+          return await fetchEndpoint(fullUrl);
         }
       }
 
@@ -2003,7 +2002,7 @@
             }
           }));
 
-          appData = parsed;
+          appData = Object.assign({}, emptyData, parsed);
           saveCache();
           renderAll();
 
@@ -2022,6 +2021,10 @@
         if (document.visibilityState === "visible") {
           syncFromSheet(false);
         }
+      });
+
+      window.addEventListener("focus", function () {
+        syncFromSheet(false);
       });
 
       applyRolePermissions();
