@@ -21,847 +21,112 @@
       --sky-border: #38bdf8;
       --sky-head: #bae6fd;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-outer);
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-    }
-
-    /* Layout Web Diperlebar & Responsif */
-    .web-shell {
-      width: 100%;
-      max-width: 1280px;
-      margin: 0 auto;
-      min-height: 100vh;
-      background-color: var(--bg-app);
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 10px 35px rgba(15, 23, 42, 0.08);
-    }
-
-    .app-topbar {
-      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
-      color: #fff;
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      flex-wrap: wrap;
-    }
-
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-
-    .topbar-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: #fff;
-      color: var(--navy);
-      font-weight: 800;
-      font-size: 0.78rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .topbar-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .topbar-title {
-      font-size: 1rem;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .topbar-sub {
-      font-size: 0.75rem;
-      opacity: 0.9;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .role-badge {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #fff;
-    }
-
-    .role-badge.pengurus {
-      background: #16a34a;
-      border-color: #22c55e;
-      color: #fff;
-    }
-
-    .role-badge.admin {
-      background: var(--amber);
-      border-color: #fbbf24;
-      color: #0f172a;
-    }
-
-    .login-pill-btn {
-      background: #ffffff;
-      color: var(--navy-dark);
-      border: none;
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .icon-btn {
-      background: rgba(255, 255, 255, 0.1);
-      border: none;
-      color: #fff;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 0.95rem;
-    }
-
-    .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    /* Navigasi Tab Bar Responsif di Web */
-    .desktop-nav {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-      padding: 6px 18px;
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      position: sticky;
-      top: 64px;
-      z-index: 25;
-    }
-
-    .dnav-btn {
-      background: transparent;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .dnav-btn:hover {
-      background: #f1f5f9;
-      color: var(--navy);
-    }
-
-    .dnav-btn.active {
-      background: var(--navy);
-      color: #ffffff;
-    }
-
-    .more-menu {
-      display: none;
-      position: absolute;
-      top: 56px;
-      right: 18px;
-      background: #fff;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
-      z-index: 45;
-      min-width: 210px;
-      overflow: hidden;
-    }
-
-    .more-menu.open {
-      display: block;
-    }
-        .more-menu button {
-      width: 100%;
-      background: none;
-      border: none;
-      border-bottom: 1px solid #f1f5f9;
-      padding: 10px 14px;
-      text-align: left;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .more-menu button:last-child {
-      border-bottom: none;
-    }
-
-    .more-menu button:hover {
-      background: #f8fafc;
-    }
-
-    .app-content {
-      flex: 1;
-      padding: 18px 18px 84px;
-    }
-
-    .tab-panel {
-      display: none;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    /* Hero Banner Diperlebar */
-    .hero-card {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      min-height: 240px;
-      max-height: 360px;
-      background: linear-gradient(135deg, var(--navy-dark), var(--navy-soft));
-      color: #fff;
-      margin-bottom: 16px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
-      cursor: pointer;
-    }
-
-    .hero-card img {
-      width: 100%;
-      height: 300px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .hero-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 10%, rgba(15, 23, 42, 0.35) 65%, rgba(15, 23, 42, 0.12));
-      padding: 18px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .hero-badge {
-      align-self: flex-start;
-      background: var(--amber);
-      color: #1e293b;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 6px;
-    }
-
-    .hero-title {
-      font-size: 1.35rem;
-      font-weight: 800;
-      line-height: 1.25;
-      margin-bottom: 4px;
-    }
-
-    .hero-subtitle {
-      font-size: 0.85rem;
-      opacity: 0.92;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg-outer); color: var(--text); line-height: 1.5; min-height: 100vh; }
+    .web-shell { width: 100%; max-width: 1280px; margin: 0 auto; min-height: 100vh; background: var(--bg-app); display: flex; flex-direction: column; box-shadow: 0 10px 35px rgba(15,23,42,.08); }
+    .app-topbar { background: linear-gradient(135deg, var(--navy-dark), var(--navy)); color: #fff; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 30; flex-wrap: wrap; }
+    .topbar-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .topbar-avatar { width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--navy); font-weight: 800; font-size: .78rem; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
+    .topbar-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .topbar-title { font-size: 1rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-sub { font-size: .75rem; opacity: .9; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .role-badge { padding: 4px 10px; border-radius: 999px; font-size: .74rem; font-weight: 800; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); color: #fff; }
+    .role-badge.pengurus { background: #16a34a; border-color: #22c55e; }
+    .role-badge.admin { background: var(--amber); border-color: #fbbf24; color: #0f172a; }
+    .login-pill-btn { background: #fff; color: var(--navy-dark); border: none; border-radius: 999px; padding: 6px 13px; font-size: .76rem; font-weight: 800; cursor: pointer; }
+    .icon-btn { background: rgba(255,255,255,.12); border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: .95rem; }
+    .icon-btn:hover { background: rgba(255,255,255,.25); }
+    .desktop-nav { background: #fff; border-bottom: 1px solid var(--border); padding: 6px 18px; display: flex; gap: 6px; overflow-x: auto; position: sticky; top: 64px; z-index: 25; }
+    .dnav-btn { background: transparent; border: none; border-radius: 8px; padding: 8px 14px; font-size: .82rem; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap; }
+    .dnav-btn:hover { background: #f1f5f9; color: var(--navy); }
+    .dnav-btn.active { background: var(--navy); color: #fff; }
+    .more-menu { display: none; position: absolute; top: 56px; right: 18px; background: #fff; color: var(--text); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 10px 25px rgba(15,23,42,.18); z-index: 45; min-width: 210px; overflow: hidden; }
+    .more-menu.open { display: block; }
+    .more-menu button { width: 100%; background: none; border: none; border-bottom: 1px solid #f1f5f9; padding: 10px 14px; text-align: left; font-size: .82rem; font-weight: 600; color: var(--text); cursor: pointer; }
+    .more-menu button:hover { background: #f8fafc; }
+    .app-content { flex: 1; padding: 18px 18px 84px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .hero-card { position: relative; border-radius: 16px; overflow: hidden; min-height: 230px; max-height: 340px; background: linear-gradient(135deg, var(--navy-dark), var(--navy-soft)); color: #fff; margin-bottom: 16px; box-shadow: 0 6px 18px rgba(15,23,42,.14); cursor: pointer; }
+    .hero-card img { width: 100%; height: 290px; object-fit: cover; display: block; }
+    .hero-scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,23,42,.9) 10%, rgba(15,23,42,.35) 65%, rgba(15,23,42,.12)); padding: 18px 22px; display: flex; flex-direction: column; justify-content: space-between; }
+    .hero-badge { align-self: flex-start; background: var(--amber); color: #1e293b; font-size: .72rem; font-weight: 800; padding: 4px 10px; border-radius: 6px; }
+    .hero-title { font-size: 1.35rem; font-weight: 800; line-height: 1.25; margin-bottom: 4px; }
+    .hero-subtitle { font-size: .85rem; opacity: .92; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 16px; }
+    .kas-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; box-shadow: 0 2px 6px rgba(15,23,42,.05); cursor: pointer; }
+    .kas-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .kas-left { display: flex; align-items: center; gap: 12px; }
+    .rp-icon { width: 44px; height: 44px; border-radius: 12px; background: #ede9fe; color: #5b21b6; font-weight: 800; font-size: .95rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .kas-label { font-size: .78rem; color: var(--muted); }
+    .kas-amount { font-size: 1.45rem; font-weight: 800; }
+    .kas-flow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; padding-top: 10px; border-top: 1px solid #f1f5f9; }
+    .flow-in { color: var(--green); font-weight: 700; font-size: .95rem; }
+    .flow-out { color: var(--red); font-weight: 700; font-size: .95rem; }
+    .inv-box { border: 2px solid var(--sky-border); border-radius: 12px; padding: 14px; background: var(--card); }
+    .inv-heading { text-align: center; font-size: .85rem; font-weight: 800; letter-spacing: .04em; margin-bottom: 10px; }
+    .inv-table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+    .inv-table th { background: var(--sky-head); border: 1px solid #94a3b8; padding: 7px 10px; text-align: left; font-size: .76rem; }
+    .inv-table td { border: 1px solid #cbd5e1; padding: 7px 10px; }
+    .ann-header { display: flex; align-items: center; justify-content: space-between; margin: 8px 0 10px; }
+    .ann-title { font-size: .96rem; font-weight: 800; }
+    .see-all-btn { background: none; border: none; color: #2563eb; font-size: .8rem; font-weight: 700; cursor: pointer; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(15,23,42,.04); }
+    .card h3 { font-size: 1rem; margin-bottom: 10px; color: var(--navy); }
+    .muted { color: var(--muted); font-size: .82rem; }
+    .item-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-top: 10px; background: #fff; }
+    .item-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .75rem; color: var(--muted); margin-bottom: 6px; flex-wrap: wrap; }
+    .pill { display: inline-block; font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #e0f2fe; color: var(--navy); }
+    .jenis-section { border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 16px; background: #fff; }
+    .jenis-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #f1f5f9; flex-wrap: wrap; }
+    .kegiatan-block { border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; margin-bottom: 14px; background: #f8fafc; }
+    .photo-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 10px; }
+    .android-photo-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 6px rgba(15,23,42,.06); cursor: pointer; }
+    .android-photo-frame { width: 100%; aspect-ratio: 4/3; background: #e2e8f0; overflow: hidden; }
+    .android-photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .android-photo-body { padding: 8px 10px; }
+    .android-photo-title { font-size: .78rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .android-photo-sub { font-size: .7rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .attach-thumb { width: 100%; max-width: 340px; aspect-ratio: 16/10; object-fit: cover; border-radius: 10px; margin-top: 8px; display: block; cursor: pointer; border: 1px solid #e2e8f0; }
+    .chart-box { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #fff; margin-bottom: 14px; }
+    .chart-legend { display: flex; gap: 16px; font-size: .78rem; font-weight: 700; margin-bottom: 8px; flex-wrap: wrap; }
+    .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+    .photo-lightbox, .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(2,6,23,.85); align-items: center; justify-content: center; padding: 16px; }
+    .photo-lightbox.open, .modal-backdrop.open { display: flex; }
+    .lightbox-box { width: 100%; max-width: 780px; background: #0f172a; color: #fff; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,.14); }
+    .lightbox-box img { width: 100%; max-height: 72vh; object-fit: contain; background: #020617; display: block; }
+    .lightbox-footer { padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .lightbox-close { background: var(--amber); color: #0f172a; border: none; border-radius: 999px; padding: 6px 14px; font-size: .78rem; font-weight: 800; cursor: pointer; }
+    .modal-card { width: 100%; max-width: 440px; background: #fff; color: var(--text); border-radius: 16px; padding: 18px; box-shadow: 0 20px 45px rgba(0,0,0,.35); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    .form-group { margin-bottom: 10px; }
+    label { display: block; font-size: .78rem; font-weight: 700; margin-bottom: 4px; }
+    input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: .84rem; background: #fff; }
+    .btn { background: var(--navy); color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-size: .82rem; font-weight: 700; cursor: pointer; }
+    .btn-sm { padding: 5px 10px; font-size: .74rem; border-radius: 6px; }
+    .btn-danger { background: var(--red); color: #fff; }
+    .btn-amber { background: var(--amber); color: #0f172a; }
+    .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--navy); }
+    .table-scroll { overflow-x: auto; margin-top: 6px; }
+    table.data-tbl { width: 100%; border-collapse: collapse; font-size: .8rem; }
+    table.data-tbl th, table.data-tbl td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; white-space: nowrap; }
+    table.data-tbl th { background: #f1f5f9; font-weight: 700; }
+    .notice-ok { margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: #dcfce7; color: #166534; font-size: .8rem; display: none; }
+    .notice-ok.show { display: block; }
+    .bottom-nav { display: none; }
+    @media (max-width: 1024px) { .photo-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 768px) {
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
-      .hero-card img {
-        height: 210px;
-      }
-      .hero-title {
-        font-size: 1.08rem;
-      }
-    }
-
-    .kas-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
-      cursor: pointer;
-    }
-
-    .kas-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .kas-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .rp-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: #ede9fe;
-      color: #5b21b6;
-      font-weight: 800;
-      font-size: 0.95rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .kas-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .kas-amount {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .kas-flow {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid #f1f5f9;
-      font-size: 0.82rem;
-    }
-
-    .flow-in {
-      color: var(--green);
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .flow-out {
-      color: var(--red);
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .inv-box {
-      border: 2px solid var(--sky-border);
-      border-radius: 12px;
-      padding: 14px;
-      background: var(--card);
-    }
-
-    .inv-heading {
-      text-align: center;
-      font-size: 0.85rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: var(--text);
-      margin-bottom: 10px;
-    }
-
-    .inv-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-    }
-
-    .inv-table th {
-      background: var(--sky-head);
-      color: var(--text);
-      border: 1px solid #94a3b8;
-      padding: 7px 10px;
-      text-align: left;
-      font-size: 0.76rem;
-    }
-
-    .inv-table td {
-      border: 1px solid #cbd5e1;
-      padding: 7px 10px;
-    }
-
-    .ann-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      margin-top: 8px;
-    }
-
-    .ann-title {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .see-all-btn {
-      background: none;
-      border: none;
-      color: #2563eb;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-    }
-
-    .card h3 {
-      font-size: 1rem;
-      margin-bottom: 10px;
-      color: var(--navy);
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-
-    .item-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 10px;
-      background: #fff;
-    }
-
-    .item-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-      flex-wrap: wrap;
-    }
-
-    .pill {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: #e0f2fe;
-      color: var(--navy);
-    }
-
-    /* Galeri Kelompok Jenis Kegiatan & Maksimal 10 Foto */
-    .jenis-section {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 16px;
-      background: #ffffff;
-    }
-
-    .jenis-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #f1f5f9;
-      flex-wrap: wrap;
-    }
-
-    .kegiatan-block {
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 14px;
-      background: #f8fafc;
-    }
-
-    .photo-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    @media (max-width: 1024px) {
-      .photo-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    @media (max-width: 600px) {
-      .photo-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .android-photo-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
-      cursor: pointer;
-      transition: transform 0.14s ease;
-    }
-
-    .android-photo-card:hover {
-      transform: translateY(-2px);
-    }
-
-    .android-photo-frame {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #e2e8f0;
-      overflow: hidden;
-    }
-
-    .android-photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .android-photo-body {
-      padding: 8px 10px;
-    }
-
-    .android-photo-title {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .android-photo-sub {
-      font-size: 0.7rem;
-      color: var(--muted);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .attach-thumb {
-      width: 100%;
-      max-width: 340px;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      border-radius: 10px;
-      margin-top: 8px;
-      display: block;
-      cursor: pointer;
-      border: 1px solid #e2e8f0;
-    }
-
-    /* Grafik Pemasukan & Pengeluaran Rekap_Bulanan */
-    .chart-box {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      background: #ffffff;
-      margin-bottom: 14px;
-    }
-
-    .chart-legend {
-      display: flex;
-      gap: 16px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-
-    .legend-dot {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      margin-right: 5px;
-    }
-
-    /* Modal Lightbox & Modal Login */
-    .photo-lightbox,
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(2, 6, 23, 0.85);
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .photo-lightbox.open,
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .lightbox-box {
-      width: 100%;
-      max-width: 780px;
-      background: #0f172a;
-      color: #ffffff;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .lightbox-box img {
-      width: 100%;
-      max-height: 72vh;
-      object-fit: contain;
-      background: #020617;
-      display: block;
-    }
-
-    .lightbox-footer {
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .lightbox-close {
-      background: var(--amber);
-      color: #0f172a;
-      border: none;
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 440px;
-      background: #ffffff;
-      color: var(--text);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px;
-    }
-
-    .form-group {
-      margin-bottom: 10px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-      color: var(--text);
-    }
-
-    input,
-    select,
-    textarea {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.84rem;
-      background: #fff;
-    }
-
-    .btn {
-      background: var(--navy);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-sm {
-      padding: 5px 10px;
-      font-size: 0.74rem;
-      border-radius: 6px;
-    }
-
-    .btn-danger {
-      background: var(--red);
-      color: #fff;
-    }
-
-    .btn-amber {
-      background: var(--amber);
-      color: #0f172a;
-    }
-
-    .btn-outline {
-      background: #fff;
-      color: var(--navy);
-      border: 1px solid var(--navy);
-    }
-
-    .table-scroll {
-      overflow-x: auto;
-      margin-top: 6px;
-    }
-
-    table.data-tbl {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.8rem;
-    }
-
-    table.data-tbl th,
-    table.data-tbl td {
-      border-bottom: 1px solid var(--border);
-      padding: 8px 10px;
-      text-align: left;
-      white-space: nowrap;
-    }
-
-    table.data-tbl th {
-      background: #f1f5f9;
-      font-weight: 700;
-    }
-    .notice-ok {
-      margin-top: 8px;
-      padding: 8px 12px;
-      border-radius: 8px;
-      background: #dcfce7;
-      color: #166534;
-      font-size: 0.8rem;
-      display: none;
-    }
-
-    .notice-ok.show {
-      display: block;
-    }
-
-    .lock-banner {
-      background: #fef3c7;
-      border: 1px solid #f59e0b;
-      color: #78350f;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.8rem;
-      margin-bottom: 12px;
-    }
-
-    /* Bottom nav hanya untuk layar kecil/HP */
-    .bottom-nav {
-      display: none;
-    }
-
-    @media (max-width: 768px) {
-      .desktop-nav {
-        display: none;
-      }
-      .app-content {
-        padding: 12px 12px 84px;
-      }
-      .bottom-nav {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        width: 100%;
-        background: #ffffff;
-        border-top: 1px solid #e2e8f0;
-        display: grid;
-        grid-template-columns: repeat(6, 1fr);
-        padding: 5px 2px calc(5px + env(safe-area-inset-bottom));
-        z-index: 30;
-        box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.08);
-      }
-      .bnav-btn {
-        background: none;
-        border: none;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 2px;
-        padding: 4px 2px;
-        color: #64748b;
-        font-size: 0.65rem;
-        font-weight: 600;
-        cursor: pointer;
-      }
-      .bnav-btn span.bnav-ico {
-        font-size: 1rem;
-        line-height: 1;
-      }
-      .bnav-btn.active {
-        color: var(--navy);
-        font-weight: 800;
-      }
+      .grid-2 { grid-template-columns: 1fr; }
+      .hero-card img { height: 210px; }
+      .hero-title { font-size: 1.08rem; }
+      .photo-grid { grid-template-columns: repeat(2, 1fr); }
+      .desktop-nav { display: none; }
+      .app-content { padding: 12px 12px 84px; }
+      .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; width: 100%; background: #fff; border-top: 1px solid #e2e8f0; display: grid; grid-template-columns: repeat(6, 1fr); padding: 5px 2px calc(5px + env(safe-area-inset-bottom)); z-index: 30; box-shadow: 0 -2px 10px rgba(15,23,42,.08); }
+      .bnav-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 2px; color: #64748b; font-size: .65rem; font-weight: 600; cursor: pointer; }
+      .bnav-btn span.bnav-ico { font-size: 1rem; line-height: 1; }
+      .bnav-btn.active { color: var(--navy); font-weight: 800; }
     }
   </style>
 </head>
@@ -875,23 +140,21 @@
           <div class="topbar-sub" id="topbarSub">RT 005 / RW 011 Mulyaharja</div>
         </div>
       </div>
-
       <div class="topbar-right">
         <span class="role-badge" id="roleBadge">Mode: Warga</span>
-        <button type="button" class="login-pill-btn" id="btnOpenLogin">🔐 Ganti Mode</button>
-        <button type="button" class="icon-btn" id="btnSyncTop" title="Sinkronkan Sheet">🔄</button>
-        <button type="button" class="icon-btn" id="btnStarTop" title="Galeri">🖼️</button>
-        <button type="button" class="icon-btn" id="btnMoreTop" title="Menu Lainnya">⋮</button>
+        <button type="button" class="login-pill-btn" data-action="open-login">🔐 Ganti Mode</button>
+        <button type="button" class="icon-btn" data-action="sync" title="Sinkronkan Sheet">🔄</button>
+        <button type="button" class="icon-btn" data-tab="galeri" title="Galeri">🖼️</button>
+        <button type="button" class="icon-btn" data-action="toggle-menu" title="Menu Lainnya">⋮</button>
       </div>
-
       <div class="more-menu" id="moreMenu">
-        <button type="button" id="menuSyncBtn">🔄 Sinkronkan Sheet Realtime</button>
-        <button type="button" id="menuInvBtn">📦 Daftar Inventaris</button>
-        <button type="button" id="menuConnBtn">🔗 Koneksi &amp; Pengaturan</button>
+        <button type="button" data-action="sync">🔄 Sinkronkan Sheet Realtime</button>
+        <button type="button" data-tab="inventaris">📦 Daftar Inventaris</button>
+        <button type="button" data-tab="koneksi">🔗 Koneksi &amp; Pengaturan</button>
       </div>
     </header>
 
-    <div class="desktop-nav" aria-label="Navigasi Utama Web">
+    <div class="desktop-nav">
       <button type="button" class="dnav-btn active" data-tab="beranda">🏠 Beranda</button>
       <button type="button" class="dnav-btn" data-tab="kas">👛 Kas RT &amp; Grafik</button>
       <button type="button" class="dnav-btn" data-tab="pengurus">👥 Pengurus</button>
@@ -903,9 +166,8 @@
     </div>
 
     <main class="app-content">
-      <!-- BERANDA -->
       <section id="beranda" class="tab-panel active">
-        <div class="hero-card" id="heroCard">
+        <div class="hero-card" id="heroCard" data-action="preview-hero">
           <img id="heroImg" src="" alt="Banner RT 005 / RW 011 Mulyaharja" />
           <div class="hero-scrim">
             <span class="hero-badge">RT 005 / RW 011 MULYAHARJA</span>
@@ -917,39 +179,27 @@
         </div>
 
         <div class="grid-2">
-          <div class="kas-card" id="kasSummaryCard">
+          <div class="kas-card" data-tab="kas">
             <div class="kas-header">
               <div class="kas-left">
                 <div class="rp-icon">Rp</div>
                 <div>
-                  <div class="kas-label" id="kasPeriodeText">Saldo Kas RT 005</div>
+                  <div class="kas-label">Saldo Kas RT 005</div>
                   <div class="kas-amount" id="kasSaldoText">Rp 0</div>
                 </div>
               </div>
               <span class="muted" style="font-size:1rem;">→</span>
             </div>
             <div class="kas-flow">
-              <div>
-                <div class="muted">↗ Masuk</div>
-                <div class="flow-in" id="kasMasukText">Rp 0</div>
-              </div>
-              <div>
-                <div class="muted">↘ Keluar</div>
-                <div class="flow-out" id="kasKeluarText">Rp 0</div>
-              </div>
+              <div><div class="muted">↗ Masuk</div><div class="flow-in" id="kasMasukText">Rp 0</div></div>
+              <div><div class="muted">↘ Keluar</div><div class="flow-out" id="kasKeluarText">Rp 0</div></div>
             </div>
           </div>
 
           <div class="inv-box">
             <div class="inv-heading">DATA INVENTARIS RT.005/011</div>
             <table class="inv-table">
-              <thead>
-                <tr>
-                  <th>NO</th>
-                  <th>KETERANGAN</th>
-                  <th>JUMLAH</th>
-                </tr>
-              </thead>
+              <thead><tr><th>NO</th><th>KETERANGAN</th><th>JUMLAH</th></tr></thead>
               <tbody id="invBerandaBody"></tbody>
             </table>
           </div>
@@ -957,12 +207,11 @@
 
         <div class="ann-header">
           <div class="ann-title">📢 Pengumuman Warga RT 005</div>
-          <button type="button" class="see-all-btn" id="btnSeeAllUndangan">Lihat Semua →</button>
+          <button type="button" class="see-all-btn" data-tab="undangan">Lihat Semua →</button>
         </div>
         <div id="pengumumanList"></div>
       </section>
 
-      <!-- KAS RT & GRAFIK REKAP BULANAN -->
       <section id="kas" class="tab-panel">
         <div class="card">
           <h3>📊 Grafik Pemasukan &amp; Pengeluaran (Sheet Rekap_Bulanan)</h3>
@@ -979,30 +228,12 @@
           <h3>➕ Tambah Transaksi Buku Kas (Pengurus / Admin)</h3>
           <form id="kasForm">
             <div class="form-grid">
-              <div class="form-group">
-                <label for="kasTanggal">Tanggal</label>
-                <input type="date" id="kasTanggal" required />
-              </div>
-              <div class="form-group">
-                <label for="kasPeriode">Periode / Bulan</label>
-                <input type="text" id="kasPeriode" placeholder="Contoh: Desember 2026" required />
-              </div>
-              <div class="form-group">
-                <label for="kasKategori">Kategori</label>
-                <input type="text" id="kasKategori" placeholder="Iuran Warga / Kegiatan / Kebersihan" required />
-              </div>
-              <div class="form-group">
-                <label for="kasKeterangan">Keterangan</label>
-                <input type="text" id="kasKeterangan" placeholder="Uraian transaksi" required />
-              </div>
-              <div class="form-group">
-                <label for="kasMasukInput">Masuk (Rp)</label>
-                <input type="number" id="kasMasukInput" min="0" value="0" />
-              </div>
-              <div class="form-group">
-                <label for="kasKeluarInput">Keluar (Rp)</label>
-                <input type="number" id="kasKeluarInput" min="0" value="0" />
-              </div>
+              <div class="form-group"><label>Tanggal</label><input type="date" id="kasTanggal" required /></div>
+              <div class="form-group"><label>Periode / Bulan</label><input type="text" id="kasPeriode" placeholder="Desember 2026" required /></div>
+              <div class="form-group"><label>Kategori</label><input type="text" id="kasKategori" placeholder="Iuran Warga / Kegiatan" required /></div>
+              <div class="form-group"><label>Keterangan</label><input type="text" id="kasKeterangan" placeholder="Uraian transaksi" required /></div>
+              <div class="form-group"><label>Masuk (Rp)</label><input type="number" id="kasMasukInput" min="0" value="0" /></div>
+              <div class="form-group"><label>Keluar (Rp)</label><input type="number" id="kasKeluarInput" min="0" value="0" /></div>
             </div>
             <button type="submit" class="btn">Simpan ke Kas_RT</button>
             <div class="notice-ok" id="kasNotice">Transaksi Kas RT diproses.</div>
@@ -1013,16 +244,7 @@
           <h3>Rekap Bulanan Kas RT</h3>
           <div class="table-scroll">
             <table class="data-tbl">
-              <thead>
-                <tr>
-                  <th>Periode</th>
-                  <th>Bulan</th>
-                  <th>Masuk</th>
-                  <th>Keluar</th>
-                  <th>Selisih</th>
-                  <th>Saldo Akhir</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Periode</th><th>Bulan</th><th>Masuk</th><th>Keluar</th><th>Selisih</th><th>Saldo Akhir</th></tr></thead>
               <tbody id="rekapBody"></tbody>
             </table>
           </div>
@@ -1032,38 +254,99 @@
           <h3>Buku Kas RT</h3>
           <div class="table-scroll">
             <table class="data-tbl">
-              <thead>
-                <tr>
-                  <th>Tanggal</th>
-                  <th>Periode</th>
-                  <th>Kategori</th>
-                  <th>Keterangan</th>
-                  <th>Masuk</th>
-                  <th>Keluar</th>
-                  <th>Saldo</th>
-                  <th>Bukti</th>
-                  <th id="kasAksiHeader" style="display:none;">Aksi</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Tanggal</th><th>Periode</th><th>Kategori</th><th>Keterangan</th><th>Masuk</th><th>Keluar</th><th>Saldo</th><th>Bukti</th><th id="kasAksiHeader" style="display:none;">Aksi</th></tr></thead>
               <tbody id="kasBody"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- PENGURUS & KELOLA PETUGAS (KHUSUS ADMIN) -->
       <section id="pengurus" class="tab-panel">
         <div class="card" id="adminPetugasPanel" style="display:none;">
           <h3>🛡️ Kelola Username &amp; Password/PIN Petugas (Khusus Mode Admin)</h3>
-          <p class="muted" style="margin-bottom:10px;">
-            Hanya <strong>Mode Admin</strong> yang dapat membuat, mengubah, atau menghapus akun petugas/pengurus beserta password/PIN-nya.
-          </p>
+          <p class="muted" style="margin-bottom:10px;">Hanya <strong>Mode Admin</strong> yang dapat membuat, mengubah, atau menghapus akun petugas/pengurus beserta password/PIN-nya.</p>
           <form id="petugasForm">
             <input type="hidden" id="petugasEditId" />
             <div class="form-grid">
+              <div class="form-group"><label>Nama / Username Petugas</label><input type="text" id="petugasNama" required placeholder="Nama atau username petugas" /></div>
+              <div class="form-group"><label>Jabatan</label><input type="text" id="petugasJabatan" required placeholder="Ketua RT / Bendahara / Sekretaris" /></div>
+              <div class="form-group"><label>Password / PIN Petugas</label><input type="text" id="petugasPin" required placeholder="Password / PIN petugas" /></div>
+              <div class="form-group"><label>Kontak / WA</label><input type="text" id="petugasKontak" placeholder="08..." /></div>
+              <div class="form-group"><label>Status</label><select id="petugasStatus"><option value="Aktif">Aktif</option><option value="Nonaktif">Nonaktif</option></select></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-amber" id="btnSimpanPetugas">Simpan Petugas</button>
+              <button type="button" class="btn btn-outline" data-action="cancel-edit-petugas" id="btnBatalEditPetugas" style="display:none;">Batal Edit</button>
+            </div>
+            <div class="notice-ok" id="petugasNotice">Data petugas diperbarui.</div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Susunan Pengurus &amp; Petugas RT 005 / RW 011</h3>
+          <div id="pengurusList"></div>
+        </div>
+      </section>
+
+      <section id="undangan" class="tab-panel">
+        <div class="card" id="pengurusUndanganCard" style="display:none;">
+          <h3>➕ Buat Undangan / Pengumuman (Pengurus / Admin)</h3>
+          <form id="undanganForm">
+            <div class="form-grid">
+              <div class="form-group"><label>Judul</label><input type="text" id="undJudul" required /></div>
+              <div class="form-group"><label>Kategori</label><input type="text" id="undKategori" value="Undangan Warga" required /></div>
+              <div class="form-group"><label>Tanggal</label><input type="date" id="undTanggal" required /></div>
+              <div class="form-group"><label>Lokasi</label><input type="text" id="undLokasi" /></div>
+            </div>
+            <div class="form-group"><label>Isi / Keterangan</label><textarea id="undIsi" rows="2" required></textarea></div>
+            <button type="submit" class="btn">Publikasikan Undangan</button>
+            <div class="notice-ok" id="undNotice">Undangan tersimpan.</div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Undangan &amp; Pengumuman Warga</h3>
+          <div id="undanganList"></div>
+        </div>
+      </section>
+
+      <section id="aspirasi" class="tab-panel">
+        <div class="card">
+          <h3>Kirim Aspirasi Warga</h3>
+          <form id="aspirasiForm">
+            <div class="form-grid">
+              <div class="form-group"><label>Nama</label><input type="text" id="aspNama" required placeholder="Nama warga" /></div>
               <div class="form-group">
-                <label for="petugasNama">Nama / Username Petugas</label>
-                <input type="text" id="petugasNama" required placeholder="Nama atau username petugas" />
+                <label>Kategori</label>
+                <select id="aspKategori">
+                  <option value="Fasilitas & Infrastruktur">Fasilitas &amp; Infrastruktur</option>
+                  <option value="Kebersihan & Lingkungan">Kebersihan &amp; Lingkungan</option>
+                  <option value="Keamanan & Ketertiban">Keamanan &amp; Ketertiban</option>
+                  <option value="Kegiatan & Sosial">Kegiatan &amp; Sosial</option>
+                </select>
               </div>
-              <div class="form-group">
-                <label for="petugasJabatan
+            </div>
+            <div class="form-group"><label>Pesan</label><textarea id="aspPesan" rows="3" required placeholder="Uraian aspirasi..."></textarea></div>
+            <div class="form-group"><label>Link Foto Masalah 1 (Opsional)</label><input type="url" id="aspFoto1" placeholder="https://..." /></div>
+            <button type="submit" class="btn">Kirim Aspirasi</button>
+            <div class="notice-ok" id="aspNotice">Aspirasi berhasil diproses.</div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Daftar Aspirasi</h3>
+          <div id="aspirasiList"></div>
+        </div>
+      </section>
+
+      <section id="galeri" class="tab-panel">
+        <div class="card" id="pengurusGaleriCard" style="display:none;">
+          <h3>➕ Tambah Dokumentasi Kegiatan ke Galeri (Maksimal 10 Foto)</h3>
+          <form id="galeriForm">
+            <div class="form-grid">
+              <div class="form-group"><label>Judul Kegiatan</label><input type="text" id="galJudul" required /></div>
+              <div class="form-group"><label>Jenis Kegiatan (Kategori)</label><input type="text" id="galKategori" required placeholder="Dokumentasi / Kerja Bakti" /></div>
+              <div class="form-group"><label>Tanggal</label><input type="date" id="galTanggal" required /></div>
+              <div class="form-group"><label>Petugas</label><input type="text" id="galPetugas" /></div>
+            </div>
+            <div class="form-group"><label>Keterangan</label><input type="text" id="galKeterangan" /></div>
