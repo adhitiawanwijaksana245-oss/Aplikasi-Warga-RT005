@@ -88,7 +88,7 @@
     .android-photo-body { padding: 8px 10px; }
     .android-photo-title { font-size: .78rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .android-photo-sub { font-size: .7rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .attach-thumb { width: 100%; max-width: 340px; aspect-ratio: 16/10; object-fit: cover; border-radius: 10px; margin-top: 8px; display: block; cursor: pointer; border: 1px solid #e2e8f0; }
+    .attach-thumb { width: 100%; max-width: 360px; aspect-ratio: 16/10; object-fit: cover; border-radius: 10px; margin-top: 10px; display: block; cursor: pointer; border: 1px solid #e2e8f0; }
     .chart-box { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #fff; margin-bottom: 14px; }
     .chart-legend { display: flex; gap: 16px; font-size: .78rem; font-weight: 700; margin-bottom: 8px; flex-wrap: wrap; }
     .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
@@ -223,7 +223,6 @@
             <div class="muted">Memuat grafik dari sheet Rekap_Bulanan...</div>
           </div>
         </div>
-
         <div class="card" id="pengurusKasFormCard" style="display:none;">
           <h3>➕ Tambah Transaksi Buku Kas (Pengurus / Admin)</h3>
           <form id="kasForm">
@@ -249,6 +248,7 @@
             </table>
           </div>
         </div>
+
         <div class="card">
           <h3>Buku Kas RT</h3>
           <div class="table-scroll">
@@ -293,11 +293,13 @@
           <form id="undanganForm">
             <div class="form-grid">
               <div class="form-group"><label>Judul</label><input type="text" id="undJudul" required /></div>
-              <div class="form-group"><label>Kategori</label><input type="text" id="undKategori" value="Undangan Warga" required /></div>
+              <div class="form-group"><label>Tipe / Kategori</label><input type="text" id="undKategori" value="Undangan Warga" required /></div>
               <div class="form-group"><label>Tanggal</label><input type="date" id="undTanggal" required /></div>
+              <div class="form-group"><label>Waktu</label><input type="text" id="undWaktu" placeholder="19.30 WIB - Selesai" /></div>
               <div class="form-group"><label>Lokasi</label><input type="text" id="undLokasi" /></div>
+              <div class="form-group"><label>Link Foto Undangan (Opsional)</label><input type="text" id="undFoto" placeholder="https://..." /></div>
             </div>
-            <div class="form-group"><label>Isi / Keterangan</label><textarea id="undIsi" rows="2" required></textarea></div>
+            <div class="form-group"><label>Keterangan / Isi</label><textarea id="undIsi" rows="2" required></textarea></div>
             <button type="submit" class="btn">Publikasikan Undangan</button>
             <div class="notice-ok" id="undNotice">Undangan tersimpan.</div>
           </form>
@@ -421,6 +423,7 @@
       <button type="button" class="bnav-btn" data-tab="galeri"><span class="bnav-ico">🖼️</span><span>Galeri</span></button>
     </nav>
   </div>
+
   <!-- Modal Ganti Mode -->
   <div class="modal-backdrop" id="loginModal">
     <div class="modal-card">
@@ -464,7 +467,6 @@
       </div>
     </div>
   </div>
-
   <script>
     (function () {
       const ADMIN_PASSWORD = "080309";
@@ -474,7 +476,7 @@
         bgUrl: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=80"
       };
 
-      const CACHE_KEY = "rt005_web_wide_v4";
+      const CACHE_KEY = "rt005_web_wide_v5";
       const WEBHOOK_KEY = "rt005_apps_script_url_v1";
       const ICON_KEY = "rt005_custom_icon_v1";
       const BG_KEY = "rt005_custom_bg_v1";
@@ -762,7 +764,7 @@
 
         const maxVal = Math.max(1, ...items.flatMap((d) => [d.masuk, d.keluar]));
         const barW = 74, chartH = 185, topPad = 15, baseY = topPad + chartH;
-        const svgW = Math.max(480, items.length * barW + 50), svgH = baseY + 36;
+        const svgW = Math.max(480, items.length * barW + 50), svgH = baseY + 38;
 
         const bars = items.map((d, idx) => {
           const x0 = 28 + idx * barW;
@@ -819,7 +821,6 @@
               </tr>`;
             }).join("")
           : `<tr><td colspan="6" class="muted">Belum ada data rekap bulanan.</td></tr>`;
-
         const isAdmin = currentRole === "admin";
         document.getElementById("kasBody").innerHTML = kasRows.length
           ? kasRows.map((r) => {
@@ -851,18 +852,43 @@
         document.getElementById("invBerandaBody").innerHTML = html;
         document.getElementById("invFullBody").innerHTML = html;
       }
+
       function renderUndangan() {
-        const items = (appData.Undangan || []).filter((u) => String(pickField(u, ["Judul", "Acara", "Nama_Kegiatan", "Isi", "Keterangan"], "")).trim() !== "");
-        const homeEl = document.getElementById("pengumumanList"), fullEl = document.getElementById("undanganList");
+        const items = (appData.Undangan || []).filter((u) => {
+          return String(pickField(u, ["Judul", "Acara", "Nama_Kegiatan", "Keterangan", "Isi", "Foto"], "")).trim() !== "";
+        });
+        const homeEl = document.getElementById("pengumumanList");
+        const fullEl = document.getElementById("undanganList");
         if (!items.length) {
           const msg = `<div class="item-card muted">Belum ada pengumuman atau undangan warga.</div>`;
-          homeEl.innerHTML = msg; fullEl.innerHTML = msg; return;
+          homeEl.innerHTML = msg;
+          fullEl.innerHTML = msg;
+          return;
         }
-        const card = (u) => `<div class="item-card">
-          <div class="item-meta"><span class="pill">${escapeHtml(pickField(u, ["Kategori", "Jenis"], "Info Warga"))}</span><span>${escapeHtml(pickField(u, ["Tanggal", "Tgl"], ""))}</span></div>
-          <div style="font-weight:700;font-size:.9rem;margin-bottom:4px;">${escapeHtml(pickField(u, ["Judul", "Acara", "Nama_Kegiatan"], "Pengumuman Warga"))}</div>
-          <div style="font-size:.82rem;color:#334155;">${escapeHtml(pickField(u, ["Isi", "Keterangan", "Deskripsi"], "-"))}</div>
-        </div>`;
+
+        const card = (u) => {
+          const judul = pickField(u, ["Judul", "Acara", "Nama_Kegiatan"], "Pengumuman Warga");
+          const tipe = pickField(u, ["Tipe", "Kategori", "Jenis"], "Info Warga");
+          const tgl = pickField(u, ["Tanggal", "Tgl"], "");
+          const waktu = pickField(u, ["Waktu", "Jam"], "");
+          const lokasi = pickField(u, ["Lokasi", "Tempat"], "");
+          const ket = pickField(u, ["Keterangan", "Isi", "Deskripsi"], "-");
+          const fotoRaw = pickField(u, ["Foto", "Gambar", "Foto_1", "URL", "Link"], "");
+          const foto = normalizeImageUrl(fotoRaw);
+
+          const infoMeta = [tgl, waktu, lokasi ? "📍 " + lokasi : ""].filter(Boolean).join(" • ");
+
+          return `<div class="item-card">
+            <div class="item-meta">
+              <span class="pill">${escapeHtml(tipe)}</span>
+              <span>${escapeHtml(infoMeta)}</span>
+            </div>
+            <div style="font-weight:700;font-size:.92rem;margin-bottom:4px;">${escapeHtml(judul)}</div>
+            <div style="font-size:.82rem;color:#334155;">${escapeHtml(ket)}</div>
+            ${foto ? `<img src="${escapeHtml(foto)}" alt="${escapeHtml(judul)}" class="attach-thumb" data-lightbox-src="${escapeHtml(foto)}" data-lightbox-title="${escapeHtml(judul)}" data-lightbox-sub="${escapeHtml(tipe + (infoMeta ? " • " + infoMeta : ""))}" onerror="this.style.display='none'" />` : ""}
+          </div>`;
+        };
+
         homeEl.innerHTML = items.slice(0, 4).map(card).join("");
         fullEl.innerHTML = items.map(card).join("");
       }
@@ -1061,14 +1087,18 @@
         document.getElementById("btnBatalEditPetugas").style.display = "none";
         const n = document.getElementById("petugasNotice"); n.classList.add("show"); setTimeout(() => n.classList.remove("show"), 3000);
       });
-
       document.getElementById("undanganForm").addEventListener("submit", async function (e) {
         e.preventDefault();
         if (currentRole !== "pengurus" && currentRole !== "admin") return;
         const row = {
-          ID: "UND-" + Date.now(), Judul: document.getElementById("undJudul").value.trim(),
-          Kategori: document.getElementById("undKategori").value.trim(), Tanggal: document.getElementById("undTanggal").value,
-          Lokasi: document.getElementById("undLokasi").value.trim(), Isi: document.getElementById("undIsi").value.trim()
+          ID: "UND-" + Date.now(),
+          Judul: document.getElementById("undJudul").value.trim(),
+          Tanggal: document.getElementById("undTanggal").value,
+          Waktu: document.getElementById("undWaktu").value.trim(),
+          Lokasi: document.getElementById("undLokasi").value.trim(),
+          Keterangan: document.getElementById("undIsi").value.trim(),
+          Tipe: document.getElementById("undKategori").value.trim(),
+          Foto: document.getElementById("undFoto").value.trim()
         };
         appData.Undangan.push(row); saveCache(); renderUndangan(); e.target.reset();
         const n = document.getElementById("undNotice"); n.classList.add("show"); setTimeout(() => n.classList.remove("show"), 3000);
@@ -1102,7 +1132,6 @@
         await postToGas({ sheet: "Inventaris", action: "tambah", row: row });
       });
 
-      // Sinkronisasi JSONP agar tidak terblokir CORS dari domain Vercel
       function syncFromSheet(showAlert) {
         const url = getSetting(WEBHOOK_KEY, DEFAULT_CONFIG.webhookUrl).trim();
         const subEl = document.getElementById("topbarSub");
