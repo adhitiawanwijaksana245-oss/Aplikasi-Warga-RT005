@@ -298,7 +298,8 @@
             </table>
           </div>
         </div>
-       <div class="card">
+
+        <div class="card">
           <div class="card-head-row">
             <h3>Buku Kas RT</h3>
             <button type="button" class="plus-btn" id="btnQuickPlusKas" data-action="jump-kas-form" style="display:none;">+ Kas</button>
@@ -380,6 +381,7 @@
           <div id="undanganList"></div>
         </div>
       </section>
+
       <section id="aspirasi" class="tab-panel">
         <div class="card" id="wargaAspirasiCard">
           <div class="card-head-row">
@@ -483,7 +485,6 @@
             <div class="notice-ok" id="invNotice">Data inventaris tersimpan.</div>
           </form>
         </div>
-
         <div class="card">
           <div class="card-head-row">
             <h3>Data Inventaris RT.005/011</h3>
@@ -572,9 +573,8 @@
   <script>
     (function () {
       const ADMIN_PASSWORD = "080309";
-      // GANTI URL DI BAWAH DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA (/exec)
       const DEFAULT_CONFIG = {
-        webhookUrl: "https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOYMENT_ANDA/exec",
+        webhookUrl: "https://script.google.com/macros/s/AKfycbx4WNuYioi2PjGHLIWYeVE3tykWwOCkilKmEcuQ-2Bt5_q_TxRg8dZL0tvBpcEDRzGLBQ/exec",
         iconUrl: "",
         bgUrl: "Gerbang Selamat Datang P2WKSS.png",
         splashUrl: "1.jpg"
@@ -848,7 +848,8 @@
         }
         renderAll();
       }
-     function verifyPasswordAndSwitch(rawPass) {
+
+      function verifyPasswordAndSwitch(rawPass) {
         const pw = String(rawPass || "").trim();
         if (!pw) return { ok: false, msg: "Maaf salah broooo......." };
 
@@ -1027,7 +1028,6 @@
       function applyRolePermissions() {
         const badge = document.getElementById("roleBadge");
         badge.classList.remove("pengurus", "admin");
-
         if (isAdmin()) {
           badge.textContent = "Adithiawan";
           badge.classList.add("admin");
@@ -1161,6 +1161,7 @@
           const sVal = pickField(r, ["Saldo", "Saldo_Akhir"], "");
           saldoAkhir = sVal !== "" ? toNumber(sVal) : (totalMasuk - totalKeluar);
         });
+
         if (!kasRows.length && rekapRows.length) {
           const aktifRekap = rekapRows.filter((r) => cekAdaTransaksiBulan(r, kasRows));
           const refRow = aktifRekap.length ? aktifRekap[aktifRekap.length - 1] : null;
@@ -1483,7 +1484,6 @@
         document.getElementById("btnSimpanAspirasi").textContent = "+ Kirim";
         document.getElementById("btnBatalAspirasi").style.display = "none";
       }
-
       function mulaiEditAspirasi(id) {
         if (!canManageModules()) return;
         const found = (appData.Aspirasi || []).find((a) => String(pickField(a, ["ID"], "")) === String(id));
@@ -1519,7 +1519,8 @@
           row: { ID: id, Tanggapan_pengurus: cleanBalasan, Status: found.Status, Petugas: session.name }
         });
       }
-     function bangunKelompokGaleri() {
+
+      function bangunKelompokGaleri() {
         if (Array.isArray(appData.galeriByJenis) && appData.galeriByJenis.length > 0) return appData.galeriByJenis;
         const map = new Map();
         (appData.Galeri || []).forEach((row, idx) => {
