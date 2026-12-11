@@ -171,7 +171,6 @@
   </style>
 </head>
 <body>
-  <!-- Halaman Pembuka -->
   <div class="splash-screen" id="splashScreen">
     <img id="splashImg" src="1.jpg" alt="Aplikasi Warga RT.005/011 Kelurahan Mulyaharja" />
   </div>
@@ -299,8 +298,7 @@
             </table>
           </div>
         </div>
-
-        <div class="card">
+       <div class="card">
           <div class="card-head-row">
             <h3>Buku Kas RT</h3>
             <button type="button" class="plus-btn" id="btnQuickPlusKas" data-action="jump-kas-form" style="display:none;">+ Kas</button>
@@ -530,7 +528,6 @@
     </nav>
   </div>
 
-  <!-- Modal Masukkan Password -->
   <div class="modal-backdrop" id="passModal">
     <div class="modal-card">
       <h3 style="margin-bottom:10px;color:var(--navy);">Masukkan Password</h3>
@@ -548,7 +545,6 @@
     </div>
   </div>
 
-  <!-- Modal Kembali ke Mode Warga -->
   <div class="modal-backdrop" id="returnWargaModal">
     <div class="modal-card">
       <h3 style="margin-bottom:8px;color:var(--navy);" id="returnWargaTitle">Mode Aktif</h3>
@@ -560,7 +556,6 @@
     </div>
   </div>
 
-  <!-- Modal Lightbox Foto -->
   <div class="photo-lightbox" id="photoLightbox">
     <div class="lightbox-box">
       <img id="lightboxImg" src="" alt="Preview Foto" />
@@ -577,6 +572,7 @@
   <script>
     (function () {
       const ADMIN_PASSWORD = "080309";
+      // GANTI URL DI BAWAH DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA (/exec)
       const DEFAULT_CONFIG = {
         webhookUrl: "https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOYMENT_ANDA/exec",
         iconUrl: "",
@@ -599,7 +595,6 @@
       let session = loadSession();
       let aspSelectedPhotos = [];
 
-      // Halaman pembuka
       const splashEl = document.getElementById("splashScreen");
       const splashImgEl = document.getElementById("splashImg");
       splashImgEl.src = DEFAULT_CONFIG.splashUrl;
@@ -664,6 +659,17 @@
         return val && val.trim() ? val.trim() : fallback;
       }
 
+      function getActiveWebhookUrl() {
+        const saved = localStorage.getItem(WEBHOOK_KEY);
+        if (saved && saved.trim() && saved.trim().indexOf("GANTI_DENGAN_ID") === -1) {
+          return saved.trim();
+        }
+        if (DEFAULT_CONFIG.webhookUrl && DEFAULT_CONFIG.webhookUrl.indexOf("GANTI_DENGAN_ID") === -1) {
+          return DEFAULT_CONFIG.webhookUrl.trim();
+        }
+        return "";
+      }
+
       function normalizeImageUrl(url) {
         if (!url) return "";
         const clean = String(url).trim();
@@ -725,7 +731,6 @@
         return fallback !== undefined ? fallback : "";
       }
 
-      // Kompresi foto lokal sebelum dikirim ke Spreadsheet / Drive
       function compressImageFile(file) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
@@ -843,7 +848,7 @@
         }
         renderAll();
       }
-      function verifyPasswordAndSwitch(rawPass) {
+     function verifyPasswordAndSwitch(rawPass) {
         const pw = String(rawPass || "").trim();
         if (!pw) return { ok: false, msg: "Maaf salah broooo......." };
 
@@ -988,7 +993,9 @@
             hapusDataSheet(actionTarget.dataset.sheet, actionTarget.dataset.id);
           } else if (act === "save-settings") {
             if (!isAdmin()) return;
-            localStorage.setItem(WEBHOOK_KEY, document.getElementById("webhookUrl").value.trim());
+            const cleanUrl = document.getElementById("webhookUrl").value.trim();
+            if (cleanUrl) localStorage.setItem(WEBHOOK_KEY, cleanUrl);
+            else localStorage.removeItem(WEBHOOK_KEY);
             localStorage.setItem(ICON_KEY, document.getElementById("iconUrl").value.trim());
             localStorage.setItem(BG_KEY, document.getElementById("bgUrl").value.trim());
             applyVisualSettings();
@@ -1077,7 +1084,7 @@
         heroImg.src = bgSrc;
         heroImg.onerror = function () { if (this.src !== DEFAULT_CONFIG.bgUrl) this.src = DEFAULT_CONFIG.bgUrl; };
 
-        document.getElementById("webhookUrl").value = getSetting(WEBHOOK_KEY, DEFAULT_CONFIG.webhookUrl);
+        document.getElementById("webhookUrl").value = getActiveWebhookUrl() || getSetting(WEBHOOK_KEY, DEFAULT_CONFIG.webhookUrl);
         document.getElementById("iconUrl").value = getSetting(ICON_KEY, DEFAULT_CONFIG.iconUrl);
         document.getElementById("bgUrl").value = normalizeImageUrl(getSetting(BG_KEY, ""));
       }
@@ -1126,7 +1133,6 @@
         box.innerHTML = `<div class="table-scroll"><svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" style="display:block;max-width:100%;height:auto;"><line x1="20" y1="${baseY}" x2="${svgW - 10}" y2="${baseY}" stroke="#94a3b8" stroke-width="1.5"/>${bars}</svg></div>`;
       }
 
-      // Cek apakah bulan pada Rekap_Bulanan memiliki transaksi dana masuk atau keluar
       function cekAdaTransaksiBulan(rekapRow, kasRows) {
         const m = toNumber(pickField(rekapRow, ["Total_Masuk", "Total Masuk", "Masuk", "Pemasukan"], 0));
         const k = toNumber(pickField(rekapRow, ["Total_Keluar", "Total Keluar", "Keluar", "Pengeluaran"], 0));
@@ -1155,7 +1161,6 @@
           const sVal = pickField(r, ["Saldo", "Saldo_Akhir"], "");
           saldoAkhir = sVal !== "" ? toNumber(sVal) : (totalMasuk - totalKeluar);
         });
-
         if (!kasRows.length && rekapRows.length) {
           const aktifRekap = rekapRows.filter((r) => cekAdaTransaksiBulan(r, kasRows));
           const refRow = aktifRekap.length ? aktifRekap[aktifRekap.length - 1] : null;
@@ -1235,6 +1240,7 @@
         document.getElementById("btnBatalKas").style.display = "inline-block";
         document.getElementById("kasTanggal").focus();
       }
+
       function renderInventaris() {
         const items = (appData.Inventaris || []).filter((item) => {
           return String(pickField(item, ["KETERANGAN", "Keterangan", "Nama_Barang", "Barang"], "")).trim() !== "" ||
@@ -1513,8 +1519,7 @@
           row: { ID: id, Tanggapan_pengurus: cleanBalasan, Status: found.Status, Petugas: session.name }
         });
       }
-
-      function bangunKelompokGaleri() {
+     function bangunKelompokGaleri() {
         if (Array.isArray(appData.galeriByJenis) && appData.galeriByJenis.length > 0) return appData.galeriByJenis;
         const map = new Map();
         (appData.Galeri || []).forEach((row, idx) => {
@@ -1614,21 +1619,24 @@
       }
 
       async function postToGas(bodyObj) {
-        const url = getSetting(WEBHOOK_KEY, DEFAULT_CONFIG.webhookUrl).trim();
-        if (!url || url.indexOf("GANTI_DENGAN_ID") !== -1) return;
-        await fetch(url, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(Object.assign({}, bodyObj, {
-            role: isAdmin() ? "admin_induk" : session.role,
-            user: session.name,
-            pin: session.pin
-          }))
-        });
-        setTimeout(() => syncFromSheet(false), 2000);
+        const url = getActiveWebhookUrl();
+        if (!url) return;
+        try {
+          await fetch(url, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(Object.assign({}, bodyObj, {
+              role: isAdmin() ? "admin_induk" : session.role,
+              user: session.name,
+              pin: session.pin
+            }))
+          });
+        } catch (err) {}
+        setTimeout(() => syncFromSheet(false), 1800);
       }
-     async function hapusDataSheet(sheetName, idVal) {
+
+      async function hapusDataSheet(sheetName, idVal) {
         if (!isAdmin()) return;
         if (!idVal || !confirm("Yakin ingin menghapus data (" + idVal + ") dari " + sheetName + "?")) return;
         appData[sheetName] = (appData[sheetName] || []).filter((r) => String(pickField(r, ["ID"], "")) !== String(idVal));
@@ -1835,11 +1843,50 @@
         setTimeout(() => n.classList.remove("show"), 3000);
       });
 
-      function syncFromSheet(showAlert) {
-        const url = getSetting(WEBHOOK_KEY, DEFAULT_CONFIG.webhookUrl).trim();
+      function applySyncedPayload(json, showAlert) {
         const subEl = document.getElementById("topbarSub");
-        if (!url || url.indexOf("GANTI_DENGAN_ID") !== -1) {
+        if (!json || json.status === "error") {
+          subEl.textContent = "RT 005 / RW 011 • Cek Koneksi API";
+          if (showAlert) alert("Gagal menarik data: " + (json && json.message ? json.message : "Respons error"));
+          return false;
+        }
+        const src = json.data ? json.data : json;
+        appData = {
+          Undangan: src.Undangan || src.undangan || json.Undangan || [],
+          Kas_RT: src.Kas_RT || src.kas_rt || src.Kas || src.kas || json.Kas_RT || [],
+          Rekap_Bulanan: src.Rekap_Bulanan || src.rekap_bulanan || json.Rekap_Bulanan || [],
+          Aspirasi: src.Aspirasi || src.aspirasi || json.Aspirasi || [],
+          Pengurus: src.Pengurus || src.pengurus || json.Pengurus || [],
+          Galeri: src.Galeri || src.galeri || json.Galeri || [],
+          Inventaris: src.Inventaris || src.inventaris || json.Inventaris || [],
+          galeriByJenis: src.galeriByJenis || json.galeriByJenis || null,
+          backgroundUrl: src.backgroundUrl || json.backgroundUrl || ""
+        };
+        saveCache();
+        renderAll();
+        const jam = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+        subEl.textContent = "RT 005 / RW 011 • Live " + jam;
+        if (showAlert) alert("Data berhasil disinkronkan dari Google Spreadsheet.");
+        return true;
+      }
+
+      async function fetchJsonFallback(baseUrl) {
+        const sep = baseUrl.indexOf("?") !== -1 ? "&" : "?";
+        const resp = await fetch(baseUrl + sep + "action=all&t=" + Date.now(), {
+          method: "GET",
+          cache: "no-store",
+          redirect: "follow"
+        });
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        return await resp.json();
+      }
+
+      function syncFromSheet(showAlert) {
+        const url = getActiveWebhookUrl();
+        const subEl = document.getElementById("topbarSub");
+        if (!url) {
           subEl.textContent = "RT 005 / RW 011 • Atur URL API";
+          if (showAlert) alert("URL Web App Google Apps Script belum diisi pada DEFAULT_CONFIG.webhookUrl.");
           return;
         }
 
@@ -1848,13 +1895,27 @@
         const scriptEl = document.createElement("script");
         let selesai = false;
 
+        async function cobaFetchFallback() {
+          try {
+            const json = await fetchJsonFallback(url);
+            if (!selesai) {
+              selesai = true;
+              bersihkan();
+              applySyncedPayload(json, showAlert);
+            }
+          } catch (e) {
+            if (!selesai) {
+              selesai = true;
+              bersihkan();
+              subEl.textContent = "RT 005 / RW 011 • Cek Koneksi API";
+              if (showAlert) alert("Gagal menarik data. Pastikan Web App Apps Script di-deploy dengan akses Anyone.");
+            }
+          }
+        }
+
         const timer = setTimeout(function () {
-          if (selesai) return;
-          selesai = true;
-          bersihkan();
-          subEl.textContent = "RT 005 / RW 011 • Cek Koneksi API";
-          if (showAlert) alert("Gagal menarik data. Pastikan Web App Apps Script di-deploy dengan akses Anyone.");
-        }, 12000);
+          if (!selesai) cobaFetchFallback();
+        }, 7000);
 
         function bersihkan() {
           clearTimeout(timer);
@@ -1866,40 +1927,21 @@
           if (selesai) return;
           selesai = true;
           bersihkan();
-          if (!json || json.status === "error") {
-            subEl.textContent = "RT 005 / RW 011 • Cek Koneksi API";
-            if (showAlert) alert("Gagal menarik data: " + (json && json.message ? json.message : "Respons error"));
-            return;
-          }
-          const src = json.data ? json.data : json;
-          appData = {
-            Undangan: src.Undangan || src.undangan || [],
-            Kas_RT: src.Kas_RT || src.kas_rt || src.Kas || src.kas || [],
-            Rekap_Bulanan: src.Rekap_Bulanan || src.rekap_bulanan || [],
-            Aspirasi: src.Aspirasi || src.aspirasi || [],
-            Pengurus: src.Pengurus || src.pengurus || [],
-            Galeri: src.Galeri || src.galeri || [],
-            Inventaris: src.Inventaris || src.inventaris || [],
-            galeriByJenis: json.galeriByJenis || null,
-            backgroundUrl: json.backgroundUrl || ""
-          };
-          saveCache();
-          renderAll();
-          const jam = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-          subEl.textContent = "RT 005 / RW 011 • Live " + jam;
-          if (showAlert) alert("Data berhasil disinkronkan dari Google Spreadsheet.");
+          applySyncedPayload(json, showAlert);
         };
 
         scriptEl.src = url + (url.indexOf("?") !== -1 ? "&" : "?") + "action=all&callback=" + cbName + "&t=" + Date.now();
         scriptEl.onerror = function () {
-          if (selesai) return;
-          selesai = true;
-          bersihkan();
-          subEl.textContent = "RT 005 / RW 011 • Cek Koneksi API";
-          if (showAlert) alert("Gagal menarik data. Pastikan Web App Apps Script di-deploy dengan akses Anyone.");
+          if (!selesai) cobaFetchFallback();
         };
         document.body.appendChild(scriptEl);
       }
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible") {
+          syncFromSheet(false);
+        }
+      });
 
       applyRolePermissions();
       renderAll();
