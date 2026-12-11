@@ -153,6 +153,7 @@
         <button type="button" data-tab="koneksi">🔗 Koneksi &amp; Pengaturan</button>
       </div>
     </header>
+
     <div class="desktop-nav">
       <button type="button" class="dnav-btn active" data-tab="beranda">🏠 Beranda</button>
       <button type="button" class="dnav-btn" data-tab="kas">👛 Kas RT &amp; Grafik</button>
@@ -215,8 +216,8 @@
         <div class="card">
           <h3>📊 Grafik Pemasukan &amp; Pengeluaran (Sheet Rekap_Bulanan)</h3>
           <div class="chart-legend">
-            <span><i class="legend-dot" style="background:#16a34a;"></i>Pemasukan (Masuk)</span>
-            <span><i class="legend-dot" style="background:#dc2626;"></i>Pengeluaran (Keluar)</span>
+            <span><i class="legend-dot" style="background:#16a34a;"></i>Pemasukan (Total_Masuk)</span>
+            <span><i class="legend-dot" style="background:#dc2626;"></i>Pengeluaran (Total_Keluar)</span>
           </div>
           <div class="chart-box" id="rekapChartBox">
             <div class="muted">Memuat grafik dari sheet Rekap_Bulanan...</div>
@@ -243,12 +244,11 @@
           <h3>Rekap Bulanan Kas RT</h3>
           <div class="table-scroll">
             <table class="data-tbl">
-              <thead><tr><th>Periode</th><th>Bulan</th><th>Masuk</th><th>Keluar</th><th>Selisih</th><th>Saldo Akhir</th></tr></thead>
+              <thead><tr><th>Periode</th><th>Bulan</th><th>Total Masuk</th><th>Total Keluar</th><th>Selisih</th><th>Saldo Akhir</th></tr></thead>
               <tbody id="rekapBody"></tbody>
             </table>
           </div>
         </div>
-
         <div class="card">
           <h3>Buku Kas RT</h3>
           <div class="table-scroll">
@@ -421,7 +421,6 @@
       <button type="button" class="bnav-btn" data-tab="galeri"><span class="bnav-ico">🖼️</span><span>Galeri</span></button>
     </nav>
   </div>
-
   <!-- Modal Ganti Mode -->
   <div class="modal-backdrop" id="loginModal">
     <div class="modal-card">
@@ -451,6 +450,7 @@
       </form>
     </div>
   </div>
+
   <!-- Modal Lightbox Foto -->
   <div class="photo-lightbox" id="photoLightbox">
     <div class="lightbox-box">
@@ -474,7 +474,7 @@
         bgUrl: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=80"
       };
 
-      const CACHE_KEY = "rt005_web_wide_v3";
+      const CACHE_KEY = "rt005_web_wide_v4";
       const WEBHOOK_KEY = "rt005_apps_script_url_v1";
       const ICON_KEY = "rt005_custom_icon_v1";
       const BG_KEY = "rt005_custom_bg_v1";
@@ -526,6 +526,17 @@
 
       function formatRupiah(val) {
         return "Rp " + toNumber(val).toLocaleString("id-ID");
+      }
+
+      function formatLabelBulan(val, fallback) {
+        const str = String(val == null ? "" : val).trim();
+        if (!str) return fallback;
+        if (/^\d{4}-\d{2}/.test(str)) return str.slice(0, 7);
+        const d = new Date(str);
+        if (!isNaN(d.getTime()) && /gmt|utc|\d{4}/i.test(str)) {
+          return d.toLocaleDateString("id-ID", { month: "short", year: "numeric" });
+        }
+        return str;
       }
 
       function escapeHtml(str) {
@@ -739,11 +750,16 @@
           box.innerHTML = `<div class="muted">Belum ada data pada sheet Rekap_Bulanan untuk ditampilkan dalam grafik.</div>`;
           return;
         }
-        const items = rekapRows.map((r, i) => ({
-          label: String(pickField(r, ["Bulan", "Periode"], "Bln " + (i + 1))),
-          masuk: toNumber(pickField(r, ["Masuk", "Pemasukan"], 0)),
-          keluar: toNumber(pickField(r, ["Keluar", "Pengeluaran"], 0))
-        }));
+
+        const items = rekapRows.map((r, i) => {
+          const rawLabel = pickField(r, ["Bulan", "Periode", "Tahun"], "Bln " + (i + 1));
+          return {
+            label: formatLabelBulan(rawLabel, "Bln " + (i + 1)),
+            masuk: toNumber(pickField(r, ["Total_Masuk", "Total Masuk", "Masuk", "Pemasukan"], 0)),
+            keluar: toNumber(pickField(r, ["Total_Keluar", "Total Keluar", "Keluar", "Pengeluaran"], 0))
+          };
+        });
+
         const maxVal = Math.max(1, ...items.flatMap((d) => [d.masuk, d.keluar]));
         const barW = 74, chartH = 185, topPad = 15, baseY = topPad + chartH;
         const svgW = Math.max(480, items.length * barW + 50), svgH = baseY + 36;
@@ -755,7 +771,7 @@
           return `<g>
             <rect x="${x0}" y="${baseY - hM}" width="22" height="${Math.max(2, hM)}" rx="4" fill="#16a34a"><title>${escapeHtml(d.label)} Masuk: ${formatRupiah(d.masuk)}</title></rect>
             <rect x="${x0 + 26}" y="${baseY - hK}" width="22" height="${Math.max(2, hK)}" rx="4" fill="#dc2626"><title>${escapeHtml(d.label)} Keluar: ${formatRupiah(d.keluar)}</title></rect>
-            <text x="${x0 + 24}" y="${baseY + 16}" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">${escapeHtml(d.label.slice(0, 8))}</text>
+            <text x="${x0 + 24}" y="${baseY + 16}" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">${escapeHtml(d.label.slice(0, 10))}</text>
           </g>`;
         }).join("");
 
@@ -768,17 +784,18 @@
         let totalMasuk = 0, totalKeluar = 0, saldoAkhir = 0;
 
         kasRows.forEach((r) => {
-          totalMasuk += toNumber(pickField(r, ["Masuk", "Pemasukan", "Debit"], 0));
-          totalKeluar += toNumber(pickField(r, ["Keluar", "Pengeluaran", "Kredit"], 0));
+          totalMasuk += toNumber(pickField(r, ["Masuk", "Total_Masuk", "Pemasukan", "Debit"], 0));
+          totalKeluar += toNumber(pickField(r, ["Keluar", "Total_Keluar", "Pengeluaran", "Kredit"], 0));
           const sVal = pickField(r, ["Saldo", "Saldo_Akhir"], "");
           saldoAkhir = sVal !== "" ? toNumber(sVal) : (totalMasuk - totalKeluar);
         });
 
         if (!kasRows.length && rekapRows.length) {
-          const last = rekapRows[rekapRows.length - 1];
-          totalMasuk = toNumber(pickField(last, ["Masuk"], 0));
-          totalKeluar = toNumber(pickField(last, ["Keluar"], 0));
-          saldoAkhir = toNumber(pickField(last, ["Saldo_Akhir", "Saldo Akhir", "Saldo"], totalMasuk - totalKeluar));
+          const aktifRekap = rekapRows.filter((r) => toNumber(pickField(r, ["Total_Masuk", "Masuk"], 0)) > 0 || toNumber(pickField(r, ["Total_Keluar", "Keluar"], 0)) > 0);
+          const refRow = aktifRekap.length ? aktifRekap[aktifRekap.length - 1] : rekapRows[rekapRows.length - 1];
+          totalMasuk = aktifRekap.reduce((acc, r) => acc + toNumber(pickField(r, ["Total_Masuk", "Total Masuk", "Masuk"], 0)), 0);
+          totalKeluar = aktifRekap.reduce((acc, r) => acc + toNumber(pickField(r, ["Total_Keluar", "Total Keluar", "Keluar"], 0)), 0);
+          saldoAkhir = toNumber(pickField(refRow, ["Saldo_Akhir", "Saldo Akhir", "Saldo"], totalMasuk - totalKeluar));
         }
 
         document.getElementById("kasSaldoText").textContent = formatRupiah(saldoAkhir);
@@ -788,8 +805,18 @@
 
         document.getElementById("rekapBody").innerHTML = rekapRows.length
           ? rekapRows.map((r) => {
-              const m = toNumber(pickField(r, ["Masuk"], 0)), k = toNumber(pickField(r, ["Keluar"], 0));
-              return `<tr><td>${escapeHtml(pickField(r, ["Periode", "Tahun"], "-"))}</td><td>${escapeHtml(pickField(r, ["Bulan"], "-"))}</td><td style="color:var(--green);font-weight:700;">${formatRupiah(m)}</td><td style="color:var(--red);font-weight:700;">${formatRupiah(k)}</td><td>${formatRupiah(pickField(r, ["Selisih"], m - k))}</td><td style="font-weight:700;">${formatRupiah(pickField(r, ["Saldo_Akhir", "Saldo Akhir", "Saldo"], m - k))}</td></tr>`;
+              const m = toNumber(pickField(r, ["Total_Masuk", "Total Masuk", "Masuk", "Pemasukan"], 0));
+              const k = toNumber(pickField(r, ["Total_Keluar", "Total Keluar", "Keluar", "Pengeluaran"], 0));
+              const selisih = toNumber(pickField(r, ["Selisih_Bulan_Ini", "Selisih Bulan Ini", "Selisih"], m - k));
+              const saldo = toNumber(pickField(r, ["Saldo_Akhir", "Saldo Akhir", "Saldo"], m - k));
+              return `<tr>
+                <td>${escapeHtml(formatLabelBulan(pickField(r, ["Periode", "Tahun"], "-"), "-"))}</td>
+                <td>${escapeHtml(formatLabelBulan(pickField(r, ["Bulan"], "-"), "-"))}</td>
+                <td style="color:var(--green);font-weight:700;">${formatRupiah(m)}</td>
+                <td style="color:var(--red);font-weight:700;">${formatRupiah(k)}</td>
+                <td>${formatRupiah(selisih)}</td>
+                <td style="font-weight:700;">${formatRupiah(saldo)}</td>
+              </tr>`;
             }).join("")
           : `<tr><td colspan="6" class="muted">Belum ada data rekap bulanan.</td></tr>`;
 
@@ -803,8 +830,8 @@
                 <td>${escapeHtml(pickField(r, ["Periode", "Bulan"], "-"))}</td>
                 <td>${escapeHtml(pickField(r, ["Kategori", "Jenis"], "-"))}</td>
                 <td>${escapeHtml(pickField(r, ["Keterangan", "Uraian"], "-"))}</td>
-                <td style="color:var(--green);">${formatRupiah(pickField(r, ["Masuk"], 0))}</td>
-                <td style="color:var(--red);">${formatRupiah(pickField(r, ["Keluar"], 0))}</td>
+                <td style="color:var(--green);">${formatRupiah(pickField(r, ["Masuk", "Total_Masuk"], 0))}</td>
+                <td style="color:var(--red);">${formatRupiah(pickField(r, ["Keluar", "Total_Keluar"], 0))}</td>
                 <td style="font-weight:700;">${formatRupiah(pickField(r, ["Saldo"], 0))}</td>
                 <td>${bukti ? `<button type="button" class="see-all-btn" data-lightbox-src="${escapeHtml(bukti)}" data-lightbox-title="Bukti Kas RT" data-lightbox-sub="${escapeHtml(pickField(r, ["Keterangan"], ""))}">Lihat</button>` : "-"}</td>
                 ${isAdmin ? `<td><button type="button" class="btn btn-sm btn-danger" data-action="hapus-row" data-sheet="Kas_RT" data-id="${escapeHtml(id)}">Hapus</button></td>` : ""}
@@ -812,6 +839,7 @@
             }).join("")
           : `<tr><td colspan="${isAdmin ? 9 : 8}" class="muted">Belum ada transaksi buku kas.</td></tr>`;
       }
+
       function renderInventaris() {
         const items = (appData.Inventaris || []).filter((item) => {
           return String(pickField(item, ["KETERANGAN", "Keterangan", "Nama_Barang", "Barang"], "")).trim() !== "" ||
@@ -823,7 +851,6 @@
         document.getElementById("invBerandaBody").innerHTML = html;
         document.getElementById("invFullBody").innerHTML = html;
       }
-
       function renderUndangan() {
         const items = (appData.Undangan || []).filter((u) => String(pickField(u, ["Judul", "Acara", "Nama_Kegiatan", "Isi", "Keterangan"], "")).trim() !== "");
         const homeEl = document.getElementById("pengumumanList"), fullEl = document.getElementById("undanganList");
