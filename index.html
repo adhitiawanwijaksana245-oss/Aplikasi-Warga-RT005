@@ -23,6 +23,33 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg-outer); color: var(--text); line-height: 1.5; min-height: 100vh; }
+
+    /* Splash Screen 2 Detik */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 1;
+      transition: opacity .35s ease;
+    }
+    .splash-screen.fade-out { opacity: 0; pointer-events: none; }
+    .splash-screen.hidden { display: none; }
+    .splash-screen img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, .25);
+      display: block;
+    }
+
     .web-shell { width: 100%; max-width: 1280px; margin: 0 auto; min-height: 100vh; background: var(--bg-app); display: flex; flex-direction: column; box-shadow: 0 10px 35px rgba(15,23,42,.08); }
     .app-topbar { background: linear-gradient(135deg, var(--navy-dark), var(--navy)); color: #fff; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 30; flex-wrap: wrap; }
     .topbar-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
@@ -41,7 +68,7 @@
     .dnav-btn { background: transparent; border: none; border-radius: 8px; padding: 8px 14px; font-size: .82rem; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap; }
     .dnav-btn:hover { background: #f1f5f9; color: var(--navy); }
     .dnav-btn.active { background: var(--navy); color: #fff; }
-    .more-menu { display: none; position: absolute; top: 56px; right: 18px; background: #fff; color: var(--text); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 10px 25px rgba(15,23,42,.18); z-index: 45; min-width: 210px; overflow: hidden; }
+    .more-menu { display: none; position: absolute; top: 56px; right: 18px; background: #fff; color: var(--text); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 10px 25px rgba(15,23,42,.18); z-index: 45; min-width: 245px; overflow: hidden; }
     .more-menu.open { display: block; }
     .more-menu button { width: 100%; background: none; border: none; border-bottom: 1px solid #f1f5f9; padding: 10px 14px; text-align: left; font-size: .82rem; font-weight: 600; color: var(--text); cursor: pointer; }
     .more-menu button:hover { background: #f8fafc; }
@@ -137,6 +164,11 @@
   </style>
 </head>
 <body>
+  <!-- Halaman Pembuka 2 Detik -->
+  <div class="splash-screen" id="splashScreen">
+    <img id="splashImg" src="1.jpg" alt="Aplikasi Warga RT.005/011 Kelurahan Mulyaharja" />
+  </div>
+
   <div class="web-shell" id="webShell">
     <header class="app-topbar">
       <div class="topbar-left">
@@ -147,14 +179,14 @@
         </div>
       </div>
       <div class="topbar-right">
-        <button type="button" class="role-badge" id="roleBadge" data-action="open-pass-modal">Mode: Warga</button>
+        <button type="button" class="role-badge" id="roleBadge" data-action="badge-click">Mode: Warga</button>
         <button type="button" class="icon-btn" data-action="sync" title="Sinkronkan Sheet">🔄</button>
         <button type="button" class="icon-btn" data-tab="galeri" title="Galeri">🖼️</button>
-        <button type="button" class="icon-btn" data-action="toggle-menu" title="Menu Lainnya">⋮</button>
+        <button type="button" class="icon-btn" id="btnMoreMenu" data-action="toggle-menu" title="Menu Lainnya" style="display:none;">⋮</button>
       </div>
       <div class="more-menu" id="moreMenu">
+        <button type="button" data-action="open-petugas-settings">🔑 Pengaturan Username &amp; Password Petugas</button>
         <button type="button" data-action="sync">🔄 Sinkronkan Sheet Realtime</button>
-        <button type="button" data-tab="inventaris">📦 Daftar Inventaris</button>
         <button type="button" data-tab="koneksi">🔗 Koneksi &amp; Pengaturan</button>
       </div>
     </header>
@@ -209,7 +241,6 @@
             </table>
           </div>
         </div>
-
         <div class="ann-header">
           <div class="ann-title">📢 Pengumuman Warga RT 005</div>
           <button type="button" class="see-all-btn" data-tab="undangan">Lihat Semua →</button>
@@ -281,19 +312,20 @@
           </div>
         </div>
       </section>
+
       <section id="pengurus" class="tab-panel">
         <div class="card" id="adminPetugasPanel" style="display:none;">
           <div class="card-head-row">
-            <h3>Kelola Username &amp; Password Petugas</h3>
+            <h3>Pengaturan Username &amp; Password Petugas</h3>
             <button type="button" class="plus-btn" data-action="focus-petugas-form">+ Petugas</button>
           </div>
           <form id="petugasForm">
             <input type="hidden" id="petugasEditId" />
             <div class="form-grid">
-              <div class="form-group"><label>Username / Nama Petugas</label><input type="text" id="petugasNama" required placeholder="Adzan Zaelani" /></div>
-              <div class="form-group"><label>Jabatan</label><input type="text" id="petugasJabatan" required placeholder="Petugas / Pengurus" /></div>
-              <div class="form-group"><label>Password Petugas</label><input type="text" id="petugasPin" required placeholder="005229" /></div>
-              <div class="form-group"><label>Kontak / WA</label><input type="text" id="petugasKontak" placeholder="08..." /></div>
+              <div class="form-group"><label>Username / Nama Petugas</label><input type="text" id="petugasNama" required /></div>
+              <div class="form-group"><label>Jabatan</label><input type="text" id="petugasJabatan" required /></div>
+              <div class="form-group"><label>Password Petugas</label><input type="text" id="petugasPin" required /></div>
+              <div class="form-group"><label>Kontak / WA</label><input type="text" id="petugasKontak" /></div>
               <div class="form-group"><label>Status</label><select id="petugasStatus"><option value="Aktif">Aktif</option><option value="Nonaktif">Nonaktif</option></select></div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -487,7 +519,7 @@
     </nav>
   </div>
 
-  <!-- Modal Masukkan Password -->
+  <!-- Modal Masukkan Password (Mode Warga -> Petugas / Adithiawan) -->
   <div class="modal-backdrop" id="passModal">
     <div class="modal-card">
       <h3 style="margin-bottom:10px;color:var(--navy);">Masukkan Password</h3>
@@ -502,6 +534,18 @@
           <button type="submit" class="btn">Masuk</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Modal Kembali ke Mode Warga (Saat Mode Petugas atau Adithiawan) -->
+  <div class="modal-backdrop" id="returnWargaModal">
+    <div class="modal-card">
+      <h3 style="margin-bottom:8px;color:var(--navy);" id="returnWargaTitle">Mode Aktif</h3>
+      <p class="muted" style="margin-bottom:14px;">Kembali ke Mode Warga?</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" class="btn btn-outline" data-action="close-return-warga">Batal</button>
+        <button type="button" class="btn" data-action="confirm-return-warga">Kembali ke Mode Warga</button>
+      </div>
     </div>
   </div>
 
@@ -525,13 +569,15 @@
       const DEFAULT_CONFIG = {
         webhookUrl: "https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOYMENT_ANDA/exec",
         iconUrl: "",
-        bgUrl: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=80"
+        bgUrl: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=80",
+        splashUrl: "1.jpg"
       };
-      const CACHE_KEY = "rt005_web_wide_v7";
+
+      const CACHE_KEY = "rt005_web_wide_v8";
       const WEBHOOK_KEY = "rt005_apps_script_url_v1";
       const ICON_KEY = "rt005_custom_icon_v1";
       const BG_KEY = "rt005_custom_bg_v1";
-      const SESSION_KEY = "rt005_session_v1";
+      const SESSION_KEY = "rt005_session_v2";
 
       const emptyData = {
         Undangan: [], Kas_RT: [], Rekap_Bulanan: [], Aspirasi: [],
@@ -540,6 +586,20 @@
 
       let appData = loadCache();
       let session = loadSession();
+
+      // Halaman pembuka 2 detik
+      const splashEl = document.getElementById("splashScreen");
+      const splashImgEl = document.getElementById("splashImg");
+      splashImgEl.src = DEFAULT_CONFIG.splashUrl;
+      splashImgEl.onerror = function () {
+        this.style.display = "none";
+      };
+      setTimeout(function () {
+        splashEl.classList.add("fade-out");
+        setTimeout(function () {
+          splashEl.classList.add("hidden");
+        }, 350);
+      }, 2000);
 
       function loadSession() {
         try {
@@ -651,7 +711,6 @@
         }
         return fallback !== undefined ? fallback : "";
       }
-
       function switchTab(tabId) {
         document.querySelectorAll(".tab-panel").forEach((el) => el.classList.toggle("active", el.id === tabId));
         document.querySelectorAll(".dnav-btn, .bnav-btn").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabId));
@@ -671,12 +730,31 @@
         document.getElementById("passError").textContent = "";
       }
 
+      function openReturnWargaModal() {
+        const labelAktif = isAdmin() ? "Adithiawan" : (session.name || "Petugas");
+        document.getElementById("returnWargaTitle").textContent = "Mode Aktif: " + labelAktif;
+        document.getElementById("returnWargaModal").classList.add("open");
+      }
+
+      function closeReturnWargaModal() {
+        document.getElementById("returnWargaModal").classList.remove("open");
+      }
+
+      function kembaliKeModeWarga() {
+        session = { role: "warga", name: "Mode: Warga", pin: "" };
+        saveSession();
+        closeReturnWargaModal();
+        document.getElementById("moreMenu").classList.remove("open");
+        applyRolePermissions();
+        renderAll();
+      }
+
       function verifyPasswordAndSwitch(rawPass) {
         const pw = String(rawPass || "").trim();
         if (!pw) return { ok: false, msg: "Maaf salah broooo......." };
 
         if (pw === ADMIN_PASSWORD) {
-          return { ok: true, role: "admin", name: "Mode: Admin", pin: pw };
+          return { ok: true, role: "admin", name: "Adithiawan", pin: pw };
         }
 
         const listPengurus = appData.Pengurus || [];
@@ -734,15 +812,32 @@
         const actionTarget = e.target.closest("[data-action]");
         if (actionTarget) {
           const act = actionTarget.dataset.action;
-          if (act === "open-pass-modal") {
-            openPassModal();
+          if (act === "badge-click") {
+            if (session.role === "warga") {
+              openPassModal();
+            } else {
+              openReturnWargaModal();
+            }
           } else if (act === "close-pass-modal") {
             closePassModal();
+          } else if (act === "close-return-warga") {
+            closeReturnWargaModal();
+          } else if (act === "confirm-return-warga") {
+            kembaliKeModeWarga();
+          } else if (act === "open-petugas-settings") {
+            document.getElementById("moreMenu").classList.remove("open");
+            if (isAdmin()) {
+              switchTab("pengurus");
+              resetPetugasForm();
+              document.getElementById("petugasNama").focus();
+            }
           } else if (act === "close-lightbox") {
             document.getElementById("photoLightbox").classList.remove("open");
           } else if (act === "toggle-menu") {
             e.stopPropagation();
-            document.getElementById("moreMenu").classList.toggle("open");
+            if (isAdmin()) {
+              document.getElementById("moreMenu").classList.toggle("open");
+            }
           } else if (act === "sync") {
             syncFromSheet(true);
           } else if (act === "preview-hero") {
@@ -822,6 +917,7 @@
 
         if (e.target.id === "photoLightbox") e.target.classList.remove("open");
         if (e.target.id === "passModal") closePassModal();
+        if (e.target.id === "returnWargaModal") closeReturnWargaModal();
         if (!e.target.closest("#moreMenu")) document.getElementById("moreMenu").classList.remove("open");
       });
 
@@ -830,7 +926,7 @@
         badge.classList.remove("pengurus", "admin");
 
         if (isAdmin()) {
-          badge.textContent = "Mode: Admin";
+          badge.textContent = "Adithiawan";
           badge.classList.add("admin");
         } else if (session.role === "petugas") {
           badge.textContent = session.name;
@@ -841,6 +937,12 @@
 
         const fullManage = canManageModules();
         const adminOnly = isAdmin();
+
+        // Titik tiga (⋮) hanya keluar pada mode admin (Adithiawan)
+        document.getElementById("btnMoreMenu").style.display = adminOnly ? "inline-flex" : "none";
+        if (!adminOnly) {
+          document.getElementById("moreMenu").classList.remove("open");
+        }
 
         document.getElementById("kasFormCard").style.display = fullManage ? "block" : "none";
         document.getElementById("btnQuickPlusKas").style.display = fullManage ? "inline-flex" : "none";
@@ -926,7 +1028,6 @@
 
         box.innerHTML = `<div class="table-scroll"><svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" style="display:block;max-width:100%;height:auto;"><line x1="20" y1="${baseY}" x2="${svgW - 10}" y2="${baseY}" stroke="#94a3b8" stroke-width="1.5"/>${bars}</svg></div>`;
       }
-
       function renderKas() {
         const kasRows = appData.Kas_RT || [];
         const rekapRows = appData.Rekap_Bulanan || [];
@@ -1079,6 +1180,7 @@
           fullEl.innerHTML = msg;
           return;
         }
+
         const fullManage = canManageModules();
         const adminOnly = isAdmin();
 
@@ -1295,8 +1397,7 @@
         });
         return Array.from(map.values());
       }
-
-      function renderGaleri() {
+     function renderGaleri() {
         const groups = bangunKelompokGaleri();
         const el = document.getElementById("galeriList");
         if (!groups.length) { el.innerHTML = `<div class="muted">Belum ada data foto pada sheet Galeri.</div>`; return; }
@@ -1369,6 +1470,7 @@
         document.getElementById("btnBatalGaleri").style.display = "inline-block";
         document.getElementById("galJudul").focus();
       }
+
       async function postToGas(bodyObj) {
         const url = getSetting(WEBHOOK_KEY, DEFAULT_CONFIG.webhookUrl).trim();
         if (!url || url.indexOf("GANTI_DENGAN_ID") !== -1) return;
