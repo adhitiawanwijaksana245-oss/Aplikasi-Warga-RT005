@@ -24,7 +24,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg-outer); color: var(--text); line-height: 1.5; min-height: 100vh; }
 
-    /* Splash Screen 2 Detik */
+    /* Splash Screen */
     .splash-screen {
       position: fixed;
       inset: 0;
@@ -119,6 +119,12 @@
     .android-photo-title { font-size: .78rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .android-photo-sub { font-size: .7rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .attach-thumb { width: 100%; max-width: 360px; aspect-ratio: 16/10; object-fit: cover; border-radius: 10px; margin-top: 10px; display: block; cursor: pointer; border: 1px solid #e2e8f0; }
+    .asp-photo-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin-top: 10px; }
+    .asp-photo-strip img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; cursor: pointer; border: 1px solid #e2e8f0; display: block; }
+    .upload-preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-top: 8px; }
+    .upload-preview-item { border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; background: #f8fafc; }
+    .upload-preview-item img { width: 100%; height: 72px; object-fit: cover; display: block; }
+    .upload-preview-tag { font-size: .65rem; font-weight: 700; text-align: center; padding: 2px 4px; background: #e2e8f0; color: #0f172a; }
     .ann-photo-wide { width: 100%; max-width: 100%; max-height: 620px; object-fit: contain; background: #f8fafc; border-radius: 12px; margin-top: 12px; display: block; cursor: zoom-in; border: 1px solid #cbd5e1; padding: 4px; }
     .chart-box { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #fff; margin-bottom: 14px; }
     .chart-legend { display: flex; gap: 16px; font-size: .78rem; font-weight: 700; margin-bottom: 8px; flex-wrap: wrap; }
@@ -136,6 +142,7 @@
     label { display: block; font-size: .78rem; font-weight: 700; margin-bottom: 4px; }
     input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: .84rem; background: #fff; }
     .btn { background: var(--navy); color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-size: .82rem; font-weight: 700; cursor: pointer; }
+    .btn:disabled { opacity: .6; cursor: not-allowed; }
     .btn-sm { padding: 5px 10px; font-size: .74rem; border-radius: 6px; }
     .btn-danger { background: var(--red); color: #fff; }
     .btn-amber { background: var(--amber); color: #0f172a; }
@@ -164,7 +171,7 @@
   </style>
 </head>
 <body>
-  <!-- Halaman Pembuka 2 Detik -->
+  <!-- Halaman Pembuka -->
   <div class="splash-screen" id="splashScreen">
     <img id="splashImg" src="1.jpg" alt="Aplikasi Warga RT.005/011 Kelurahan Mulyaharja" />
   </div>
@@ -187,7 +194,7 @@
       <div class="more-menu" id="moreMenu">
         <button type="button" data-action="open-petugas-settings">🔑 Pengaturan Username &amp; Password Petugas</button>
         <button type="button" data-action="sync">🔄 Sinkronkan Sheet Realtime</button>
-        <button type="button" data-tab="koneksi">🔗 Koneksi &amp; Pengaturan</button>
+        <button type="button" id="menuKoneksiBtn" data-tab="koneksi" style="display:none;">🔗 Koneksi &amp; Pengaturan</button>
       </div>
     </header>
 
@@ -199,7 +206,7 @@
       <button type="button" class="dnav-btn" data-tab="aspirasi">💬 Aspirasi</button>
       <button type="button" class="dnav-btn" data-tab="galeri">🖼️ Galeri Kegiatan</button>
       <button type="button" class="dnav-btn" data-tab="inventaris">📦 Inventaris</button>
-      <button type="button" class="dnav-btn" data-tab="koneksi">⚙️ Koneksi &amp; Aturan</button>
+      <button type="button" class="dnav-btn" id="navKoneksiBtn" data-tab="koneksi" style="display:none;">⚙️ Koneksi &amp; Aturan</button>
     </div>
 
     <main class="app-content">
@@ -335,7 +342,8 @@
             <div class="notice-ok" id="petugasNotice">Data petugas diperbarui.</div>
           </form>
         </div>
-       <div class="card">
+
+        <div class="card">
           <h3>Susunan Pengurus &amp; Petugas RT 005 / RW 011</h3>
           <div id="pengurusList"></div>
         </div>
@@ -374,7 +382,6 @@
           <div id="undanganList"></div>
         </div>
       </section>
-
       <section id="aspirasi" class="tab-panel">
         <div class="card" id="wargaAspirasiCard">
           <div class="card-head-row">
@@ -398,12 +405,17 @@
               </div>
             </div>
             <div class="form-group"><label>Pesan</label><textarea id="aspPesan" rows="3" required placeholder="Tulis usulan, masukan, atau kritik..."></textarea></div>
-            <div class="form-group"><label>Link Foto Masalah</label><input type="url" id="aspFoto1" placeholder="https://..." /></div>
+            <div class="form-group">
+              <label for="aspFileInput">Upload Foto Masalah (Maksimal 5 Foto dari PC / Laptop / HP)</label>
+              <input type="file" id="aspFileInput" accept="image/*" multiple />
+              <div class="muted" id="aspFileStatus" style="margin-top:4px;">Pilih hingga 5 foto (otomatis masuk ke kolom Foto_Masalah_1 s/d Foto_Masalah_5).</div>
+              <div class="upload-preview-grid" id="aspPreviewGrid"></div>
+            </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="submit" class="btn" id="btnSimpanAspirasi">+ Kirim</button>
               <button type="button" class="btn btn-outline" id="btnBatalAspirasi" data-action="cancel-aspirasi" style="display:none;">Batal</button>
             </div>
-            <div class="notice-ok" id="aspNotice">Aspirasi berhasil diproses.</div>
+            <div class="notice-ok" id="aspNotice">Aspirasi dan foto berhasil dikirim ke Spreadsheet.</div>
           </form>
         </div>
 
@@ -495,7 +507,7 @@
 
       <section id="koneksi" class="tab-panel">
         <div class="card">
-          <h3>Pengaturan Koneksi &amp; Tampilan</h3>
+          <h3>Pengaturan Koneksi &amp; Tampilan (Khusus Admin)</h3>
           <div class="form-group"><label>URL Web App Google Apps Script (/exec)</label><input type="url" id="webhookUrl" placeholder="https://script.google.com/macros/s/.../exec" /></div>
           <div class="form-group"><label>URL Logo / Ikon Aplikasi</label><input type="url" id="iconUrl" placeholder="https://..." /></div>
           <div class="form-group"><label>URL Gambar Background</label><input type="url" id="bgUrl" placeholder="https://..." /></div>
@@ -518,7 +530,7 @@
     </nav>
   </div>
 
-  <!-- Modal Masukkan Password (Mode Warga -> Petugas / Adithiawan) -->
+  <!-- Modal Masukkan Password -->
   <div class="modal-backdrop" id="passModal">
     <div class="modal-card">
       <h3 style="margin-bottom:10px;color:var(--navy);">Masukkan Password</h3>
@@ -536,7 +548,7 @@
     </div>
   </div>
 
-  <!-- Modal Kembali ke Mode Warga (Saat Mode Petugas atau Adithiawan) -->
+  <!-- Modal Kembali ke Mode Warga -->
   <div class="modal-backdrop" id="returnWargaModal">
     <div class="modal-card">
       <h3 style="margin-bottom:8px;color:var(--navy);" id="returnWargaTitle">Mode Aktif</h3>
@@ -572,7 +584,7 @@
         splashUrl: "1.jpg"
       };
 
-      const CACHE_KEY = "rt005_web_wide_v8";
+      const CACHE_KEY = "rt005_web_wide_v9";
       const WEBHOOK_KEY = "rt005_apps_script_url_v1";
       const ICON_KEY = "rt005_custom_icon_v1";
       const BG_KEY = "rt005_custom_bg_v1";
@@ -585,8 +597,9 @@
 
       let appData = loadCache();
       let session = loadSession();
+      let aspSelectedPhotos = [];
 
-      // Halaman pembuka 2 detik
+      // Halaman pembuka
       const splashEl = document.getElementById("splashScreen");
       const splashImgEl = document.getElementById("splashImg");
       splashImgEl.src = DEFAULT_CONFIG.splashUrl;
@@ -654,6 +667,7 @@
       function normalizeImageUrl(url) {
         if (!url) return "";
         const clean = String(url).trim();
+        if (clean.indexOf("data:image/") === 0) return clean;
         if (clean.charAt(0) === "/") return "";
         if (clean.indexOf("drive.google.com/thumbnail") !== -1) return clean;
         const m = clean.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || clean.match(/\/d\/([a-zA-Z0-9_-]+)/) || clean.match(/[?&]id=([a-zA-Z0-9_-]+)/);
@@ -711,7 +725,85 @@
         return fallback !== undefined ? fallback : "";
       }
 
+      // Kompresi foto lokal sebelum dikirim ke Spreadsheet / Drive
+      function compressImageFile(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            const img = new Image();
+            img.onload = function () {
+              const maxDim = 1024;
+              let w = img.width;
+              let h = img.height;
+              if (w > maxDim || h > maxDim) {
+                if (w > h) {
+                  h = Math.round((h * maxDim) / w);
+                  w = maxDim;
+                } else {
+                  w = Math.round((w * maxDim) / h);
+                  h = maxDim;
+                }
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, w, h);
+              const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+              resolve({
+                name: file.name || ("foto_" + Date.now() + ".jpg"),
+                dataUrl: dataUrl
+              });
+            };
+            img.onerror = reject;
+            img.src = ev.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function renderAspUploadPreviews() {
+        const grid = document.getElementById("aspPreviewGrid");
+        const statusEl = document.getElementById("aspFileStatus");
+        if (!aspSelectedPhotos.length) {
+          grid.innerHTML = "";
+          statusEl.textContent = "Pilih hingga 5 foto (otomatis masuk ke kolom Foto_Masalah_1 s/d Foto_Masalah_5).";
+          return;
+        }
+        statusEl.textContent = aspSelectedPhotos.length + " dari 5 foto siap diunggah sesuai urutan kolom.";
+        grid.innerHTML = aspSelectedPhotos.map((item, idx) => `
+          <div class="upload-preview-item">
+            <img src="${escapeHtml(item.dataUrl)}" alt="Foto ${idx + 1}" />
+            <div class="upload-preview-tag">Foto_Masalah_${idx + 1}</div>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("aspFileInput").addEventListener("change", async function (e) {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) {
+          aspSelectedPhotos = [];
+          renderAspUploadPreviews();
+          return;
+        }
+        if (files.length > 5) {
+          alert("Maksimal hanya 5 foto yang dapat diunggah. Sistem akan mengambil 5 foto pertama.");
+        }
+        const limited = files.slice(0, 5);
+        document.getElementById("aspFileStatus").textContent = "Memproses " + limited.length + " foto...";
+        try {
+          aspSelectedPhotos = await Promise.all(limited.map((f) => compressImageFile(f)));
+          renderAspUploadPreviews();
+        } catch (err) {
+          alert("Gagal membaca salah satu file gambar. Pastikan formatnya JPG/PNG.");
+        }
+      });
+
       function switchTab(tabId) {
+        if (tabId === "koneksi" && !isAdmin()) {
+          tabId = "beranda";
+        }
         document.querySelectorAll(".tab-panel").forEach((el) => el.classList.toggle("active", el.id === tabId));
         document.querySelectorAll(".dnav-btn, .bnav-btn").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabId));
         document.getElementById("moreMenu").classList.remove("open");
@@ -746,9 +838,11 @@
         closeReturnWargaModal();
         document.getElementById("moreMenu").classList.remove("open");
         applyRolePermissions();
+        if (document.getElementById("koneksi").classList.contains("active")) {
+          switchTab("beranda");
+        }
         renderAll();
       }
-
       function verifyPasswordAndSwitch(rawPass) {
         const pw = String(rawPass || "").trim();
         if (!pw) return { ok: false, msg: "Maaf salah broooo......." };
@@ -893,6 +987,7 @@
           } else if (act === "hapus-row") {
             hapusDataSheet(actionTarget.dataset.sheet, actionTarget.dataset.id);
           } else if (act === "save-settings") {
+            if (!isAdmin()) return;
             localStorage.setItem(WEBHOOK_KEY, document.getElementById("webhookUrl").value.trim());
             localStorage.setItem(ICON_KEY, document.getElementById("iconUrl").value.trim());
             localStorage.setItem(BG_KEY, document.getElementById("bgUrl").value.trim());
@@ -902,6 +997,7 @@
             setTimeout(() => n.classList.remove("show"), 3000);
             syncFromSheet(true);
           } else if (act === "reset-cache") {
+            if (!isAdmin()) return;
             localStorage.removeItem(CACHE_KEY);
             localStorage.removeItem(ICON_KEY);
             localStorage.removeItem(BG_KEY);
@@ -934,11 +1030,13 @@
         } else {
           badge.textContent = "Mode: Warga";
         }
-       const fullManage = canManageModules();
+
+        const fullManage = canManageModules();
         const adminOnly = isAdmin();
 
-        // Titik tiga (⋮) hanya keluar pada mode admin (Adithiawan)
         document.getElementById("btnMoreMenu").style.display = adminOnly ? "inline-flex" : "none";
+        document.getElementById("navKoneksiBtn").style.display = adminOnly ? "inline-block" : "none";
+        document.getElementById("menuKoneksiBtn").style.display = adminOnly ? "block" : "none";
         if (!adminOnly) {
           document.getElementById("moreMenu").classList.remove("open");
         }
@@ -1028,6 +1126,24 @@
         box.innerHTML = `<div class="table-scroll"><svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" style="display:block;max-width:100%;height:auto;"><line x1="20" y1="${baseY}" x2="${svgW - 10}" y2="${baseY}" stroke="#94a3b8" stroke-width="1.5"/>${bars}</svg></div>`;
       }
 
+      // Cek apakah bulan pada Rekap_Bulanan memiliki transaksi dana masuk atau keluar
+      function cekAdaTransaksiBulan(rekapRow, kasRows) {
+        const m = toNumber(pickField(rekapRow, ["Total_Masuk", "Total Masuk", "Masuk", "Pemasukan"], 0));
+        const k = toNumber(pickField(rekapRow, ["Total_Keluar", "Total Keluar", "Keluar", "Pengeluaran"], 0));
+        if (m > 0 || k > 0) return true;
+
+        const labelBulan = formatLabelBulan(pickField(rekapRow, ["Bulan", "Periode"], ""), "").toLowerCase();
+        if (!labelBulan || !kasRows || !kasRows.length) return false;
+
+        return kasRows.some((kr) => {
+          const pKas = formatLabelBulan(pickField(kr, ["Periode", "Bulan"], ""), "").toLowerCase();
+          const tglKas = formatLabelBulan(pickField(kr, ["Tanggal", "Tgl"], ""), "").toLowerCase();
+          const hasAmount = toNumber(pickField(kr, ["Masuk", "Total_Masuk"], 0)) > 0 ||
+                            toNumber(pickField(kr, ["Keluar", "Total_Keluar"], 0)) > 0;
+          return hasAmount && (pKas === labelBulan || tglKas === labelBulan);
+        });
+      }
+
       function renderKas() {
         const kasRows = appData.Kas_RT || [];
         const rekapRows = appData.Rekap_Bulanan || [];
@@ -1041,11 +1157,11 @@
         });
 
         if (!kasRows.length && rekapRows.length) {
-          const aktifRekap = rekapRows.filter((r) => toNumber(pickField(r, ["Total_Masuk", "Masuk"], 0)) > 0 || toNumber(pickField(r, ["Total_Keluar", "Keluar"], 0)) > 0);
-          const refRow = aktifRekap.length ? aktifRekap[aktifRekap.length - 1] : rekapRows[rekapRows.length - 1];
+          const aktifRekap = rekapRows.filter((r) => cekAdaTransaksiBulan(r, kasRows));
+          const refRow = aktifRekap.length ? aktifRekap[aktifRekap.length - 1] : null;
           totalMasuk = aktifRekap.reduce((acc, r) => acc + toNumber(pickField(r, ["Total_Masuk", "Total Masuk", "Masuk"], 0)), 0);
           totalKeluar = aktifRekap.reduce((acc, r) => acc + toNumber(pickField(r, ["Total_Keluar", "Total Keluar", "Keluar"], 0)), 0);
-          saldoAkhir = toNumber(pickField(refRow, ["Saldo_Akhir", "Saldo Akhir", "Saldo"], totalMasuk - totalKeluar));
+          saldoAkhir = refRow ? toNumber(pickField(refRow, ["Saldo_Akhir", "Saldo Akhir", "Saldo"], totalMasuk - totalKeluar)) : 0;
         }
 
         document.getElementById("kasSaldoText").textContent = formatRupiah(saldoAkhir);
@@ -1058,14 +1174,17 @@
               const m = toNumber(pickField(r, ["Total_Masuk", "Total Masuk", "Masuk", "Pemasukan"], 0));
               const k = toNumber(pickField(r, ["Total_Keluar", "Total Keluar", "Keluar", "Pengeluaran"], 0));
               const selisih = toNumber(pickField(r, ["Selisih_Bulan_Ini", "Selisih Bulan Ini", "Selisih"], m - k));
-              const saldo = toNumber(pickField(r, ["Saldo_Akhir", "Saldo Akhir", "Saldo"], m - k));
+              const adaTransaksi = cekAdaTransaksiBulan(r, kasRows);
+              const saldoVal = toNumber(pickField(r, ["Saldo_Akhir", "Saldo Akhir", "Saldo"], m - k));
+              const tampilanSaldoAkhir = adaTransaksi ? formatRupiah(saldoVal) : "";
+
               return `<tr>
                 <td>${escapeHtml(formatLabelBulan(pickField(r, ["Periode", "Tahun"], "-"), "-"))}</td>
                 <td>${escapeHtml(formatLabelBulan(pickField(r, ["Bulan"], "-"), "-"))}</td>
                 <td style="color:var(--green);font-weight:700;">${formatRupiah(m)}</td>
                 <td style="color:var(--red);font-weight:700;">${formatRupiah(k)}</td>
                 <td>${formatRupiah(selisih)}</td>
-                <td style="font-weight:700;">${formatRupiah(saldo)}</td>
+                <td style="font-weight:700;">${tampilanSaldoAkhir}</td>
               </tr>`;
             }).join("")
           : `<tr><td colspan="6" class="muted">Belum ada data rekap bulanan.</td></tr>`;
@@ -1116,7 +1235,6 @@
         document.getElementById("btnBatalKas").style.display = "inline-block";
         document.getElementById("kasTanggal").focus();
       }
-
       function renderInventaris() {
         const items = (appData.Inventaris || []).filter((item) => {
           return String(pickField(item, ["KETERANGAN", "Keterangan", "Nama_Barang", "Barang"], "")).trim() !== "" ||
@@ -1294,6 +1412,22 @@
         document.getElementById("petugasNama").focus();
       }
 
+      function getAspirasiPhotos(a) {
+        const list = [];
+        const keys = [
+          ["Foto_Masalah_1", "Foto1", "Foto", "Gambar"],
+          ["Foto_Masalah_2", "Foto2"],
+          ["Foto_Masalah_3", "Foto3"],
+          ["Foto_Masalah_4", "Foto4"],
+          ["Foto_Masalah_5", "Foto5"]
+        ];
+        keys.forEach((group) => {
+          const url = normalizeImageUrl(pickField(a, group, ""));
+          if (url) list.push(url);
+        });
+        return list;
+      }
+
       function renderAspirasi() {
         const items = (appData.Aspirasi || []).filter((a) => String(pickField(a, ["Nama", "Pesan"], "")).trim() !== "");
         const canReply = canReplyAspirasi();
@@ -1306,7 +1440,7 @@
               const nama = pickField(a, ["Nama"], "Warga"), pesan = pickField(a, ["Pesan", "Aspirasi", "Isi"], "");
               const kat = pickField(a, ["Kategori"], "Aspirasi"), tgl = pickField(a, ["Tanggal", "Tgl"], "");
               const status = pickField(a, ["Status"], "Menunggu"), tanggapan = pickField(a, ["Tanggapan_pengurus", "Tanggapan"], "");
-              const foto = normalizeImageUrl(pickField(a, ["Foto_Masalah_1", "Foto1", "Foto", "Gambar"], ""));
+              const fotos = getAspirasiPhotos(a);
 
               const btnBar = [];
               if (canReply && id) {
@@ -1319,12 +1453,16 @@
                 btnBar.push(`<button type="button" class="btn btn-sm btn-danger" data-action="hapus-row" data-sheet="Aspirasi" data-id="${escapeHtml(id)}">Hapus</button>`);
               }
 
+              const fotosHtml = fotos.length
+                ? `<div class="asp-photo-strip">${fotos.map((f, idx) => `<img src="${escapeHtml(f)}" alt="Lampiran ${idx + 1}" data-lightbox-src="${escapeHtml(f)}" data-lightbox-title="${escapeHtml(nama)} (Foto ${idx + 1}/${fotos.length})" data-lightbox-sub="${escapeHtml(kat)}" onerror="this.style.display='none'"/>`).join("")}</div>`
+                : "";
+
               return `<div class="item-card">
                 <div class="item-meta"><span><span class="pill">${escapeHtml(kat)}</span> <span class="pill">${escapeHtml(status)}</span></span><span>${escapeHtml(tgl)}</span></div>
                 <div style="font-weight:700;font-size:.88rem;">${escapeHtml(nama)}</div>
                 <div style="font-size:.82rem;margin-top:4px;">${escapeHtml(pesan)}</div>
                 ${tanggapan ? `<div class="muted" style="margin-top:6px;padding:6px 8px;background:#f1f5f9;border-radius:8px;">💬 Tanggapan: ${escapeHtml(tanggapan)}</div>` : ""}
-                ${foto ? `<img src="${escapeHtml(foto)}" alt="Lampiran" class="attach-thumb" data-lightbox-src="${escapeHtml(foto)}" data-lightbox-title="${escapeHtml(nama)}" data-lightbox-sub="${escapeHtml(kat)}" onerror="this.style.display='none'"/>` : ""}
+                ${fotosHtml}
                 ${btnBar.length ? `<div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">${btnBar.join("")}</div>` : ""}
               </div>`;
             }).join("")
@@ -1334,6 +1472,8 @@
       function resetAspirasiForm() {
         document.getElementById("aspirasiForm").reset();
         document.getElementById("aspEditId").value = "";
+        aspSelectedPhotos = [];
+        renderAspUploadPreviews();
         document.getElementById("btnSimpanAspirasi").textContent = "+ Kirim";
         document.getElementById("btnBatalAspirasi").style.display = "none";
       }
@@ -1346,7 +1486,8 @@
         document.getElementById("aspNama").value = pickField(found, ["Nama"], "");
         document.getElementById("aspKategori").value = pickField(found, ["Kategori"], "Usulan");
         document.getElementById("aspPesan").value = pickField(found, ["Pesan", "Aspirasi", "Isi"], "");
-        document.getElementById("aspFoto1").value = pickField(found, ["Foto_Masalah_1", "Foto1", "Foto", "Gambar"], "");
+        aspSelectedPhotos = [];
+        renderAspUploadPreviews();
         document.getElementById("btnSimpanAspirasi").textContent = "Update Aspirasi";
         document.getElementById("btnBatalAspirasi").style.display = "inline-block";
         document.getElementById("aspNama").focus();
@@ -1471,23 +1612,23 @@
         document.getElementById("btnBatalGaleri").style.display = "inline-block";
         document.getElementById("galJudul").focus();
       }
+
       async function postToGas(bodyObj) {
         const url = getSetting(WEBHOOK_KEY, DEFAULT_CONFIG.webhookUrl).trim();
         if (!url || url.indexOf("GANTI_DENGAN_ID") !== -1) return;
         await fetch(url, {
           method: "POST",
           mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(Object.assign({}, bodyObj, {
             role: isAdmin() ? "admin_induk" : session.role,
             user: session.name,
             pin: session.pin
           }))
         });
-        setTimeout(() => syncFromSheet(false), 1500);
+        setTimeout(() => syncFromSheet(false), 2000);
       }
-
-      async function hapusDataSheet(sheetName, idVal) {
+     async function hapusDataSheet(sheetName, idVal) {
         if (!isAdmin()) return;
         if (!idVal || !confirm("Yakin ingin menghapus data (" + idVal + ") dari " + sheetName + "?")) return;
         appData[sheetName] = (appData[sheetName] || []).filter((r) => String(pickField(r, ["ID"], "")) !== String(idVal));
@@ -1503,32 +1644,52 @@
         const editId = document.getElementById("aspEditId").value.trim();
         if (editId && !canManageModules()) return;
 
-        const existing = editId ? (appData.Aspirasi || []).find((a) => String(pickField(a, ["ID"], "")) === editId) : null;
-        const row = {
-          ID: editId || ("ASP-" + Date.now()),
-          Tanggal: existing ? pickField(existing, ["Tanggal"], new Date().toLocaleDateString("id-ID")) : new Date().toLocaleDateString("id-ID"),
-          Nama: document.getElementById("aspNama").value.trim(),
-          Kategori: document.getElementById("aspKategori").value,
-          Pesan: document.getElementById("aspPesan").value.trim(),
-          Foto1: document.getElementById("aspFoto1").value.trim(),
-          Status: existing ? pickField(existing, ["Status"], "Menunggu") : "Menunggu",
-          Tanggapan_pengurus: existing ? pickField(existing, ["Tanggapan_pengurus", "Tanggapan"], "") : ""
-        };
+        const submitBtn = document.getElementById("btnSimpanAspirasi");
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Mengirim...";
 
-        if (editId) {
-          appData.Aspirasi = (appData.Aspirasi || []).map((a) => String(pickField(a, ["ID"], "")) === editId ? Object.assign({}, a, row) : a);
-          await postToGas({ sheet: "Aspirasi", action: "edit", id: editId, row: row });
-        } else {
-          appData.Aspirasi.push(row);
-          await postToGas({ sheet: "Aspirasi", action: "tambah_aspirasi", row: row });
+        try {
+          const existing = editId ? (appData.Aspirasi || []).find((a) => String(pickField(a, ["ID"], "")) === editId) : null;
+
+          const f1 = aspSelectedPhotos[0] ? aspSelectedPhotos[0].dataUrl : (existing ? pickField(existing, ["Foto_Masalah_1", "Foto1"], "") : "");
+          const f2 = aspSelectedPhotos[1] ? aspSelectedPhotos[1].dataUrl : (existing ? pickField(existing, ["Foto_Masalah_2", "Foto2"], "") : "");
+          const f3 = aspSelectedPhotos[2] ? aspSelectedPhotos[2].dataUrl : (existing ? pickField(existing, ["Foto_Masalah_3", "Foto3"], "") : "");
+          const f4 = aspSelectedPhotos[3] ? aspSelectedPhotos[3].dataUrl : (existing ? pickField(existing, ["Foto_Masalah_4", "Foto4"], "") : "");
+          const f5 = aspSelectedPhotos[4] ? aspSelectedPhotos[4].dataUrl : (existing ? pickField(existing, ["Foto_Masalah_5", "Foto5"], "") : "");
+
+          const row = {
+            ID: editId || ("ASP-" + Date.now()),
+            Tanggal: existing ? pickField(existing, ["Tanggal"], new Date().toLocaleDateString("id-ID")) : new Date().toLocaleDateString("id-ID"),
+            Nama: document.getElementById("aspNama").value.trim(),
+            Kategori: document.getElementById("aspKategori").value,
+            Pesan: document.getElementById("aspPesan").value.trim(),
+            Foto_Masalah_1: f1,
+            Foto_Masalah_2: f2,
+            Foto_Masalah_3: f3,
+            Foto_Masalah_4: f4,
+            Foto_Masalah_5: f5,
+            Status: existing ? pickField(existing, ["Status"], "Menunggu") : "Menunggu",
+            Tanggapan_pengurus: existing ? pickField(existing, ["Tanggapan_pengurus", "Tanggapan"], "") : ""
+          };
+
+          if (editId) {
+            appData.Aspirasi = (appData.Aspirasi || []).map((a) => String(pickField(a, ["ID"], "")) === editId ? Object.assign({}, a, row) : a);
+            await postToGas({ sheet: "Aspirasi", action: "edit", id: editId, row: row });
+          } else {
+            appData.Aspirasi.push(row);
+            await postToGas({ sheet: "Aspirasi", action: "tambah_aspirasi", row: row });
+          }
+
+          saveCache();
+          renderAspirasi();
+          resetAspirasiForm();
+          const n = document.getElementById("aspNotice");
+          n.classList.add("show");
+          setTimeout(() => n.classList.remove("show"), 3500);
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "+ Kirim";
         }
-
-        saveCache();
-        renderAspirasi();
-        resetAspirasiForm();
-        const n = document.getElementById("aspNotice");
-        n.classList.add("show");
-        setTimeout(() => n.classList.remove("show"), 3000);
       });
 
       document.getElementById("kasForm").addEventListener("submit", async function (e) {
