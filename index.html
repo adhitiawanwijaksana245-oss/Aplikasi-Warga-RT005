@@ -38,58 +38,79 @@
       height: 100%;
       object-fit: cover;
     }
+    .img-contain-full {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50">
 
-  <!-- SPLASH SCREEN 4 DETIK -->
+  <!-- SPLASH SCREEN 3 DETIK -->
   <div id="splashScreen" class="splash-fade fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-blue-900 via-blue-800 to-sky-700 text-white px-6 text-center">
-    <div class="w-20 h-20 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center text-3xl font-bold shadow-lg mb-4 border border-white/25">
-      RT 05
+    <div class="w-24 h-24 rounded-2xl bg-white p-2 flex items-center justify-center shadow-lg mb-4 border border-white/40 overflow-hidden">
+      <img src="./icon.png" onerror="this.onerror=null;this.src='./icon.jpg';" alt="Logo Paguyuban" class="img-contain-full" />
     </div>
     <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Paguyuban Warga RT 005 / RW 011</h1>
     <p class="text-sky-100 mt-1 text-sm sm:text-base">Kelurahan Mulyaharja • Transparansi Kas, Inventaris &amp; Dokumentasi Warga</p>
     <div class="mt-6 w-56 h-1.5 bg-white/20 rounded-full overflow-hidden">
-      <div id="splashBar" class="h-full bg-amber-300 w-0 transition-all duration-[3800ms] ease-linear"></div>
+      <div id="splashBar" class="h-full bg-amber-300 w-0 transition-all duration-[2800ms] ease-linear"></div>
     </div>
     <p class="text-xs text-sky-200 mt-3">Menghubungkan ke database warga...</p>
   </div>
 
   <!-- TOP HEADER -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-xl bg-blue-700 text-white font-bold flex items-center justify-center text-sm shrink-0 shadow">
-          RT 05
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- POJOK KIRI ATAS: ICON FULL & JELAS -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white border border-slate-200 p-1 flex items-center justify-center shrink-0 shadow-sm overflow-hidden">
+          <img id="appLogoImg" src="./icon.png" onerror="this.onerror=null;this.src='./icon.jpg';" alt="Icon Paguyuban" class="img-contain-full" />
         </div>
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="font-bold text-slate-900 text-base sm:text-lg">Paguyuban Warga</span>
-            <span id="roleBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">
-              Mode: Warga
-            </span>
-          </div>
+        <div class="min-w-0">
+          <span class="font-bold text-slate-900 text-base sm:text-xl block truncate">Paguyuban Warga</span>
           <div class="flex items-center gap-2 text-xs text-slate-500 mt-0.5">
-            <span id="syncDot" class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span id="syncStatusText">Sinkronisasi otomatis aktif</span>
+            <span id="syncDot" class="inline-block w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+            <span id="syncStatusText" class="truncate">Sinkronisasi real-time aktif</span>
           </div>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 flex-wrap">
-        <button onclick="manualSync()" title="Sinkronkan sekarang" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition">
-          <i id="syncIcon" class="fa-solid fa-rotate"></i>
-          <span class="hidden sm:inline">Sinkron</span>
-        </button>
+      <!-- POJOK KANAN ATAS: ICON TITIK 3 (HANYA KETUA RT) + TOMBOL MODE (BIRU MUDA, TULISAN MERAH BESAR) -->
+      <div class="flex items-center gap-2 shrink-0 relative">
+        <!-- Menu Titik 3 (Hanya muncul saat Mode Ketua RT) -->
+        <div id="rtMenuWrapper" class="hidden relative">
+          <button id="rtThreeDotsBtn" onclick="toggleRtDropdown(event)" title="Pengaturan Ketua RT"
+            class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 flex items-center justify-center text-lg shadow-sm transition">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+          </button>
 
-        <button onclick="openSettingsModal()" title="Pengaturan URL Apps Script & Auto-Sync" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition">
-          <i class="fa-solid fa-sliders"></i>
-          <span class="hidden md:inline">URL Script</span>
-        </button>
+          <!-- Dropdown Pengaturan Ketua RT -->
+          <div id="rtDropdownMenu" class="hidden absolute right-0 mt-2 w-64 bg-white rounded-2xl shadow-xl border border-slate-200 py-2 z-50">
+            <div class="px-4 py-2 border-b border-slate-100">
+              <div class="text-xs font-bold text-slate-400 uppercase">Pengaturan Ketua RT</div>
+            </div>
+            <button onclick="manualSync(); closeRtDropdown();" class="w-full text-left px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2.5">
+              <i id="syncIcon" class="fa-solid fa-rotate text-blue-600 w-4"></i>
+              <span>Sinkronkan Spreadsheet</span>
+            </button>
+            <button onclick="openPengurusAccountModal(); closeRtDropdown();" class="w-full text-left px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2.5">
+              <i class="fa-solid fa-user-lock text-emerald-600 w-4"></i>
+              <span>Kelola Akun Pengurus</span>
+            </button>
+            <button onclick="openSettingsModal(); closeRtDropdown();" class="w-full text-left px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 flex items-center gap-2.5">
+              <i class="fa-solid fa-sliders text-amber-600 w-4"></i>
+              <span>Pengaturan URL &amp; Sync</span>
+            </button>
+          </div>
+        </div>
 
-        <button id="authBtn" onclick="handleAuthButton()" class="px-3.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
-          <i class="fa-solid fa-user-shield"></i>
-          <span id="authBtnText">Login Admin</span>
+        <!-- Kotak Mode (Background Biru Muda, Tulisan Merah Besar & Jelas) -->
+        <button id="roleModeBtn" onclick="handleRoleClick()"
+          class="px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-sky-100 hover:bg-sky-200 border-2 border-sky-300 text-red-600 text-sm sm:text-base font-extrabold tracking-wide shadow-sm transition flex items-center gap-2 cursor-pointer">
+          <i id="roleModeIcon" class="fa-solid fa-user text-red-600"></i>
+          <span id="roleModeText">Mode: Warga</span>
         </button>
       </div>
     </div>
@@ -139,12 +160,14 @@
     <!-- TAB 1: BERANDA -->
     <section id="tab-beranda" class="tab-panel space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- KOTAK BACKGROUND DIGANTI DENGAN FILE background -->
         <div class="lg:col-span-7 relative rounded-2xl overflow-hidden shadow-md bg-slate-900 min-h-[270px] sm:min-h-[340px]">
           <img id="heroBannerImg"
-            src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80"
+            src="./background.jpg"
+            onerror="this.onerror=null;this.src='./background.png';"
             alt="Paguyuban Warga RT 005 RW 011 Mulyaharja"
-            class="img-cover-safe opacity-75" />
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/45 to-transparent p-5 sm:p-7 flex flex-col justify-end text-white">
+            class="img-cover-safe opacity-85" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/40 to-transparent p-5 sm:p-7 flex flex-col justify-end text-white">
             <span class="inline-block w-fit px-3 py-1 rounded-full bg-blue-600/90 text-xs font-semibold mb-2">
               RT 005 / RW 011 MULYAHARJA
             </span>
@@ -166,7 +189,7 @@
 
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
             <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">TOTAL ITEM INVENTARIS</div>
-            <div id="homeTotalInventaris" class="text-2xl sm:text-3xl font-bold text-blue-700 mt-1">0 Item</div>
+            <div id="homeTotalInventaris" class="text-2xl sm:text-3xl font-bold text-blue-700 mt-1">0 Jenis</div>
             <div id="homeInventarisDetail" class="text-xs text-slate-500 mt-2">Aset &amp; perlengkapan warga RT 005</div>
           </div>
         </div>
@@ -176,7 +199,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
           <div class="flex items-center justify-between mb-4">
-            <h3 class="font-bold text-slate-800 text-base">Dokumentasi Terbaru (=IMAGE)</h3>
+            <h3 class="font-bold text-slate-800 text-base">Dokumentasi Terbaru</h3>
             <button onclick="switchTab('galeri')" class="text-xs text-blue-700 hover:underline font-semibold">Lihat Semua</button>
           </div>
           <div id="homeGaleriList" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -196,16 +219,21 @@
       </div>
     </section>
 
-    <!-- TAB 2: KAS RT & GRAFIK -->
+    <!-- TAB 2: KAS RT & GRAFIK REKAP BULANAN -->
     <section id="tab-kas" class="tab-panel hidden space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-xl font-bold text-slate-900">Kas RT &amp; Grafik Rekap Bulanan</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Tersinkronisasi otomatis dengan <code class="bg-slate-200 px-1.5 py-0.5 rounded">Kas_RT</code> &amp; <code class="bg-slate-200 px-1.5 py-0.5 rounded">Rekap_Bulanan</code></p>
+          <p class="text-xs sm:text-sm text-slate-500">Data langsung dari sheet <code class="bg-slate-200 px-1.5 py-0.5 rounded">Kas_RT</code> &amp; <code class="bg-slate-200 px-1.5 py-0.5 rounded">Rekap_Bulanan</code></p>
         </div>
-        <button onclick="openFormModal('kas')" class="admin-only hidden px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold shadow-sm">
-          <i class="fa-solid fa-plus mr-1"></i> Tambah Transaksi Kas
-        </button>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="openFormModal('rekap')" class="rt-only hidden px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold shadow-sm">
+            <i class="fa-solid fa-chart-line mr-1"></i> Tambah Rekap Bulanan
+          </button>
+          <button onclick="openFormModal('kas')" class="rt-only hidden px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold shadow-sm">
+            <i class="fa-solid fa-plus mr-1"></i> Tambah Transaksi Kas
+          </button>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -223,27 +251,53 @@
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-        <h3 class="font-semibold text-slate-800 mb-3">Grafik Pemasukan vs Pengeluaran</h3>
-        <div class="h-64 sm:h-72">
+      <!-- GRAFIK REKAP BULANAN -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-semibold text-slate-800">Grafik Rekap Bulanan (Total Masuk, Total Keluar &amp; Saldo Akhir)</h3>
+          <span class="text-xs text-slate-400">Sumber: Sheet Rekap_Bulanan</span>
+        </div>
+        <div class="h-72 sm:h-80">
           <canvas id="kasChartCanvas"></canvas>
+        </div>
+
+        <!-- Tabel Ringkasan Rekap Bulanan -->
+        <div class="overflow-x-auto pt-2 border-t border-slate-100">
+          <table class="w-full text-xs sm:text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase">
+              <tr>
+                <th class="px-3 py-2">Periode</th>
+                <th class="px-3 py-2">Bulan</th>
+                <th class="px-3 py-2 text-right">Total Masuk</th>
+                <th class="px-3 py-2 text-right">Total Keluar</th>
+                <th class="px-3 py-2 text-right">Selisih Bulan Ini</th>
+                <th class="px-3 py-2 text-right">Saldo Akhir</th>
+                <th class="px-3 py-2 text-center rt-only hidden">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="rekapTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
         </div>
       </div>
 
+      <!-- TABEL DETAIL KAS_RT -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 font-semibold text-sm text-slate-800">
+          Rincian Transaksi Kas_RT
+        </div>
         <div class="overflow-x-auto">
           <table class="w-full text-sm text-left">
             <thead class="bg-slate-100 text-slate-700 text-xs uppercase">
               <tr>
                 <th class="px-4 py-3">Tanggal</th>
-                <th class="px-4 py-3">Periode</th>
+                <th class="px-4 py-3">Periode-Bulan</th>
                 <th class="px-4 py-3">Kategori</th>
                 <th class="px-4 py-3">Keterangan</th>
                 <th class="px-4 py-3 text-right">Masuk</th>
                 <th class="px-4 py-3 text-right">Keluar</th>
                 <th class="px-4 py-3 text-right">Saldo</th>
-                <th class="px-4 py-3 text-center">Bukti</th>
-                <th class="px-4 py-3 text-center admin-only hidden">Aksi</th>
+                <th class="px-4 py-3 text-center">Bukti Foto</th>
+                <th class="px-4 py-3 text-center rt-only hidden">Aksi</th>
               </tr>
             </thead>
             <tbody id="kasTableBody" class="divide-y divide-slate-100"></tbody>
@@ -257,9 +311,9 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-xl font-bold text-slate-900">Inventaris &amp; Aset Warga</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Tersinkronisasi dengan sheet <code class="bg-slate-200 px-1.5 py-0.5 rounded">Inventaris</code> (No, Keterangan, Jumlah)</p>
+          <p class="text-xs sm:text-sm text-slate-500">Data dari sheet <code class="bg-slate-200 px-1.5 py-0.5 rounded">Inventaris</code> (No, Keterangan, Jumlah)</p>
         </div>
-        <button onclick="openFormModal('inventaris')" class="admin-only hidden px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold shadow-sm">
+        <button onclick="openFormModal('inventaris')" class="rt-only hidden px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold shadow-sm">
           <i class="fa-solid fa-plus mr-1"></i> Tambah Inventaris
         </button>
       </div>
@@ -273,7 +327,7 @@
           <h2 class="text-xl font-bold text-slate-900">Susunan Pengurus RT 005 / RW 011</h2>
           <p class="text-xs sm:text-sm text-slate-500">Data pengurus, masa bakti, dan kontak layanan warga</p>
         </div>
-        <button onclick="openFormModal('pengurus')" class="admin-only hidden px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold shadow-sm">
+        <button onclick="openFormModal('pengurus')" class="rt-only hidden px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold shadow-sm">
           <i class="fa-solid fa-plus mr-1"></i> Tambah Pengurus
         </button>
       </div>
@@ -285,9 +339,9 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-xl font-bold text-slate-900">Undangan &amp; Kegiatan Warga</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Informasi rapat, kerja bakti, ronda, dan acara paguyuban</p>
+          <p class="text-xs sm:text-sm text-slate-500">Informasi rapat, kerja bakti, pengingat acara, dan dokumentasi undangan</p>
         </div>
-        <button onclick="openFormModal('undangan')" class="admin-only hidden px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold shadow-sm">
+        <button onclick="openFormModal('undangan')" class="rt-only hidden px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold shadow-sm">
           <i class="fa-solid fa-plus mr-1"></i> Buat Undangan
         </button>
       </div>
@@ -298,11 +352,11 @@
     <section id="tab-aspirasi" class="tab-panel hidden space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-xl font-bold text-slate-900">Usulan, Masukan &amp; Aspirasi Warga</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Sampaikan saran, foto masalah, dan pantau tanggapan pengurus</p>
+          <h2 class="text-xl font-bold text-slate-900">Usulan, Saran, Kritik &amp; Aspirasi Warga</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Warga dapat mengirim masukan beserta maksimal 5 foto dari galeri HP</p>
         </div>
         <button onclick="openFormModal('aspirasi')" class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold shadow-sm">
-          <i class="fa-solid fa-paper-plane mr-1"></i> Kirim Aspirasi
+          <i class="fa-solid fa-paper-plane mr-1"></i> Kirim Aspirasi / Masukan
         </button>
       </div>
       <div id="aspirasiList" class="space-y-4"></div>
@@ -312,11 +366,12 @@
     <section id="tab-galeri" class="tab-panel hidden space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-xl font-bold text-slate-900">Galeri Dokumentasi Warga</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Foto tersimpan di Google Drive &amp; direferensikan lewat rumus <code class="bg-slate-200 px-1.5 py-0.5 rounded">=IMAGE(...)</code></p>
+          <h2 class="text-xl font-bold text-slate-900">Galeri Dokumentasi Kegiatan</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Upload hingga 10 foto per kegiatan (tersimpan rapi per baris kegiatan di sheet <code class="bg-slate-200 px-1.5 py-0.5 rounded">Galeri</code>)</p>
         </div>
-        <button onclick="openFormModal('galeri')" class="admin-only hidden px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold shadow-sm">
-          <i class="fa-solid fa-camera mr-1"></i> Upload Foto
+        <!-- Muncul untuk Pengurus & Ketua RT -->
+        <button onclick="openFormModal('galeri')" class="staff-only hidden px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold shadow-sm">
+          <i class="fa-solid fa-camera mr-1"></i> Upload Foto Kegiatan (Maks 10)
         </button>
       </div>
       <div id="galeriGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
@@ -329,20 +384,21 @@
     Paguyuban Warga RT 005 / RW 011 Mulyaharja • Real-Time Spreadsheet &amp; Google Drive Sync
   </footer>
 
-  <!-- MODAL LOGIN ADMIN -->
+  <!-- MODAL LOGIN MODE PENGURUS / KETUA RT -->
   <div id="loginModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="font-bold text-slate-900 text-lg">Login Admin RT 005</h3>
+        <h3 class="font-bold text-slate-900 text-lg">Masuk Mode Pengurus / Ketua RT</h3>
         <button onclick="closeLoginModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <form onsubmit="submitAdminLogin(event)" class="space-y-4">
+      <form onsubmit="submitRoleLogin(event)" class="space-y-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Password Admin</label>
-          <input id="adminPasswordInput" type="password" required placeholder="Masukkan sandi admin..."
-            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Masukkan Password</label>
+          <input id="rolePasswordInput" type="password" required placeholder="Ketik password..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+          <p class="text-[11px] text-slate-400 mt-1">Masukkan sandi Ketua RT atau sandi khusus Pengurus.</p>
         </div>
-        <p id="loginErrorMsg" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 p-2.5 rounded-lg"></p>
+        <p id="loginErrorMsg" class="hidden text-sm font-bold text-rose-600 bg-rose-50 border border-rose-200 p-3 rounded-xl text-center"></p>
         <div class="flex justify-end gap-2">
           <button type="button" onclick="closeLoginModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700">Batal</button>
           <button type="submit" class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold">Masuk</button>
@@ -351,19 +407,69 @@
     </div>
   </div>
 
-  <!-- MODAL PENGATURAN URL APPS SCRIPT -->
+  <!-- MODAL KONFIRMASI KEMBALI KE MODE WARGA -->
+  <div id="logoutConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-slate-900 text-lg">Ganti Mode Aplikasi</h3>
+        <button onclick="closeLogoutConfirmModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p class="text-sm text-slate-600">
+        Anda saat ini berada di <strong id="currentRoleLabelModal" class="text-red-600">Mode Ketua RT</strong>. Apakah Anda ingin kembali ke <strong>Mode Warga</strong>?
+      </p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeLogoutConfirmModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700">Tetap di Mode Ini</button>
+        <button type="button" onclick="switchToWargaMode()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold">Kembali ke Mode Warga</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL MANAJEMEN AKUN & PASSWORD PENGURUS (KHUSUS KETUA RT) -->
+  <div id="pengurusAccountModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 my-8 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-slate-900 text-lg">Kelola Username &amp; Password Pengurus</h3>
+        <button onclick="closePengurusAccountModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p class="text-xs text-slate-500">Setiap pengurus memiliki password berbeda. Saat pengurus login menggunakan passwordnya, status di pojok kanan atas otomatis menampilkan username pengurus tersebut.</p>
+
+      <form onsubmit="savePengurusAccount(event)" class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+        <input type="hidden" id="editAccountId" value="" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Username / Nama Tampil</label>
+            <input id="accUsernameInput" type="text" required placeholder="Contoh: Pak Budi (Sekretaris)"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Password Khusus Pengurus</label>
+            <input id="accPasswordInput" type="text" required placeholder="Contoh: budi123"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" id="cancelEditAccBtn" onclick="resetPengurusAccountForm()" class="hidden px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-600">Batal Edit</button>
+          <button type="submit" id="saveAccBtn" class="px-4 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold">Simpan Akun Pengurus</button>
+        </div>
+      </form>
+
+      <div class="space-y-2 max-h-60 overflow-y-auto" id="pengurusAccountList"></div>
+    </div>
+  </div>
+
+  <!-- MODAL PENGATURAN URL APPS SCRIPT & SYNC -->
   <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="font-bold text-slate-900 text-lg">Pengaturan Koneksi Apps Script</h3>
+        <h3 class="font-bold text-slate-900 text-lg">Pengaturan Koneksi Database Spreadsheet</h3>
         <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form onsubmit="saveScriptUrlSettings(event)" class="space-y-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Web App URL (/exec)</label>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Web App URL Google Apps Script (/exec)</label>
           <input id="scriptUrlInput" type="url" required placeholder="https://script.google.com/macros/s/.../exec"
             class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-xs sm:text-sm" />
-          <p class="text-[11px] text-slate-500 mt-1">Pastikan deployment di Apps Script memiliki akses <strong>Anyone</strong> dan berakhiran <code>/exec</code>.</p>
+          <p class="text-[11px] text-slate-500 mt-1">Database: <strong>Aplikasi Warga</strong> (<code>paguyubanggbatas@gmail.com</code>). Pastikan akses Web App diset ke <strong>Anyone</strong>.</p>
         </div>
         <div class="flex items-center justify-between pt-2">
           <button type="button" onclick="resetScriptUrl()" class="text-xs text-slate-500 hover:text-slate-800 underline">Reset ke Default</button>
@@ -376,7 +482,7 @@
     </div>
   </div>
 
-  <!-- MODAL FORM TAMBAH / EDIT DATA -->
+  <!-- MODAL FORM TAMBAH / EDIT / TANGGAPAN DATA -->
   <div id="formModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 my-8">
       <div class="flex items-center justify-between mb-4">
@@ -385,16 +491,18 @@
       </div>
       <form id="dynamicForm" onsubmit="submitDynamicForm(event)" class="space-y-3.5">
         <div id="dynamicFields" class="space-y-3"></div>
+
+        <!-- MULTI-PHOTO UPLOADER (1, 5, ATAU 10 FOTO SESUAI KATEGORI) -->
         <div id="photoInputWrapper" class="space-y-2 pt-1">
-          <label class="block text-xs font-semibold text-slate-600">Foto (Otomatis ke Drive &amp; Rumus =IMAGE)</label>
-          <input id="photoFileInput" type="file" accept="image/*" onchange="handlePhotoFileChange(event)"
-            class="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" />
-          <input id="photoUrlInput" type="text" placeholder="Atau tempel URL foto / rumus =IMAGE(...)"
-            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-          <div id="photoPreviewBox" class="hidden w-full h-36 rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
-            <img id="photoPreviewImg" src="" alt="Preview" class="img-cover-safe" />
+          <div class="flex items-center justify-between">
+            <label id="photoInputLabel" class="block text-xs font-semibold text-slate-600">Pilih Foto dari Galeri HP</label>
+            <span id="photoLimitBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">Maks 1 foto</span>
           </div>
+          <input id="photoFileInput" type="file" accept="image/*" multiple onchange="handleMultiPhotoFileChange(event)"
+            class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" />
+          <div id="multiPhotoPreviewGrid" class="grid grid-cols-3 sm:grid-cols-5 gap-2 pt-1"></div>
         </div>
+
         <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
           <button type="button" onclick="closeFormModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700">Batal</button>
           <button id="submitFormBtn" type="submit" class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold">Simpan ke Spreadsheet</button>
@@ -405,26 +513,35 @@
 
   <script>
     // =========================================================================
-    // KONFIGURASI UTAMA
-    // Ganti DEFAULT_SCRIPT_URL dengan URL Web App (/exec) terbaru Anda
+    // KONFIGURASI UTAMA DATABASE & HAK AKSES
     // =========================================================================
     const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx_GANTI_DENGAN_URL_EXEC_ANDA/exec";
-    const ADMIN_PASSWORDS = ["adminrt005", "paguyuban005", "adithiawan"];
+    const KETUA_RT_PASSWORD = "080309";
     const STORAGE_KEYS = {
-      SCRIPT_URL: "rt005_apps_script_url_v1",
-      CACHE_DATA: "rt005_cache_data_v1",
-      IS_ADMIN: "rt005_is_admin_v1"
+      SCRIPT_URL: "rt005_apps_script_url_v2",
+      CACHE_DATA: "rt005_cache_data_v2",
+      ROLE_SESSION: "rt005_role_session_v2",
+      LOCAL_PENGURUS_ACCOUNTS: "rt005_pengurus_accounts_v2"
     };
-    const AUTO_SYNC_INTERVAL_MS = 30000;
+    const AUTO_SYNC_INTERVAL_MS = 15000; // Sinkronisasi cepat setiap 15 detik
+
+    let savedSession = { role: "warga", username: "" };
+    try {
+      const rawSess = localStorage.getItem(STORAGE_KEYS.ROLE_SESSION);
+      if (rawSess) savedSession = JSON.parse(rawSess);
+    } catch (e) {}
 
     let appState = {
-      isAdmin: localStorage.getItem(STORAGE_KEYS.IS_ADMIN) === "true",
+      role: savedSession.role || "warga", // 'warga' | 'pengurus' | 'ketua_rt'
+      username: savedSession.username || "",
       activeTab: "beranda",
       isSyncing: false,
       currentFormCategory: null,
-      currentPhotoBase64: "",
-      currentPhotoMime: "image/jpeg",
+      editingItem: null,
+      maxPhotosAllowed: 1,
+      selectedPhotos: [], // [{ base64, mimeType, previewUrl }]
       kasChart: null,
+      pengurusAccounts: JSON.parse(localStorage.getItem(STORAGE_KEYS.LOCAL_PENGURUS_ACCOUNTS) || "[]"),
       data: {
         kas: [],
         rekapBulanan: [],
@@ -443,13 +560,25 @@
       }
     };
 
+    function isKetuaRT() {
+      return appState.role === "ketua_rt";
+    }
+
+    function isPengurus() {
+      return appState.role === "pengurus";
+    }
+
+    function isStaffOrRT() {
+      return appState.role === "ketua_rt" || appState.role === "pengurus";
+    }
+
     function getScriptUrl() {
       const saved = (localStorage.getItem(STORAGE_KEYS.SCRIPT_URL) || "").trim();
       return saved || DEFAULT_SCRIPT_URL;
     }
 
     // =========================================================================
-    // SPLASH SCREEN 4 DETIK & INISIALISASI
+    // SPLASH SCREEN & REAL-TIME SYNC LOOP
     // =========================================================================
     document.addEventListener("DOMContentLoaded", function () {
       const splashBar = document.getElementById("splashBar");
@@ -460,27 +589,34 @@
       setTimeout(() => {
         const splash = document.getElementById("splashScreen");
         if (splash) splash.classList.add("splash-hidden");
-      }, 4000);
+      }, 3000);
 
-      updateAdminUI();
+      updateRoleUI();
       loadFromCache();
       renderAll();
       syncFromSpreadsheet(true);
 
       setInterval(() => {
-        if (document.visibilityState === "visible" && navigator.onLine) {
+        if (document.visibilityState === "visible" && navigator.onLine && !appState.isSyncing) {
           syncFromSpreadsheet(true);
         }
       }, AUTO_SYNC_INTERVAL_MS);
 
       window.addEventListener("online", () => {
-        showAlert("info", "Koneksi internet kembali aktif. Melakukan sinkronisasi otomatis...");
+        showAlert("info", "Koneksi internet kembali aktif. Menyinkronkan data...");
         syncFromSpreadsheet(true);
       });
 
       document.addEventListener("visibilitychange", () => {
         if (document.visibilityState === "visible" && navigator.onLine) {
           syncFromSpreadsheet(true);
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        const wrapper = document.getElementById("rtMenuWrapper");
+        if (wrapper && !wrapper.contains(e.target)) {
+          closeRtDropdown();
         }
       });
     });
@@ -493,6 +629,9 @@
         if (parsed && parsed.data) {
           appState.data = Object.assign(appState.data, parsed.data);
           if (parsed.summary) appState.summary = Object.assign(appState.summary, parsed.summary);
+          if (Array.isArray(parsed.pengurusAccounts) && parsed.pengurusAccounts.length > 0) {
+            appState.pengurusAccounts = parsed.pengurusAccounts;
+          }
         }
       } catch (e) {}
     }
@@ -502,6 +641,7 @@
         localStorage.setItem(STORAGE_KEYS.CACHE_DATA, JSON.stringify({
           data: appState.data,
           summary: appState.summary,
+          pengurusAccounts: appState.pengurusAccounts,
           savedAt: new Date().toISOString()
         }));
       } catch (e) {}
@@ -519,14 +659,14 @@
       if (!url || url.includes("GANTI_DENGAN_URL_EXEC_ANDA")) {
         setSyncStatus("error", "URL Apps Script belum diatur");
         if (!silent) {
-          showAlert("error", "URL Web App Google Apps Script belum diisi. Klik tombol <b>URL Script</b> untuk memasukkan link <code>/exec</code> terbaru.");
+          showAlert("error", "URL Web App Google Apps Script belum diisi. Masuk Mode Ketua RT (sandi 080309) lalu klik titik 3 untuk mengatur URL.");
         }
         return;
       }
 
       if (appState.isSyncing) return;
       appState.isSyncing = true;
-      setSyncStatus("syncing", "Menyinkronkan data...");
+      setSyncStatus("syncing", "Menyinkronkan...");
 
       const icon = document.getElementById("syncIcon");
       if (icon) icon.classList.add("fa-spin");
@@ -539,11 +679,7 @@
           mode: "cors",
           redirect: "follow"
         });
-
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status} saat menghubungi Apps Script`);
-        }
-
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const result = await response.json();
         if (!result || result.ok === false) {
           throw new Error((result && result.error) || "Respons Apps Script tidak valid");
@@ -563,10 +699,7 @@
         console.error("Sync error:", err);
         setSyncStatus("error", "Gagal sinkronisasi");
         if (!silent) {
-          showAlert(
-            "error",
-            `<strong>GAGAL SINGKRON / FAILED TO FETCH:</strong> ${escapeHtml(err.message || "Periksa koneksi, URL /exec, dan akses Web App = Anyone.")}`
-          );
+          showAlert("error", `Gagal sinkronisasi: ${escapeHtml(err.message || "Periksa koneksi & URL /exec")}`);
         }
       } finally {
         appState.isSyncing = false;
@@ -584,19 +717,14 @@
         method: "POST",
         mode: "cors",
         redirect: "follow",
-        headers: {
-          "Content-Type": "text/plain;charset=utf-8"
-        },
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
 
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const result = await response.json();
       if (!result || result.ok === false) {
-        throw new Error((result && result.error) || "Gagal menyimpan data ke Spreadsheet");
+        throw new Error((result && result.error) || "Gagal menyimpan ke Spreadsheet");
       }
 
       applyRemotePayload(result);
@@ -615,6 +743,11 @@
         appState.data.undangan = Array.isArray(d.undangan) ? d.undangan : appState.data.undangan;
         appState.data.aspirasi = Array.isArray(d.aspirasi) ? d.aspirasi : appState.data.aspirasi;
         appState.data.galeri = Array.isArray(d.galeri) ? d.galeri : appState.data.galeri;
+
+        if (Array.isArray(d.akunPengurus)) {
+          appState.pengurusAccounts = d.akunPengurus;
+          localStorage.setItem(STORAGE_KEYS.LOCAL_PENGURUS_ACCOUNTS, JSON.stringify(d.akunPengurus));
+        }
       }
 
       if (result.summary) {
@@ -633,8 +766,8 @@
 
       if (rekapRows.length > 0) {
         rekapRows.forEach((r) => {
-          masuk += parseNumber(r.Total_Masuk || r.totalMasuk || 0);
-          keluar += parseNumber(r.Total_Keluar || r.totalKeluar || 0);
+          masuk += parseNumber(r.Total_Masuk || 0);
+          keluar += parseNumber(r.Total_Keluar || 0);
         });
         const last = rekapRows[rekapRows.length - 1];
         saldo = (last && last.Saldo_Akhir !== "" && last.Saldo_Akhir !== undefined)
@@ -642,8 +775,8 @@
           : (masuk - keluar);
       } else {
         kasRows.forEach((r) => {
-          masuk += parseNumber(r.Masuk || r.masuk || 0);
-          keluar += parseNumber(r.Keluar || r.keluar || 0);
+          masuk += parseNumber(r.Masuk || 0);
+          keluar += parseNumber(r.Keluar || 0);
         });
         const lastKas = kasRows.length > 0 ? kasRows[kasRows.length - 1] : null;
         saldo = (lastKas && lastKas.Saldo !== "" && lastKas.Saldo !== undefined)
@@ -652,7 +785,7 @@
       }
 
       const invRows = appState.data.inventaris || [];
-      const totalUnit = invRows.reduce((sum, item) => sum + parseNumber(item.Jumlah || item.jumlah || 0), 0);
+      const totalUnit = invRows.reduce((sum, item) => sum + parseNumber(item.Jumlah || 0), 0);
 
       appState.summary.totalMasuk = masuk;
       appState.summary.totalKeluar = keluar;
@@ -662,42 +795,252 @@
     }
 
     // =========================================================================
-    // HELPER FOTO & RUMUS =IMAGE(...) DI SEMUA SHEET
+    // MANAJEMEN MODE (WARGA -> PASSWORD -> KETUA RT / PENGURUS)
+    // =========================================================================
+    function handleRoleClick() {
+      if (appState.role === "warga") {
+        document.getElementById("loginErrorMsg").classList.add("hidden");
+        document.getElementById("rolePasswordInput").value = "";
+        document.getElementById("loginModal").classList.remove("hidden");
+        setTimeout(() => document.getElementById("rolePasswordInput").focus(), 100);
+      } else {
+        const label = isKetuaRT() ? "Mode Ketua RT" : `Mode Pengurus (${appState.username})`;
+        document.getElementById("currentRoleLabelModal").textContent = label;
+        document.getElementById("logoutConfirmModal").classList.remove("hidden");
+      }
+    }
+
+    function closeLoginModal() {
+      document.getElementById("loginModal").classList.add("hidden");
+    }
+
+    function closeLogoutConfirmModal() {
+      document.getElementById("logoutConfirmModal").classList.add("hidden");
+    }
+
+    function submitRoleLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById("rolePasswordInput").value.trim();
+      const errEl = document.getElementById("loginErrorMsg");
+
+      // 1. Cek sandi Ketua RT (080309)
+      if (pass === KETUA_RT_PASSWORD) {
+        appState.role = "ketua_rt";
+        appState.username = "Ketua RT";
+        saveRoleSession();
+        closeLoginModal();
+        updateRoleUI();
+        renderAll();
+        showAlert("success", "Berhasil masuk sebagai Ketua RT (Akses Penuh).");
+        return;
+      }
+
+      // 2. Cek password khusus masing-masing Pengurus
+      const matchedPengurus = (appState.pengurusAccounts || []).find(
+        (acc) => String(acc.Password || acc.password || "").trim() === pass && pass !== ""
+      );
+
+      if (matchedPengurus) {
+        const uname = matchedPengurus.Username || matchedPengurus.username || "Pengurus";
+        appState.role = "pengurus";
+        appState.username = uname;
+        saveRoleSession();
+        closeLoginModal();
+        updateRoleUI();
+        renderAll();
+        showAlert("success", `Selamat datang, ${escapeHtml(uname)}! Mode Pengurus aktif.`);
+        return;
+      }
+
+      // 3. Password salah
+      errEl.textContent = "Wah Salah Brooo…..";
+      errEl.classList.remove("hidden");
+    }
+
+    function switchToWargaMode() {
+      appState.role = "warga";
+      appState.username = "";
+      saveRoleSession();
+      closeLogoutConfirmModal();
+      closeRtDropdown();
+      updateRoleUI();
+      renderAll();
+      showAlert("info", "Anda kembali ke Mode Warga.");
+    }
+
+    function saveRoleSession() {
+      localStorage.setItem(STORAGE_KEYS.ROLE_SESSION, JSON.stringify({
+        role: appState.role,
+        username: appState.username
+      }));
+    }
+
+    function updateRoleUI() {
+      const roleText = document.getElementById("roleModeText");
+      const roleIcon = document.getElementById("roleModeIcon");
+      const rtMenuWrapper = document.getElementById("rtMenuWrapper");
+
+      if (isKetuaRT()) {
+        roleText.textContent = "Ketua RT";
+        roleIcon.className = "fa-solid fa-crown text-red-600";
+        rtMenuWrapper.classList.remove("hidden");
+      } else if (isPengurus()) {
+        roleText.textContent = appState.username || "Pengurus";
+        roleIcon.className = "fa-solid fa-user-tie text-red-600";
+        rtMenuWrapper.classList.add("hidden");
+      } else {
+        roleText.textContent = "Mode: Warga";
+        roleIcon.className = "fa-solid fa-user text-red-600";
+        rtMenuWrapper.classList.add("hidden");
+      }
+
+      document.querySelectorAll(".rt-only").forEach((el) => {
+        el.classList.toggle("hidden", !isKetuaRT());
+      });
+
+      document.querySelectorAll(".staff-only").forEach((el) => {
+        el.classList.toggle("hidden", !isStaffOrRT());
+      });
+    }
+
+    function toggleRtDropdown(e) {
+      e.stopPropagation();
+      document.getElementById("rtDropdownMenu").classList.toggle("hidden");
+    }
+
+    function closeRtDropdown() {
+      const menu = document.getElementById("rtDropdownMenu");
+      if (menu) menu.classList.add("hidden");
+    }
+
+    // =========================================================================
+    // MANAJEMEN AKUN PENGURUS (KHUSUS KETUA RT)
+    // =========================================================================
+    function openPengurusAccountModal() {
+      resetPengurusAccountForm();
+      renderPengurusAccountList();
+      document.getElementById("pengurusAccountModal").classList.remove("hidden");
+    }
+
+    function closePengurusAccountModal() {
+      document.getElementById("pengurusAccountModal").classList.add("hidden");
+    }
+
+    function resetPengurusAccountForm() {
+      document.getElementById("editAccountId").value = "";
+      document.getElementById("accUsernameInput").value = "";
+      document.getElementById("accPasswordInput").value = "";
+      document.getElementById("cancelEditAccBtn").classList.add("hidden");
+      document.getElementById("saveAccBtn").textContent = "Simpan Akun Pengurus";
+    }
+
+    function editPengurusAccount(id) {
+      const acc = (appState.pengurusAccounts || []).find((a) => String(a.ID || a.id) === String(id));
+      if (!acc) return;
+      document.getElementById("editAccountId").value = acc.ID || acc.id;
+      document.getElementById("accUsernameInput").value = acc.Username || acc.username || "";
+      document.getElementById("accPasswordInput").value = acc.Password || acc.password || "";
+      document.getElementById("cancelEditAccBtn").classList.remove("hidden");
+      document.getElementById("saveAccBtn").textContent = "Update Akun";
+    }
+
+    async function savePengurusAccount(e) {
+      e.preventDefault();
+      if (!isKetuaRT()) return;
+      const editId = document.getElementById("editAccountId").value.trim();
+      const username = document.getElementById("accUsernameInput").value.trim();
+      const password = document.getElementById("accPasswordInput").value.trim();
+
+      if (password === KETUA_RT_PASSWORD) {
+        alert("Password pengurus tidak boleh sama dengan password Ketua RT.");
+        return;
+      }
+
+      const id = editId || ("ACC-" + Date.now());
+      const updatedList = [...(appState.pengurusAccounts || [])];
+      const idx = updatedList.findIndex((a) => String(a.ID || a.id) === String(id));
+      const record = { ID: id, Username: username, Password: password };
+
+      if (idx >= 0) updatedList[idx] = record;
+      else updatedList.push(record);
+
+      appState.pengurusAccounts = updatedList;
+      localStorage.setItem(STORAGE_KEYS.LOCAL_PENGURUS_ACCOUNTS, JSON.stringify(updatedList));
+      resetPengurusAccountForm();
+      renderPengurusAccountList();
+
+      try {
+        await postToSpreadsheet({
+          action: editId ? "updateItem" : "saveItem",
+          sheet: "akunPengurus",
+          data: record
+        });
+        showAlert("success", "Akun pengurus berhasil disimpan & disinkronkan.");
+      } catch (err) {
+        showAlert("info", "Akun pengurus tersimpan di perangkat. Pastikan Apps Script sudah diperbarui agar tersinkron ke sheet.");
+      }
+    }
+
+    async function deletePengurusAccount(id) {
+      if (!isKetuaRT()) return;
+      if (!confirm("Hapus password pengurus ini?")) return;
+      appState.pengurusAccounts = (appState.pengurusAccounts || []).filter((a) => String(a.ID || a.id) !== String(id));
+      localStorage.setItem(STORAGE_KEYS.LOCAL_PENGURUS_ACCOUNTS, JSON.stringify(appState.pengurusAccounts));
+      renderPengurusAccountList();
+
+      try {
+        await postToSpreadsheet({
+          action: "deleteItem",
+          sheet: "akunPengurus",
+          id
+        });
+      } catch (e) {}
+    }
+
+    function renderPengurusAccountList() {
+      const container = document.getElementById("pengurusAccountList");
+      const list = appState.pengurusAccounts || [];
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Belum ada akun pengurus yang dibuat.</p>`;
+        return;
+      }
+      container.innerHTML = list.map((acc) => {
+        const id = acc.ID || acc.id;
+        const uname = acc.Username || acc.username;
+        const pass = acc.Password || acc.password;
+        return `
+          <div class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-white text-xs">
+            <div>
+              <div class="font-bold text-slate-800">${escapeHtml(uname)}</div>
+              <div class="text-slate-500">Password: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold text-blue-700">${escapeHtml(pass)}</code></div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="editPengurusAccount('${escapeAttr(id)}')" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100 font-semibold">Edit</button>
+              <button onclick="deletePengurusAccount('${escapeAttr(id)}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 font-semibold">Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // HELPER MULTI-FOTO & RUMUS =IMAGE(...)
     // =========================================================================
     function extractAllPhotoUrls(item) {
       if (!item || typeof item !== "object") return [];
       const urls = [];
 
-      if (Array.isArray(item.photoUrls)) {
-        item.photoUrls.forEach((u) => {
-          const norm = normalizeDriveUrl(u);
-          if (norm && !urls.includes(norm)) urls.push(norm);
-        });
-      }
-
       const explicitKeys = [
-        "imageUrl", "Foto", "bukti-foto", "buktiFoto",
+        "Foto", "bukti-foto", "buktiFoto",
         "Foto_1", "Foto_2", "Foto_3", "Foto_4", "Foto_5",
         "Foto_6", "Foto_7", "Foto_8", "Foto_9", "Foto_10",
         "Foto_Masalah_1", "Foto_Masalah_2", "Foto_Masalah_3", "Foto_Masalah_4", "Foto_Masalah_5",
-        "Foto_Pengerjaan_1", "Foto_Pengerjaan_2", "Foto_Pengerjaan_3", "Foto_Pengerjaan_4", "Foto_Pengerjaan_5",
-        "foto", "gambar", "image"
+        "Foto_Pengerjaan_1", "Foto_Pengerjaan_2", "Foto_Pengerjaan_3", "Foto_Pengerjaan_4", "Foto_Pengerjaan_5"
       ];
 
       explicitKeys.forEach((k) => {
-        const raw = item[k];
-        if (!raw) return;
-        const parsed = parsePhotoCandidate(raw);
+        const parsed = parsePhotoCandidate(item[k]);
         if (parsed && !urls.includes(parsed)) urls.push(parsed);
-      });
-
-      Object.values(item).forEach((val) => {
-        if (!val || typeof val === "object") return;
-        const s = String(val).trim();
-        if (/^=IMAGE\(/i.test(s) || /drive\.google\.com/i.test(s) || /^https?:\/\/.*\.(jpg|jpeg|png|webp|gif)/i.test(s)) {
-          const parsed = parsePhotoCandidate(s);
-          if (parsed && !urls.includes(parsed)) urls.push(parsed);
-        }
       });
 
       return urls;
@@ -712,7 +1055,6 @@
       if (formulaMatch && formulaMatch[1]) {
         return normalizeDriveUrl(formulaMatch[1]);
       }
-
       if (/^https?:\/\//i.test(str)) {
         return normalizeDriveUrl(str);
       }
@@ -739,33 +1081,69 @@
       return u;
     }
 
-    function buildImageFormulaPreview(url) {
-      const safe = normalizeDriveUrl(url).replace(/"/g, "%22");
-      return safe ? `=IMAGE("${safe}", 1)` : "";
-    }
+    function handleMultiPhotoFileChange(event) {
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
 
-    function handlePhotoFileChange(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const dataUrl = String(e.target.result || "");
-        appState.currentPhotoBase64 = dataUrl;
-        appState.currentPhotoMime = file.type || "image/jpeg";
-        showPhotoPreview(dataUrl);
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function showPhotoPreview(src) {
-      const box = document.getElementById("photoPreviewBox");
-      const img = document.getElementById("photoPreviewImg");
-      const resolved = parsePhotoCandidate(src) || src;
-      if (resolved && box && img) {
-        img.src = resolved;
-        box.classList.remove("hidden");
+      const maxAllowed = appState.maxPhotosAllowed || 1;
+      if (files.length > maxAllowed) {
+        alert(`Maksimal hanya ${maxAllowed} foto yang dapat dipilih sekaligus.`);
       }
+
+      const sliced = files.slice(0, maxAllowed);
+      appState.selectedPhotos = [];
+      const grid = document.getElementById("multiPhotoPreviewGrid");
+      grid.innerHTML = "";
+
+      sliced.forEach((file) => {
+        compressImageFile(file, 1024, 0.78).then((compressedDataUrl) => {
+          appState.selectedPhotos.push({
+            base64: compressedDataUrl,
+            mimeType: "image/jpeg"
+          });
+          renderSelectedPhotosPreview();
+        });
+      });
+    }
+
+    function renderSelectedPhotosPreview() {
+      const grid = document.getElementById("multiPhotoPreviewGrid");
+      grid.innerHTML = appState.selectedPhotos.map((p, idx) => `
+        <div class="relative aspect-square rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
+          <img src="${p.base64}" class="img-cover-safe" />
+          <span class="absolute top-1 left-1 bg-slate-900/70 text-white text-[10px] px-1.5 rounded">${idx + 1}</span>
+        </div>
+      `).join("");
+    }
+
+    function compressImageFile(file, maxDim = 1024, quality = 0.78) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = new Image();
+          img.onload = function () {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
     }
 
     // =========================================================================
@@ -783,16 +1161,10 @@
     }
 
     function renderBeranda() {
-      const saldo = Number(appState.summary.saldoKas || 0);
-      const masuk = Number(appState.summary.totalMasuk || 0);
-      const keluar = Number(appState.summary.totalKeluar || 0);
-      const invCount = Number(appState.summary.totalInventaris || 0);
-      const invUnit = Number(appState.summary.totalUnitInventaris || 0);
-
-      document.getElementById("homeSaldoKas").textContent = formatRupiah(saldo);
-      document.getElementById("homeKasDetail").textContent = `Masuk: ${formatRupiah(masuk)} • Keluar: ${formatRupiah(keluar)}`;
-      document.getElementById("homeTotalInventaris").textContent = `${invCount} Jenis`;
-      document.getElementById("homeInventarisDetail").textContent = `Total ${invUnit} unit aset & perlengkapan warga RT 005`;
+      document.getElementById("homeSaldoKas").textContent = formatRupiah(appState.summary.saldoKas || 0);
+      document.getElementById("homeKasDetail").textContent = `Masuk: ${formatRupiah(appState.summary.totalMasuk || 0)} • Keluar: ${formatRupiah(appState.summary.totalKeluar || 0)}`;
+      document.getElementById("homeTotalInventaris").textContent = `${appState.summary.totalInventaris || 0} Jenis`;
+      document.getElementById("homeInventarisDetail").textContent = `Total ${appState.summary.totalUnitInventaris || 0} unit aset & perlengkapan warga RT 005`;
 
       const galeriBox = document.getElementById("homeGaleriList");
       const galeriItems = (appState.data.galeri || []).slice(0, 6);
@@ -801,7 +1173,7 @@
       } else {
         galeriBox.innerHTML = galeriItems.map((item) => {
           const imgSrc = resolvePhotoUrl(item) || "https://via.placeholder.com/300x200?text=Foto+Warga";
-          const title = item.Judul || item.judul || "Dokumentasi";
+          const title = item.Judul || "Dokumentasi";
           return `
             <div class="group rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
               <div class="aspect-video bg-slate-200 overflow-hidden">
@@ -820,9 +1192,9 @@
       } else {
         undanganBox.innerHTML = undanganItems.map((u) => `
           <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70">
-            <div class="font-semibold text-sm text-slate-800">${escapeHtml(u.Judul || u.judul || "Kegiatan Warga")}</div>
+            <div class="font-semibold text-sm text-slate-800">${escapeHtml(u.Judul || "Kegiatan Warga")}</div>
             <div class="text-xs text-slate-500 mt-0.5">
-              ${escapeHtml(formatDateCell(u.Tanggal || u.tanggal || ""))}
+              ${escapeHtml(formatDateCell(u.Tanggal || ""))}
               ${u.Waktu ? ` • ${escapeHtml(u.Waktu)}` : ""}
               ${u.Lokasi ? ` • ${escapeHtml(u.Lokasi)}` : ""}
             </div>
@@ -834,40 +1206,62 @@
     function renderKas() {
       const rows = appState.data.kas || [];
       const rekapRows = appState.data.rekapBulanan || [];
-      const masuk = Number(appState.summary.totalMasuk || 0);
-      const keluar = Number(appState.summary.totalKeluar || 0);
-      const saldo = Number(appState.summary.saldoKas || 0);
 
-      document.getElementById("kasTotalMasuk").textContent = formatRupiah(masuk);
-      document.getElementById("kasTotalKeluar").textContent = formatRupiah(keluar);
-      document.getElementById("kasSaldoAkhir").textContent = formatRupiah(saldo);
+      document.getElementById("kasTotalMasuk").textContent = formatRupiah(appState.summary.totalMasuk || 0);
+      document.getElementById("kasTotalKeluar").textContent = formatRupiah(appState.summary.totalKeluar || 0);
+      document.getElementById("kasSaldoAkhir").textContent = formatRupiah(appState.summary.saldoKas || 0);
 
+      // Tabel Rekap Bulanan
+      const rekapBody = document.getElementById("rekapTableBody");
+      if (rekapRows.length === 0) {
+        rekapBody.innerHTML = `<tr><td colspan="7" class="px-3 py-4 text-center text-slate-400">Belum ada data di sheet Rekap_Bulanan.</td></tr>`;
+      } else {
+        rekapBody.innerHTML = rekapRows.map((r, idx) => `
+          <tr class="hover:bg-slate-50">
+            <td class="px-3 py-2 font-medium text-slate-700">${escapeHtml(r.Periode || "-")}</td>
+            <td class="px-3 py-2 text-slate-700">${escapeHtml(r.Bulan || "-")}</td>
+            <td class="px-3 py-2 text-right font-semibold text-emerald-700">${formatRupiah(parseNumber(r.Total_Masuk))}</td>
+            <td class="px-3 py-2 text-right font-semibold text-rose-600">${formatRupiah(parseNumber(r.Total_Keluar))}</td>
+            <td class="px-3 py-2 text-right text-slate-700">${formatRupiah(parseNumber(r.Selisih_Bulan_Ini))}</td>
+            <td class="px-3 py-2 text-right font-bold text-blue-700">${formatRupiah(parseNumber(r.Saldo_Akhir))}</td>
+            <td class="px-3 py-2 text-center rt-only ${isKetuaRT() ? "" : "hidden"}">
+              <button onclick='openEditModal("rekap", ${JSON.stringify(r).replace(/'/g, "&#39;")})' class="text-amber-600 hover:underline mr-2 text-xs">Edit</button>
+              <button onclick="deleteItem('rekap', '${escapeAttr(r.Periode || idx)}', '', '${escapeAttr(r.Bulan || r.Periode)}')" class="text-rose-600 hover:underline text-xs">Hapus</button>
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      // Tabel Kas_RT
       const tbody = document.getElementById("kasTableBody");
       if (rows.length === 0) {
         tbody.innerHTML = `<tr><td colspan="9" class="px-4 py-6 text-center text-slate-400">Belum ada data transaksi di sheet Kas_RT.</td></tr>`;
       } else {
         tbody.innerHTML = rows.map((r) => {
-          const m = parseNumber(r.Masuk || r.masuk || 0);
-          const k = parseNumber(r.Keluar || r.keluar || 0);
-          const s = parseNumber(r.Saldo || r.saldo || 0);
+          const m = parseNumber(r.Masuk || 0);
+          const k = parseNumber(r.Keluar || 0);
+          const s = parseNumber(r.Saldo || 0);
           const photoUrl = resolvePhotoUrl(r);
-          const rowId = r.ID || r.id || "";
-          const ket = r.Keterangan || r.keterangan || "-";
+          const rowId = r.ID || "";
+          const ket = r.Keterangan || "-";
 
           return `
             <tr class="hover:bg-slate-50">
-              <td class="px-4 py-3 whitespace-nowrap text-xs text-slate-600">${escapeHtml(formatDateCell(r.Tanggal || r.tanggal || "-"))}</td>
-              <td class="px-4 py-3 whitespace-nowrap text-xs text-slate-600">${escapeHtml(r["periode-bulan"] || r.periodeBulan || "-")}</td>
-              <td class="px-4 py-3 whitespace-nowrap text-xs font-medium text-slate-700">${escapeHtml(r.Kategori || r.kategori || "Kas RT")}</td>
+              <td class="px-4 py-3 whitespace-nowrap text-xs text-slate-600">${escapeHtml(formatDateCell(r.Tanggal || "-"))}</td>
+              <td class="px-4 py-3 whitespace-nowrap text-xs text-slate-600">${escapeHtml(r["periode-bulan"] || "-")}</td>
+              <td class="px-4 py-3 whitespace-nowrap text-xs font-medium text-slate-700">${escapeHtml(r.Kategori || "Kas RT")}</td>
               <td class="px-4 py-3 font-medium text-slate-800">${escapeHtml(ket)}</td>
               <td class="px-4 py-3 whitespace-nowrap text-right font-semibold text-emerald-700">${m > 0 ? formatRupiah(m) : "-"}</td>
               <td class="px-4 py-3 whitespace-nowrap text-right font-semibold text-rose-600">${k > 0 ? formatRupiah(k) : "-"}</td>
               <td class="px-4 py-3 whitespace-nowrap text-right font-semibold text-blue-700">${formatRupiah(s)}</td>
               <td class="px-4 py-3 text-center">
-                ${photoUrl ? `<a href="${escapeAttr(photoUrl)}" target="_blank" class="text-blue-600 hover:underline text-xs font-medium">Lihat Foto</a>` : `<span class="text-slate-300">-</span>`}
+                ${photoUrl ? `<a href="${escapeAttr(photoUrl)}" target="_blank" class="text-blue-600 hover:underline text-xs font-medium">Lihat Bukti</a>` : `<span class="text-slate-300">-</span>`}
               </td>
-              <td class="px-4 py-3 text-center admin-only ${appState.isAdmin ? "" : "hidden"}">
-                <button onclick="deleteItem('kas', '${escapeAttr(rowId)}', '', '${escapeAttr(ket)}')" class="text-rose-600 hover:text-rose-800 text-xs">
+              <td class="px-4 py-3 text-center whitespace-nowrap rt-only ${isKetuaRT() ? "" : "hidden"}">
+                <button onclick='openEditModal("kas", ${JSON.stringify(r).replace(/'/g, "&#39;")})' class="text-amber-600 hover:text-amber-800 text-xs mr-2" title="Edit">
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+                <button onclick="deleteItem('kas', '${escapeAttr(rowId)}', '', '${escapeAttr(ket)}')" class="text-rose-600 hover:text-rose-800 text-xs" title="Hapus">
                   <i class="fa-solid fa-trash"></i>
                 </button>
               </td>
@@ -878,24 +1272,20 @@
 
       updateKasChart(rekapRows.length > 0 ? rekapRows : rows, rekapRows.length > 0);
     }
-
     function updateKasChart(sourceRows, isRekap) {
       const canvas = document.getElementById("kasChartCanvas");
       if (!canvas || typeof Chart === "undefined") return;
 
-      const sliceRows = sourceRows.slice(-10);
+      const sliceRows = sourceRows.slice(-12);
       const labels = sliceRows.map((r, idx) =>
         isRekap
-          ? (r.Bulan || r.Periode || `Periode ${idx + 1}`)
+          ? `${r.Bulan || ""} (${r.Periode || idx + 1})`.trim()
           : (formatDateCell(r.Tanggal || r["periode-bulan"] || `Item ${idx + 1}`))
       );
 
-      const pemasukanSeries = sliceRows.map((r) =>
-        isRekap ? parseNumber(r.Total_Masuk || 0) : parseNumber(r.Masuk || 0)
-      );
-      const pengeluaranSeries = sliceRows.map((r) =>
-        isRekap ? parseNumber(r.Total_Keluar || 0) : parseNumber(r.Keluar || 0)
-      );
+      const pemasukanSeries = sliceRows.map((r) => isRekap ? parseNumber(r.Total_Masuk || 0) : parseNumber(r.Masuk || 0));
+      const pengeluaranSeries = sliceRows.map((r) => isRekap ? parseNumber(r.Total_Keluar || 0) : parseNumber(r.Keluar || 0));
+      const saldoSeries = sliceRows.map((r) => isRekap ? parseNumber(r.Saldo_Akhir || 0) : parseNumber(r.Saldo || 0));
 
       if (appState.kasChart) {
         appState.kasChart.destroy();
@@ -906,16 +1296,15 @@
         data: {
           labels,
           datasets: [
-            { label: "Pemasukan", data: pemasukanSeries, backgroundColor: "#10b981", borderRadius: 6 },
-            { label: "Pengeluaran", data: pengeluaranSeries, backgroundColor: "#f43f5e", borderRadius: 6 }
+            { label: "Total Masuk", data: pemasukanSeries, backgroundColor: "#10b981", borderRadius: 6, order: 2 },
+            { label: "Total Keluar", data: pengeluaranSeries, backgroundColor: "#f43f5e", borderRadius: 6, order: 2 },
+            { label: "Saldo Akhir", data: saldoSeries, type: "line", borderColor: "#1d4ed8", backgroundColor: "#1d4ed8", borderWidth: 2.5, tension: 0.3, order: 1 }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          scales: {
-            y: { beginAtZero: true }
-          }
+          scales: { y: { beginAtZero: true } }
         }
       });
     }
@@ -930,8 +1319,8 @@
 
       grid.innerHTML = items.map((item, idx) => {
         const no = item.No !== undefined && item.No !== "" ? item.No : (idx + 1);
-        const ket = item.Keterangan || item.keterangan || "Barang Inventaris";
-        const jumlah = parseNumber(item.Jumlah !== undefined ? item.Jumlah : (item.jumlah || 0));
+        const ket = item.Keterangan || "Barang Inventaris";
+        const jumlah = parseNumber(item.Jumlah || 0);
 
         return `
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
@@ -943,8 +1332,13 @@
               <h4 class="font-bold text-slate-900 text-base">${escapeHtml(ket)}</h4>
             </div>
             <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
-              <span>Inventaris RT 005 / RW 011</span>
-              ${appState.isAdmin ? `<button onclick="deleteItem('inventaris', '', '${escapeAttr(String(no))}', '${escapeAttr(ket)}')" class="text-rose-600 hover:underline font-semibold">Hapus</button>` : ""}
+              <span>Inventaris RT 005</span>
+              ${isKetuaRT() ? `
+                <div class="flex gap-3">
+                  <button onclick='openEditModal("inventaris", ${JSON.stringify(item).replace(/'/g, "&#39;")})' class="text-amber-600 hover:underline font-semibold">Edit</button>
+                  <button onclick="deleteItem('inventaris', '', '${escapeAttr(String(no))}', '${escapeAttr(ket)}')" class="text-rose-600 hover:underline font-semibold">Hapus</button>
+                </div>
+              ` : ""}
             </div>
           </div>
         `;
@@ -961,12 +1355,12 @@
 
       grid.innerHTML = items.map((p) => {
         const photo = resolvePhotoUrl(p) || "https://via.placeholder.com/300x300?text=Pengurus";
-        const nama = p.Nama || p.nama || "Pengurus RT 005";
-        const jabatan = p.Jabatan || p.jabatan || "Pengurus";
-        const noHp = p["No HP"] || p.noHp || p.kontak || "";
-        const alamat = p.Alamat || p.alamat || "";
-        const masaBakti = p.Masa_Bakti || p.masaBakti || "";
-        const id = p.ID || p.id || "";
+        const nama = p.Nama || "Pengurus RT 005";
+        const jabatan = p.Jabatan || "Pengurus";
+        const noHp = p["No HP"] || "";
+        const alamat = p.Alamat || "";
+        const masaBakti = p.Masa_Bakti || "";
+        const id = p.ID || "";
 
         return `
           <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-start gap-4">
@@ -977,7 +1371,12 @@
               ${masaBakti ? `<div class="text-[11px] text-slate-500 mt-0.5">Masa Bakti: ${escapeHtml(masaBakti)}</div>` : ""}
               ${noHp ? `<div class="text-xs text-slate-600 mt-1"><i class="fa-solid fa-phone mr-1 text-slate-400"></i>${escapeHtml(String(noHp))}</div>` : ""}
               ${alamat ? `<div class="text-xs text-slate-500 mt-0.5"><i class="fa-solid fa-location-dot mr-1 text-slate-400"></i>${escapeHtml(alamat)}</div>` : ""}
-              ${appState.isAdmin ? `<button onclick="deleteItem('pengurus', '${escapeAttr(id)}', '', '${escapeAttr(nama)}')" class="text-[11px] text-rose-600 hover:underline mt-2 inline-block">Hapus</button>` : ""}
+              ${isKetuaRT() ? `
+                <div class="flex gap-3 mt-2">
+                  <button onclick='openEditModal("pengurus", ${JSON.stringify(p).replace(/'/g, "&#39;")})' class="text-[11px] text-amber-600 hover:underline font-semibold">Edit</button>
+                  <button onclick="deleteItem('pengurus', '${escapeAttr(id)}', '', '${escapeAttr(nama)}')" class="text-[11px] text-rose-600 hover:underline font-semibold">Hapus</button>
+                </div>
+              ` : ""}
             </div>
           </div>
         `;
@@ -994,13 +1393,13 @@
 
       list.innerHTML = items.map((u) => {
         const photo = resolvePhotoUrl(u);
-        const judul = u.Judul || u.judul || "Undangan Warga";
-        const tanggal = formatDateCell(u.Tanggal || u.tanggal || "-");
-        const waktu = u.Waktu || u.waktu || "";
-        const lokasi = u.Lokasi || u.lokasi || "";
-        const tipe = u.Tipe || u.tipe || "";
-        const ket = u.Keterangan || u.keterangan || "";
-        const id = u.ID || u.id || "";
+        const judul = u.Judul || "Undangan Warga";
+        const tanggal = formatDateCell(u.Tanggal || "-");
+        const waktu = u.Waktu || "";
+        const lokasi = u.Lokasi || "";
+        const tipe = u.Tipe || "";
+        const ket = u.Keterangan || "";
+        const id = u.ID || "";
 
         return `
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
@@ -1010,7 +1409,12 @@
                 ${tipe ? `<span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 mb-1">${escapeHtml(tipe)}</span>` : ""}
                 <h4 class="font-bold text-slate-900 text-base">${escapeHtml(judul)}</h4>
               </div>
-              ${appState.isAdmin ? `<button onclick="deleteItem('undangan', '${escapeAttr(id)}', '', '${escapeAttr(judul)}')" class="text-xs text-rose-600 hover:underline">Hapus</button>` : ""}
+              ${isKetuaRT() ? `
+                <div class="flex gap-2.5 shrink-0">
+                  <button onclick='openEditModal("undangan", ${JSON.stringify(u).replace(/'/g, "&#39;")})' class="text-xs text-amber-600 hover:underline font-semibold">Edit</button>
+                  <button onclick="deleteItem('undangan', '${escapeAttr(id)}', '', '${escapeAttr(judul)}')" class="text-xs text-rose-600 hover:underline font-semibold">Hapus</button>
+                </div>
+              ` : ""}
             </div>
             <div class="text-xs text-blue-700 font-medium">
               <i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(tanggal)}
@@ -1032,14 +1436,14 @@
       }
 
       list.innerHTML = items.map((a) => {
-        const nama = a.Nama || a.nama || "Warga RT 005";
-        const kategori = a.Kategori || a.kategori || "";
-        const pesan = a.Pesan || a.pesan || "";
-        const tanggal = formatDateCell(a.Tanggal || a.tanggal || "");
-        const status = a.Status || a.status || "Menunggu";
-        const tanggapan = a.Tanggapan_Pengurus || a.tanggapanPengurus || "";
-        const pengurusNama = a.Nama_Pengurus || a.namaPengurus || "";
-        const id = a.ID || a.id || "";
+        const nama = a.Nama || "Warga RT 005";
+        const kategori = a.Kategori || "";
+        const pesan = a.Pesan || "";
+        const tanggal = formatDateCell(a.Tanggal || "");
+        const status = a.Status || "Menunggu";
+        const tanggapan = a.Tanggapan_Pengurus || "";
+        const pengurusNama = a.Nama_Pengurus || "";
+        const id = a.ID || "";
 
         const masalahPhotos = [
           a.Foto_Masalah_1, a.Foto_Masalah_2, a.Foto_Masalah_3, a.Foto_Masalah_4, a.Foto_Masalah_5
@@ -1059,14 +1463,19 @@
               </div>
               <div class="flex items-center gap-3 text-[11px] text-slate-400">
                 <span>${escapeHtml(tanggal)}</span>
-                ${appState.isAdmin ? `<button onclick="deleteItem('aspirasi', '${escapeAttr(id)}', '', '${escapeAttr(nama)}')" class="text-rose-600 hover:underline font-semibold">Hapus</button>` : ""}
+                ${isStaffOrRT() ? `
+                  <button onclick='openEditModal("aspirasi_balas", ${JSON.stringify(a).replace(/'/g, "&#39;")})' class="px-2.5 py-1 rounded-lg bg-blue-600 text-white hover:bg-blue-700 font-semibold">
+                    <i class="fa-solid fa-reply mr-1"></i>Balas / Tanggapi
+                  </button>
+                ` : ""}
+                ${isKetuaRT() ? `<button onclick="deleteItem('aspirasi', '${escapeAttr(id)}', '', '${escapeAttr(nama)}')" class="text-rose-600 hover:underline font-semibold">Hapus</button>` : ""}
               </div>
             </div>
             <p class="text-sm text-slate-700 whitespace-pre-line">${escapeHtml(pesan)}</p>
 
             ${masalahPhotos.length > 0 ? `
               <div>
-                <div class="text-[11px] font-semibold text-slate-500 mb-1.5">Foto Masalah:</div>
+                <div class="text-[11px] font-semibold text-slate-500 mb-1.5">Foto Masalah (${masalahPhotos.length}/5):</div>
                 <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
                   ${masalahPhotos.map((u) => `<a href="${escapeAttr(u)}" target="_blank" class="aspect-video rounded-lg overflow-hidden bg-slate-100 border border-slate-200 block"><img src="${escapeAttr(u)}" class="img-cover-safe" /></a>`).join("")}
                 </div>
@@ -1082,7 +1491,7 @@
 
             ${pengerjaanPhotos.length > 0 ? `
               <div>
-                <div class="text-[11px] font-semibold text-emerald-700 mb-1.5">Foto Pengerjaan:</div>
+                <div class="text-[11px] font-semibold text-emerald-700 mb-1.5">Foto Bukti Pengerjaan (${pengerjaanPhotos.length}/5):</div>
                 <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
                   ${pengerjaanPhotos.map((u) => `<a href="${escapeAttr(u)}" target="_blank" class="aspect-video rounded-lg overflow-hidden bg-slate-100 border border-emerald-200 block"><img src="${escapeAttr(u)}" class="img-cover-safe" /></a>`).join("")}
                 </div>
@@ -1092,6 +1501,7 @@
         `;
       }).join("");
     }
+
     function renderGaleri() {
       const grid = document.getElementById("galeriGrid");
       const items = appState.data.galeri || [];
@@ -1103,31 +1513,38 @@
       grid.innerHTML = items.map((g) => {
         const allPhotos = extractAllPhotoUrls(g);
         const primaryPhoto = allPhotos[0] || "https://via.placeholder.com/400x300?text=Galeri+Warga";
-        const judul = g.Judul || g.judul || "Dokumentasi Warga";
-        const ket = g.Keterangan || g.keterangan || "";
-        const tanggal = formatDateCell(g.Tanggal || g.tanggal || "");
-        const petugas = g.Petugas || g.petugas || "";
-        const id = g.ID || g.id || "";
+        const judul = g.Judul || "Dokumentasi Warga";
+        const kategori = g.Kategori || "";
+        const ket = g.Keterangan || "";
+        const tanggal = formatDateCell(g.Tanggal || "");
+        const petugas = g.Petugas || "";
+        const id = g.ID || "";
 
         return `
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
             <a href="${escapeAttr(primaryPhoto)}" target="_blank" class="block aspect-video bg-slate-100 overflow-hidden relative">
               <img src="${escapeAttr(primaryPhoto)}" alt="${escapeAttr(judul)}" class="img-cover-safe hover:scale-105 transition duration-300" onerror="this.src='https://via.placeholder.com/400x300?text=Foto+Drive'" />
-              ${allPhotos.length > 1 ? `<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-900/75 text-white">+${allPhotos.length - 1} foto</span>` : ""}
+              <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-900/75 text-white">${allPhotos.length} Foto</span>
             </a>
             <div class="p-3.5 flex-1 flex flex-col justify-between">
               <div>
+                ${kategori ? `<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-700 mb-1">${escapeHtml(kategori)}</span>` : ""}
                 <h4 class="font-bold text-sm text-slate-800">${escapeHtml(judul)}</h4>
                 ${ket ? `<p class="text-xs text-slate-500 mt-1">${escapeHtml(ket)}</p>` : ""}
                 ${allPhotos.length > 1 ? `
-                  <div class="flex items-center gap-1.5 mt-2 overflow-x-auto pb-1">
-                    ${allPhotos.slice(1).map((u) => `<a href="${escapeAttr(u)}" target="_blank" class="w-9 h-9 rounded-md overflow-hidden border border-slate-200 shrink-0"><img src="${escapeAttr(u)}" class="img-cover-safe" /></a>`).join("")}
+                  <div class="grid grid-cols-5 gap-1.5 mt-2.5">
+                    ${allPhotos.map((u) => `<a href="${escapeAttr(u)}" target="_blank" class="aspect-square rounded-md overflow-hidden border border-slate-200 block"><img src="${escapeAttr(u)}" class="img-cover-safe" /></a>`).join("")}
                   </div>
                 ` : ""}
               </div>
               <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
                 <span>${escapeHtml([tanggal, petugas].filter(Boolean).join(" • "))}</span>
-                ${appState.isAdmin ? `<button onclick="deleteItem('galeri', '${escapeAttr(id)}', '', '${escapeAttr(judul)}')" class="text-rose-600 hover:underline font-semibold">Hapus</button>` : ""}
+                ${isKetuaRT() ? `
+                  <div class="flex gap-2">
+                    <button onclick='openEditModal("galeri", ${JSON.stringify(g).replace(/'/g, "&#39;")})' class="text-amber-600 hover:underline font-semibold">Edit</button>
+                    <button onclick="deleteItem('galeri', '${escapeAttr(id)}', '', '${escapeAttr(judul)}')" class="text-rose-600 hover:underline font-semibold">Hapus</button>
+                  </div>
+                ` : ""}
               </div>
             </div>
           </div>
@@ -1136,7 +1553,7 @@
     }
 
     // =========================================================================
-    // NAVIGASI TAB, LOGIN ADMIN & FORM SUBMIT
+    // NAVIGASI TAB & FORM DINAMIS (TAMBAH / EDIT / BALAS ASPIRASI)
     // =========================================================================
     function switchTab(tabName) {
       appState.activeTab = tabName;
@@ -1146,59 +1563,6 @@
 
       document.querySelectorAll(".nav-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.tab === tabName);
-      });
-    }
-
-    function handleAuthButton() {
-      if (appState.isAdmin) {
-        appState.isAdmin = false;
-        localStorage.setItem(STORAGE_KEYS.IS_ADMIN, "false");
-        updateAdminUI();
-        renderAll();
-        showAlert("info", "Anda telah keluar dari Mode Admin.");
-      } else {
-        document.getElementById("loginErrorMsg").classList.add("hidden");
-        document.getElementById("adminPasswordInput").value = "";
-        document.getElementById("loginModal").classList.remove("hidden");
-        document.getElementById("adminPasswordInput").focus();
-      }
-    }
-
-    function closeLoginModal() {
-      document.getElementById("loginModal").classList.add("hidden");
-    }
-
-    function submitAdminLogin(e) {
-      e.preventDefault();
-      const pass = document.getElementById("adminPasswordInput").value.trim();
-      const errEl = document.getElementById("loginErrorMsg");
-
-      if (ADMIN_PASSWORDS.includes(pass)) {
-        appState.isAdmin = true;
-        localStorage.setItem(STORAGE_KEYS.IS_ADMIN, "true");
-        closeLoginModal();
-        updateAdminUI();
-        renderAll();
-        showAlert("success", "Login berhasil! Mode Admin aktif.");
-      } else {
-        errEl.textContent = "Maaf salah broooo.......";
-        errEl.classList.remove("hidden");
-      }
-    }
-
-    function updateAdminUI() {
-      const badge = document.getElementById("roleBadge");
-      const authBtnText = document.getElementById("authBtnText");
-      if (badge) {
-        badge.textContent = appState.isAdmin ? "Mode: Admin" : "Mode: Warga";
-        badge.className = appState.isAdmin
-          ? "text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold"
-          : "text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold";
-      }
-      if (authBtnText) authBtnText.textContent = appState.isAdmin ? "Logout" : "Login Admin";
-
-      document.querySelectorAll(".admin-only").forEach((el) => {
-        el.classList.toggle("hidden", !appState.isAdmin);
       });
     }
 
@@ -1225,94 +1589,154 @@
     }
 
     function openFormModal(category) {
+      openEditModal(category, null);
+    }
+
+    function openEditModal(category, existingItem) {
       appState.currentFormCategory = category;
-      appState.currentPhotoBase64 = "";
+      appState.editingItem = existingItem || null;
+      appState.selectedPhotos = [];
       document.getElementById("photoFileInput").value = "";
-      document.getElementById("photoUrlInput").value = "";
-      document.getElementById("photoPreviewBox").classList.add("hidden");
+      document.getElementById("multiPhotoPreviewGrid").innerHTML = "";
 
+      // Tentukan batas maksimal foto sesuai aturan peran
+      let maxPhotos = 1;
+      if (category === "aspirasi" || category === "aspirasi_balas") maxPhotos = 5;
+      else if (category === "galeri") maxPhotos = 10;
+      else if (category === "inventaris" || category === "rekap") maxPhotos = 0;
+
+      appState.maxPhotosAllowed = maxPhotos;
       const photoWrapper = document.getElementById("photoInputWrapper");
-      photoWrapper.classList.toggle("hidden", category === "inventaris");
+      photoWrapper.classList.toggle("hidden", maxPhotos === 0);
+      document.getElementById("photoLimitBadge").textContent = `Maks ${maxPhotos} foto`;
+      document.getElementById("photoFileInput").multiple = maxPhotos > 1;
 
+      const isEdit = Boolean(existingItem);
       const titleMap = {
-        kas: "Tambah Transaksi Kas_RT",
-        inventaris: "Tambah Barang Inventaris",
-        pengurus: "Tambah Data Pengurus",
-        undangan: "Buat Undangan / Kegiatan",
-        aspirasi: "Kirim Aspirasi Warga",
-        galeri: "Upload Foto Dokumentasi"
+        kas: isEdit ? "Edit Transaksi Kas_RT" : "Tambah Transaksi Kas_RT",
+        rekap: isEdit ? "Edit Rekap_Bulanan" : "Tambah Rekap_Bulanan",
+        inventaris: isEdit ? "Edit Barang Inventaris" : "Tambah Barang Inventaris",
+        pengurus: isEdit ? "Edit Data Pengurus" : "Tambah Data Pengurus",
+        undangan: isEdit ? "Edit Undangan / Kegiatan" : "Buat Undangan / Kegiatan",
+        aspirasi: "Kirim Masukan / Usulan / Kritik Warga",
+        aspirasi_balas: "Tanggapan & Bukti Pengerjaan Pengurus",
+        galeri: isEdit ? "Edit Dokumentasi Galeri" : "Upload Foto Kegiatan ke Galeri"
       };
-      document.getElementById("formModalTitle").textContent = titleMap[category] || "Tambah Data";
+      document.getElementById("formModalTitle").textContent = titleMap[category] || "Form Data";
 
       const fieldsEl = document.getElementById("dynamicFields");
       const today = new Date().toISOString().slice(0, 10);
       const periodeNow = today.slice(0, 7);
+      const item = existingItem || {};
 
       if (category === "kas") {
+        const defaultJenis = parseNumber(item.Keluar) > 0 ? "Pengeluaran" : "Pemasukan";
+        const defaultNominal = parseNumber(item.Keluar) > 0 ? parseNumber(item.Keluar) : parseNumber(item.Masuk);
         fieldsEl.innerHTML = `
           <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label><input name="Tanggal" type="date" value="${today}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Periode Bulan</label><input name="periode-bulan" type="text" value="${periodeNow}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label><input name="Tanggal" type="date" value="${escapeAttr(formatDateCell(item.Tanggal) || today)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">periode-bulan</label><input name="periode-bulan" type="text" value="${escapeAttr(item["periode-bulan"] || periodeNow)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div><label class="block text-xs font-semibold text-slate-600 mb-1">Jenis Transaksi</label>
               <select name="jenis" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-                <option value="Pemasukan">Pemasukan</option>
-                <option value="Pengeluaran">Pengeluaran</option>
+                <option value="Pemasukan" ${defaultJenis === "Pemasukan" ? "selected" : ""}>Pemasukan</option>
+                <option value="Pengeluaran" ${defaultJenis === "Pengeluaran" ? "selected" : ""}>Pengeluaran</option>
               </select>
             </div>
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label><input name="Kategori" type="text" value="Kas RT" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label><input name="Kategori" type="text" value="${escapeAttr(item.Kategori || "Kas RT")}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           </div>
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nominal (Rp)</label><input name="nominal" type="number" min="0" required placeholder="Contoh: 150000" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan</label><input name="Keterangan" type="text" required placeholder="Uraian transaksi..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nominal (Rp)</label><input name="nominal" type="number" min="0" value="${defaultNominal || ""}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan</label><input name="Keterangan" type="text" value="${escapeAttr(item.Keterangan || "")}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+        `;
+      } else if (category === "rekap") {
+        fieldsEl.innerHTML = `
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Periode</label><input name="Periode" type="text" value="${escapeAttr(item.Periode || periodeNow)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Bulan</label><input name="Bulan" type="text" value="${escapeAttr(item.Bulan || "")}" placeholder="Contoh: Desember 2026" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Total_Masuk</label><input name="Total_Masuk" type="number" value="${parseNumber(item.Total_Masuk) || 0}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Total_Keluar</label><input name="Total_Keluar" type="number" value="${parseNumber(item.Total_Keluar) || 0}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          </div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Saldo_Akhir</label><input name="Saldo_Akhir" type="number" value="${parseNumber(item.Saldo_Akhir) || 0}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
         `;
       } else if (category === "inventaris") {
         fieldsEl.innerHTML = `
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan Barang / Aset</label><input name="Keterangan" type="text" required placeholder="Contoh: Tenda Terpal 3x3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Jumlah</label><input name="Jumlah" type="number" min="1" value="1" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">No</label><input name="No" type="number" value="${escapeAttr(item.No || (appState.data.inventaris.length + 1))}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan Barang / Aset</label><input name="Keterangan" type="text" value="${escapeAttr(item.Keterangan || "")}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Jumlah</label><input name="Jumlah" type="number" min="1" value="${escapeAttr(item.Jumlah || 1)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
         `;
       } else if (category === "pengurus") {
         fieldsEl.innerHTML = `
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap</label><input name="Nama" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap</label><input name="Nama" type="text" value="${escapeAttr(item.Nama || "")}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Jabatan</label><input name="Jabatan" type="text" required placeholder="Ketua RT / Bendahara" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">No HP</label><input name="No HP" type="text" placeholder="08..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Jabatan</label><input name="Jabatan" type="text" value="${escapeAttr(item.Jabatan || "")}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">No HP</label><input name="No HP" type="text" value="${escapeAttr(item["No HP"] || "")}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           </div>
           <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Alamat</label><input name="Alamat" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Masa Bakti</label><input name="Masa_Bakti" type="text" placeholder="2025 - 2030" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Alamat</label><input name="Alamat" type="text" value="${escapeAttr(item.Alamat || "")}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Masa_Bakti</label><input name="Masa_Bakti" type="text" value="${escapeAttr(item.Masa_Bakti || "")}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           </div>
         `;
       } else if (category === "undangan") {
         fieldsEl.innerHTML = `
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Judul</label><input name="Judul" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Judul</label><input name="Judul" type="text" value="${escapeAttr(item.Judul || "")}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label><input name="Tanggal" type="date" value="${today}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Waktu</label><input name="Waktu" type="text" placeholder="19.30 WIB" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label><input name="Tanggal" type="date" value="${escapeAttr(formatDateCell(item.Tanggal) || today)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Waktu</label><input name="Waktu" type="text" value="${escapeAttr(item.Waktu || "")}" placeholder="19.30 WIB" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           </div>
           <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Lokasi</label><input name="Lokasi" type="text" placeholder="Balai Warga" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tipe</label><input name="Tipe" type="text" value="Undangan" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Lokasi</label><input name="Lokasi" type="text" value="${escapeAttr(item.Lokasi || "")}" placeholder="Balai Warga" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tipe</label><input name="Tipe" type="text" value="${escapeAttr(item.Tipe || "Undangan")}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           </div>
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan</label><textarea name="Keterangan" rows="3" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan</label><textarea name="Keterangan" rows="3" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">${escapeHtml(item.Keterangan || "")}</textarea></div>
         `;
       } else if (category === "aspirasi") {
         fieldsEl.innerHTML = `
           <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nama Warga</label><input name="Nama" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label><input name="Kategori" type="text" value="Lingkungan" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nama Warga</label><input name="Nama" type="text" required placeholder="Nama Anda..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label>
+              <select name="Kategori" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                <option value="Usulan">Usulan</option>
+                <option value="Saran">Saran</option>
+                <option value="Kritik">Kritik</option>
+                <option value="Keluhan Lingkungan">Keluhan Lingkungan</option>
+              </select>
+            </div>
           </div>
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Pesan / Usulan / Masukan</label><textarea name="Pesan" rows="3" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Pesan / Usulan / Masukan</label><textarea name="Pesan" rows="3" required placeholder="Tulis aspirasi, usulan, saran, atau kritik Anda..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea></div>
+        `;
+      } else if (category === "aspirasi_balas") {
+        const defaultPengurusName = item.Nama_Pengurus || appState.username || "Pengurus RT 005";
+        fieldsEl.innerHTML = `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
+            <div class="font-bold">Aspirasi dari: ${escapeHtml(item.Nama || "Warga")}</div>
+            <div class="mt-1">${escapeHtml(item.Pesan || "")}</div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nama Pengurus</label><input name="Nama_Pengurus" type="text" value="${escapeAttr(defaultPengurusName)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Status</label>
+              <select name="Status" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                <option value="Diproses" ${item.Status === "Diproses" ? "selected" : ""}>Diproses</option>
+                <option value="Selesai" ${item.Status === "Selesai" ? "selected" : ""}>Selesai</option>
+                <option value="Ditanggapi" ${item.Status === "Ditanggapi" ? "selected" : ""}>Ditanggapi</option>
+              </select>
+            </div>
+          </div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggapan / Jawaban Pengurus</label><textarea name="Tanggapan_Pengurus" rows="3" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">${escapeHtml(item.Tanggapan_Pengurus || "")}</textarea></div>
         `;
       } else {
+        // Galeri
+        const defaultPetugas = item.Petugas || appState.username || "Pengurus";
         fieldsEl.innerHTML = `
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Judul Dokumentasi</label><input name="Judul" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Judul Kegiatan</label><input name="Judul" type="text" value="${escapeAttr(item.Judul || "")}" required placeholder="Contoh: Kerja Bakti Minggu Bersih" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label><input name="Tanggal" type="date" value="${today}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label><input name="Kategori" type="text" value="Dokumentasi" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label><input name="Tanggal" type="date" value="${escapeAttr(formatDateCell(item.Tanggal) || today)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label><input name="Kategori" type="text" value="${escapeAttr(item.Kategori || "Kegiatan Warga")}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           </div>
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Petugas</label><input name="Petugas" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan</label><textarea name="Keterangan" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Petugas</label><input name="Petugas" type="text" value="${escapeAttr(defaultPetugas)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan</label><textarea name="Keterangan" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">${escapeHtml(item.Keterangan || "")}</textarea></div>
         `;
       }
 
@@ -1326,45 +1750,46 @@
     async function submitDynamicForm(e) {
       e.preventDefault();
       const category = appState.currentFormCategory;
+      const isEdit = Boolean(appState.editingItem);
       const formEl = document.getElementById("dynamicForm");
       const formData = new FormData(formEl);
-      const item = {};
+      const item = isEdit ? Object.assign({}, appState.editingItem) : {};
 
       formData.forEach((value, key) => {
         item[key] = value;
       });
+
+      let targetSheet = category;
+      let actionType = isEdit ? "updateItem" : "saveItem";
 
       if (category === "kas") {
         const nom = parseNumber(item.nominal);
         const isKeluar = String(item.jenis || "").toLowerCase().includes("keluar");
         item.Masuk = isKeluar ? 0 : nom;
         item.Keluar = isKeluar ? nom : 0;
+      } else if (category === "rekap") {
+        item.Selisih_Bulan_Ini = parseNumber(item.Total_Masuk) - parseNumber(item.Total_Keluar);
+      } else if (category === "aspirasi_balas") {
+        targetSheet = "aspirasi";
+        actionType = "replyAspirasi";
       }
 
-      const photoUrlInput = document.getElementById("photoUrlInput").value.trim();
-      if (appState.currentPhotoBase64) {
-        item.fotoBase64 = appState.currentPhotoBase64;
-        item.mimeType = appState.currentPhotoMime;
-      } else if (photoUrlInput) {
-        const formulaVal = photoUrlInput.startsWith("=") ? photoUrlInput : buildImageFormulaPreview(photoUrlInput);
-        if (category === "kas") item["bukti-foto"] = formulaVal;
-        else if (category === "galeri") item.Foto_1 = formulaVal;
-        else if (category === "aspirasi") item.Foto_Masalah_1 = formulaVal;
-        else item.Foto = formulaVal;
+      if (appState.selectedPhotos.length > 0) {
+        item.photosBase64 = appState.selectedPhotos.map((p) => p.base64);
       }
 
       const btn = document.getElementById("submitFormBtn");
       btn.disabled = true;
-      btn.textContent = "Menyimpan...";
+      btn.textContent = "Menyimpan & Mengunggah Foto...";
 
       try {
         await postToSpreadsheet({
-          action: "saveItem",
-          sheet: category,
+          action: actionType,
+          sheet: targetSheet,
           data: item
         });
         closeFormModal();
-        showAlert("success", "Data &amp; foto berhasil disimpan ke Spreadsheet.");
+        showAlert("success", "Data & foto berhasil tersimpan rapi di Spreadsheet!");
       } catch (err) {
         showAlert("error", `Gagal menyimpan: ${escapeHtml(err.message)}`);
       } finally {
@@ -1374,8 +1799,8 @@
     }
 
     async function deleteItem(category, id, no, title) {
-      if (!appState.isAdmin) return;
-      if (!confirm(`Hapus data "${title || id || no}"?`)) return;
+      if (!isKetuaRT()) return;
+      if (!confirm(`Hapus data "${title || id || no}" secara permanen dari Spreadsheet?`)) return;
 
       try {
         await postToSpreadsheet({
@@ -1399,7 +1824,7 @@
       const label = document.getElementById("syncStatusText");
       if (label) label.textContent = text;
       if (!dot) return;
-      dot.className = "inline-block w-2 h-2 rounded-full " + (
+      dot.className = "inline-block w-2 h-2 rounded-full shrink-0 " + (
         state === "ok" ? "bg-emerald-500" :
         state === "syncing" ? "bg-amber-400 animate-pulse" :
         "bg-rose-500"
@@ -1467,4 +1892,4 @@
     }
   </script>
 </body>
-</htm
+</html>
