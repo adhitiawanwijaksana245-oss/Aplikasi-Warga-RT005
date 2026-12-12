@@ -563,10 +563,13 @@
     function isPengurus() { return appState.role === "pengurus"; }
     function isStaffOrRT() { return appState.role === "ketua_rt" || appState.role === "pengurus"; }
 
-    function getScriptUrl() {
-      const saved = (localStorage.getItem(STORAGE_KEYS.SCRIPT_URL) || "").trim();
-      return saved || DEFAULT_SCRIPT_URL;
-    }
+   function getScriptUrl() {
+  const customSaved = (localStorage.getItem(STORAGE_KEYS.SCRIPT_URL) || "").trim();
+  if (DEFAULT_SCRIPT_URL && !DEFAULT_SCRIPT_URL.includes("MASUKKAN_URL_WEB_APP_ANDA") && !DEFAULT_SCRIPT_URL.includes("GANTI_DENGAN_URL_EXEC_ANDA")) {
+    return DEFAULT_SCRIPT_URL;
+  }
+  return customSaved;
+}
 
     function bindGitHubAssetFallbacks() {
       const assetCandidates = {
