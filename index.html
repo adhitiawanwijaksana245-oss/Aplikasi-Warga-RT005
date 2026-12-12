@@ -514,7 +514,7 @@
   </div>
 
   <script>
-    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyA1LaSD7839e2E67fOjnjbTGlA2bd15Hgp0VSFcgQZqR-m5fJRrBngouYDpa89FXexkQ/exec";
+    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx_GANTI_DENGAN_URL_EXEC_ANDA/exec";
     const KETUA_RT_PASSWORD = "080309";
     const STORAGE_KEYS = {
       SCRIPT_URL: "rt005_apps_script_url_v2",
@@ -564,7 +564,7 @@
     function isStaffOrRT() { return appState.role === "ketua_rt" || appState.role === "pengurus"; }
 
     function getScriptUrl() {
-      const saved = (https://script.google.com/macros/s/AKfycbyA1LaSD7839e2E67fOjnjbTGlA2bd15Hgp0VSFcgQZqR-m5fJRrBngouYDpa89FXexkQ/exec) || "").trim();
+      const saved = (localStorage.getItem(STORAGE_KEYS.SCRIPT_URL) || "").trim();
       return saved || DEFAULT_SCRIPT_URL;
     }
 
@@ -665,7 +665,6 @@
         setSyncStatus("error", "URL Apps Script belum diatur");
         return;
       }
-
       if (appState.isSyncing) return;
       appState.isSyncing = true;
       setSyncStatus("syncing", "Menyinkronkan...");
@@ -700,7 +699,7 @@
 
     async function postToSpreadsheet(payload) {
       const url = getScriptUrl();
-      if (!url || url.includes("GANTI_DENGAN_URL_EXEC_ANDA")) {
+      if (!url || url.includes("https://script.google.com/macros/s/AKfycbyA1LaSD7839e2E67fOjnjbTGlA2bd15Hgp0VSFcgQZqR-m5fJRrBngouYDpa89FXexkQ/exec")) {
         throw new Error("URL Web App Google Apps Script belum diatur.");
       }
 
@@ -740,6 +739,7 @@
       }
       recomputeLocalSummary();
     }
+
     function recomputeLocalSummary() {
       const kasRows = appState.data.kas || [];
       const rekapRows = appState.data.rekapBulanan || [];
@@ -1342,6 +1342,7 @@
         `;
       }).join("");
     }
+
     function renderUndangan() {
       const list = document.getElementById("undanganList");
       const items = appState.data.undangan || [];
@@ -1360,7 +1361,6 @@
         const tipe = u.Tipe || "";
         const ket = u.Keterangan || "";
         const id = u.ID || "";
-
         return `
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
             ${photo ? `<a href="${escapeAttr(viewLink)}" target="_blank" class="block aspect-video rounded-xl overflow-hidden bg-slate-100 border border-slate-200"><img src="${escapeAttr(photo)}" alt="${escapeAttr(judul)}" class="img-cover-safe" /></a>` : ""}
