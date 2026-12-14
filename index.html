@@ -462,6 +462,7 @@
       <div class="space-y-2 max-h-60 overflow-y-auto" id="pengurusAccountList"></div>
     </div>
   </div>
+
   <!-- MODAL PENGATURAN URL APPS SCRIPT & SYNC -->
   <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200">
@@ -516,7 +517,7 @@
   </div>
 
   <script>
-    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw6Xqv31xJEe9ifinBNysTVSxEKB6raSSCCMnhwACk_1OPPHHPj6FqhWip2lP0pq0jvXA/exec";
+    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxrJUOkhzx1YBupXV7DAHDEsT4MtsqycCFadG5cZEovNCf699mdGf2kDmQ7hW85A9-fiA/exec";
     const KETUA_RT_PASSWORD = "080309";
     const STORAGE_KEYS = {
       SCRIPT_URL: "rt005_apps_script_url_v10",
@@ -524,7 +525,7 @@
       ROLE_SESSION: "rt005_role_session_v10",
       LOCAL_PENGURUS_ACCOUNTS: "rt005_pengurus_accounts_v10"
     };
-    const AUTO_SYNC_INTERVAL_MS = 10000;
+    const AUTO_SYNC_INTERVAL_MS = 4000;
 
     let savedSession = { role: "warga", username: "" };
     try {
@@ -543,6 +544,7 @@
       username: savedSession.username || "",
       activeTab: "beranda",
       isSyncing: false,
+      lastSnapshotHash: "",
       currentFormCategory: null,
       editingItem: null,
       maxPhotosAllowed: 1,
@@ -645,7 +647,7 @@
         setTimeout(() => {
           clearTimeout(safetySplashTimer);
           hideSplashScreen();
-        }, 1500);
+        }, 1200);
 
         updateRoleUI();
         loadFromCache();
@@ -659,6 +661,9 @@
         }, AUTO_SYNC_INTERVAL_MS);
 
         window.addEventListener("online", () => syncFromSpreadsheet(true));
+        window.addEventListener("focus", () => {
+          if (navigator.onLine) syncFromSpreadsheet(true);
+        });
         document.addEventListener("visibilitychange", () => {
           if (document.visibilityState === "visible" && navigator.onLine) syncFromSpreadsheet(true);
         });
@@ -683,6 +688,7 @@
           if (Array.isArray(parsed.pengurusAccounts) && parsed.pengurusAccounts.length > 0) {
             appState.pengurusAccounts = parsed.pengurusAccounts;
           }
+          appState.lastSnapshotHash = JSON.stringify(appState.data);
         }
       } catch (e) {}
     }
@@ -711,7 +717,7 @@
 
       if (appState.isSyncing) return;
       appState.isSyncing = true;
-      setSyncStatus("syncing", "Menyinkronkan...");
+      if (!silent) setSyncStatus("syncing", "Menyinkronkan...");
 
       const icon = document.getElementById("syncIcon");
       if (icon) icon.classList.add("fa-spin");
@@ -719,18 +725,20 @@
       try {
         const separator = url.includes("?") ? "&" : "?";
         const endpoint = `${url}${separator}action=getAll&_ts=${Date.now()}`;
-        const response = await fetch(endpoint, { method: "GET", mode: "cors", redirect: "follow" });
+        const response = await fetch(endpoint, { method: "GET", mode: "cors", redirect: "follow", cache: "no-store" });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         const result = await response.json();
         if (!result || result.ok === false) throw new Error((result && result.error) || "Respons tidak valid");
 
-        applyRemotePayload(result);
+        const changed = applyRemotePayload(result);
         saveToCache();
-        renderAll();
+        if (changed || !appState.lastSnapshotHash) {
+          renderAll();
+        }
 
         const nowTime = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-        setSyncStatus("ok", `Tersinkron (${nowTime})`);
+        setSyncStatus("ok", `Realtime (${nowTime})`);
         if (!silent) showAlert("success", "Data berhasil disinkronkan secara real-time dengan Spreadsheet Aplikasi Warga.");
       } catch (err) {
         setSyncStatus("error", "Gagal sinkronisasi");
@@ -748,10 +756,12 @@
         throw new Error("URL Web App Google Apps Script belum diatur.");
       }
 
+      setSyncStatus("syncing", "Menyimpan...");
       const response = await fetch(url, {
         method: "POST",
         mode: "cors",
         redirect: "follow",
+        cache: "no-store",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
@@ -763,6 +773,9 @@
       applyRemotePayload(result);
       saveToCache();
       renderAll();
+
+      const nowTime = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      setSyncStatus("ok", `Realtime (${nowTime})`);
       return result;
     }
 
@@ -799,6 +812,10 @@
       }
 
       recomputeLocalSummary();
+      const nextHash = JSON.stringify(appState.data);
+      const hasChanged = nextHash !== appState.lastSnapshotHash;
+      appState.lastSnapshotHash = nextHash;
+      return hasChanged;
     }
 
     function recomputeLocalSummary() {
@@ -898,7 +915,6 @@
       const fileId = extractDriveFileId(rawUrl);
       return `<img src="${escapeAttr(normalized)}" data-drive-id="${escapeAttr(fileId)}" data-fallback-step="0" onerror="handleDriveImgError(this)" alt="${escapeAttr(altText)}" loading="lazy" class="${extraClass}" />`;
     }
-
     function parsePhotoCandidate(raw) {
       const str = String(raw || "").trim();
       if (!str) return "";
@@ -1134,6 +1150,7 @@
         showAlert("success", "Akun pengurus berhasil dihapus.");
       } catch (e) {}
     }
+
     function renderPengurusAccountList() {
       const container = document.getElementById("pengurusAccountList");
       const list = appState.pengurusAccounts || [];
@@ -1555,7 +1572,6 @@
         }
       });
     }
-
     function renderInventaris() {
       const tbody = document.getElementById("inventarisTableBody");
       const items = (appState.data.inventaris || []).filter((item) => {
@@ -1758,6 +1774,7 @@
         `;
       }).join("");
     }
+
     function renderGaleri() {
       const grid = document.getElementById("galeriGrid");
       const items = appState.data.galeri || [];
@@ -2041,7 +2058,7 @@
       try {
         await postToSpreadsheet({ action: actionType, sheet: targetSheet, data: item });
         closeFormModal();
-        showAlert("success", "Data berhasil tersimpan rapi di Spreadsheet Aplikasi Warga!");
+        showAlert("success", "Data berhasil tersimpan rapi di Spreadsheet &amp; tersinkron otomatis!");
       } catch (err) {
         showAlert("error", `Gagal menyimpan: ${escapeHtml(err.message)}`);
       } finally {
