@@ -6,75 +6,85 @@
   <title>Paguyuban Warga RT 005 / RW 011 Mulyaharja</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <style>
-    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    .nav-btn.active { border-bottom: 3px solid #1d4ed8; color: #1d4ed8; font-weight: 700; background: #eff6ff; }
-    .img-cover-safe { width: 100%; height: 100%; object-fit: cover; display: block; }
-    #splashScreen { transition: opacity 0.35s ease, visibility 0.35s ease; }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .nav-btn.active {
+      color: #1d4ed8;
+      border-bottom: 3px solid #1d4ed8;
+      font-weight: 700;
+      background-color: #eff6ff;
+    }
+    .img-cover-safe { width: 100%; height: 100%; object-fit: cover; }
+    #splashScreen { transition: opacity 0.45s ease, visibility 0.45s ease; }
     #splashScreen.splash-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
   <!-- SPLASH SCREEN -->
-  <div id="splashScreen" class="fixed inset-0 z-50 bg-gradient-to-br from-blue-950 via-blue-900 to-sky-800 flex flex-col items-center justify-center p-6 text-white">
-    <div class="w-20 h-20 rounded-2xl bg-white p-2 shadow-xl mb-4 flex items-center justify-center overflow-hidden">
-      <img data-asset="logo" src="./Logo.jpg" alt="Logo RT 005" class="w-full h-full object-contain" />
+  <div id="splashScreen" class="fixed inset-0 z-[100] bg-gradient-to-br from-blue-950 via-slate-900 to-sky-900 text-white flex flex-col items-center justify-center p-6 text-center">
+    <div class="w-24 h-24 rounded-3xl overflow-hidden bg-white shadow-2xl border-2 border-blue-400/50 mb-4 flex items-center justify-center">
+      <img data-asset="logo" src="./Logo.jpg" alt="Logo RT 005" class="w-full h-full object-cover" />
     </div>
-    <h1 class="text-xl sm:text-2xl font-bold text-center">Paguyuban Warga RT 005 / RW 011</h1>
-    <p class="text-xs sm:text-sm text-sky-200 mt-1 text-center">Kelurahan Mulyaharja • Transparansi Kas, Inventaris &amp; Dokumentasi Warga Digital</p>
-    <div class="w-56 h-1.5 bg-white/20 rounded-full overflow-hidden mt-5">
-      <div id="splashBar" class="h-full bg-emerald-400 w-1/4 transition-all duration-700 rounded-full"></div>
+    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Paguyuban Warga</h1>
+    <p class="text-xs sm:text-sm text-sky-200 mt-1">RT 005 / RW 011 Mulyaharja</p>
+    <div class="w-48 h-1.5 bg-white/20 rounded-full overflow-hidden mt-5">
+      <div id="splashBar" class="h-full bg-emerald-400 w-1/4 transition-all duration-1000"></div>
     </div>
-    <p class="text-xs text-sky-100/80 mt-2.5">Menghubungkan ke database warga...</p>
   </div>
 
-  <!-- HEADER & NAVIGATION -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-xl border border-slate-200 bg-slate-50 p-1 flex items-center justify-center overflow-hidden shrink-0">
-          <img data-asset="logo" src="./Logo.jpg" alt="Logo Paguyuban Warga" class="w-full h-full object-contain" />
+  <!-- HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-2xl overflow-hidden bg-blue-50 border border-slate-200 shrink-0 flex items-center justify-center">
+          <img data-asset="logo" src="./Logo.jpg" alt="Logo RT 005" class="w-full h-full object-cover" />
         </div>
-        <div>
-          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Paguyuban Warga</h1>
-          <div class="flex items-center gap-1.5 text-xs text-slate-500 mt-0.5">
-            <span id="syncDot" class="inline-block w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
-            <span id="syncStatusText">Menyinkronkan...</span>
+        <div class="min-w-0">
+          <h1 class="font-extrabold text-base sm:text-lg text-slate-900 truncate leading-tight">
+            Paguyuban Warga
+          </h1>
+          <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
+            <span id="syncDot" class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+            <span id="syncStatusText" class="truncate">Menyinkronkan...</span>
           </div>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 flex-wrap">
-        <button type="button" onclick="manualSync()" title="Sinkronkan Sekarang" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
-          <i id="syncIcon" class="fa-solid fa-rotate"></i>
-          <span class="hidden sm:inline">Sinkron</span>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="manualSync()" title="Sinkronkan Ulang"
+          class="p-2.5 rounded-full border border-slate-200 text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+          <i id="syncIcon" class="fa-solid fa-rotate text-xs sm:text-sm"></i>
         </button>
 
+        <!-- MENU KHUSUS KETUA RT -->
         <div id="rtMenuWrapper" class="relative hidden">
-          <button type="button" onclick="toggleRtDropdown(event)" title="Menu Ketua RT" class="px-3 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
-            <i class="fa-solid fa-ellipsis-vertical"></i>
-            <span class="hidden sm:inline">Menu RT</span>
+          <button type="button" onclick="toggleRtDropdown(event)" title="Pengaturan Ketua RT"
+            class="p-2.5 rounded-full border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 transition cursor-pointer">
+            <i class="fa-solid fa-gear text-xs sm:text-sm"></i>
           </button>
-          <div id="rtDropdownMenu" class="hidden absolute right-0 mt-2 w-60 bg-white rounded-2xl shadow-xl border border-slate-200 py-1.5 z-40 text-xs">
-            <button type="button" onclick="closeRtDropdown(); openPengurusAccountModal();" class="w-full px-4 py-2.5 text-left hover:bg-slate-50 flex items-center gap-2.5 text-slate-700 font-medium">
-              <i class="fa-solid fa-user-shield text-blue-600 w-4"></i> Kelola Akun Pengurus
+          <div id="rtDropdownMenu" class="hidden absolute right-0 mt-2 w-60 bg-white rounded-2xl shadow-xl border border-slate-200 py-1.5 z-50 text-xs">
+            <button type="button" onclick="closeRtDropdown(); openPengurusAccountModal();" class="w-full text-left px-4 py-2.5 hover:bg-slate-50 flex items-center gap-2.5 font-semibold text-slate-700">
+              <i class="fa-solid fa-user-shield text-blue-600"></i> Kelola Akun Pengurus
             </button>
-            <button type="button" onclick="closeRtDropdown(); openSettingsModal();" class="w-full px-4 py-2.5 text-left hover:bg-slate-50 flex items-center gap-2.5 text-slate-700 font-medium">
-              <i class="fa-solid fa-database text-emerald-600 w-4"></i> Pengaturan Koneksi &amp; Sync
+            <button type="button" onclick="closeRtDropdown(); openSettingsModal();" class="w-full text-left px-4 py-2.5 hover:bg-slate-50 flex items-center gap-2.5 font-semibold text-slate-700">
+              <i class="fa-solid fa-database text-emerald-600"></i> Pengaturan URL Database
             </button>
           </div>
         </div>
 
-        <button id="roleModeBtn" type="button" onclick="handleRoleClick()" class="px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-red-600 hover:bg-red-700 border-2 border-red-300 text-white text-xs sm:text-sm font-extrabold tracking-wide shadow-md transition flex items-center gap-2 cursor-pointer">
-          <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+        <!-- TOMBOL MODE WARGA / PENGURUS / KETUA RT -->
+        <button id="roleModeBtn" type="button" onclick="handleRoleClick()"
+          class="px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-red-600 hover:bg-red-700 border-2 border-red-300 text-white text-xs sm:text-sm font-extrabold tracking-wide shadow-md transition flex items-center gap-2 cursor-pointer">
+          <span class="w-2.5 h-2.5 rounded-full bg-white inline-block"></span>
           <span id="roleModeText">Mode Warga</span>
         </button>
       </div>
     </div>
 
-    <nav class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto border-t border-slate-100">
+    <!-- NAVIGATION TABS -->
+    <nav class="max-w-7xl mx-auto px-2 sm:px-6 flex items-center gap-1 overflow-x-auto border-t border-slate-100">
       <button type="button" data-tab="beranda" onclick="switchTab('beranda')" class="nav-btn active px-3.5 py-2.5 text-xs sm:text-sm whitespace-nowrap flex items-center gap-1.5">
         <i class="fa-solid fa-house"></i> Beranda
       </button>
@@ -98,6 +108,7 @@
       </button>
     </nav>
   </header>
+
   <!-- ALERT BANNER -->
   <div id="alertBanner" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4">
     <div id="alertBox" class="rounded-xl p-3.5 text-sm flex items-start justify-between gap-3 border">
@@ -173,7 +184,7 @@
       <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="font-bold text-slate-800 text-base">Grafik Keuangan Bulanan (Rekap_Bulanan &amp; Kas_RT)</h3>
+            <h3 class="font-bold text-slate-800 text-base">Grafik Keuangan Bulanan (Rekap_Bulanan)</h3>
             <p class="text-xs text-slate-500">Perbandingan Total Masuk, Total Keluar &amp; Saldo Akhir tiap bulan</p>
           </div>
           <button type="button" onclick="switchTab('kas')" class="text-xs text-blue-700 hover:underline font-semibold">Lihat Tabel Lengkap</button>
@@ -346,6 +357,7 @@
       </div>
       <div id="undanganList" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
     </section>
+
     <!-- TAB 6: ASPIRASI -->
     <section id="tab-aspirasi" class="tab-panel hidden space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
@@ -450,7 +462,6 @@
       <div class="space-y-2 max-h-60 overflow-y-auto" id="pengurusAccountList"></div>
     </div>
   </div>
-
   <!-- MODAL PENGATURAN URL APPS SCRIPT & SYNC -->
   <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200">
@@ -505,7 +516,7 @@
   </div>
 
   <script>
-    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwLkK9J-dzkyE7LDaTdqYYQ4ifnm6X1tVHM_dqZYd0Bk5rvLB9ma8aUe-ad1EOerfgU5g/exec";
+    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby_Xq0Zvjtn_Xd9y46YOjZ00r-OOffkGxLsewgfarHUixUKpgAmPlYAoUWguvvRtYSsdA/exec";
     const KETUA_RT_PASSWORD = "080309";
     const STORAGE_KEYS = {
       SCRIPT_URL: "rt005_apps_script_url_v10",
@@ -634,7 +645,7 @@
         setTimeout(() => {
           clearTimeout(safetySplashTimer);
           hideSplashScreen();
-        }, 1600);
+        }, 1500);
 
         updateRoleUI();
         loadFromCache();
@@ -730,6 +741,7 @@
         hideSplashScreen();
       }
     }
+
     async function postToSpreadsheet(payload) {
       const url = getScriptUrl();
       if (!url) {
@@ -755,21 +767,37 @@
     }
 
     function applyRemotePayload(result) {
-      if (result.data) {
-        const d = result.data;
-        appState.data.kas = Array.isArray(d.kas) ? d.kas : appState.data.kas;
-        appState.data.rekapBulanan = Array.isArray(d.rekapBulanan) ? d.rekapBulanan : appState.data.rekapBulanan;
-        appState.data.inventaris = Array.isArray(d.inventaris) ? d.inventaris : appState.data.inventaris;
-        appState.data.pengurus = Array.isArray(d.pengurus) ? d.pengurus : appState.data.pengurus;
-        appState.data.undangan = Array.isArray(d.undangan) ? d.undangan : appState.data.undangan;
-        appState.data.aspirasi = Array.isArray(d.aspirasi) ? d.aspirasi : appState.data.aspirasi;
-        appState.data.galeri = Array.isArray(d.galeri) ? d.galeri : appState.data.galeri;
+      const d = (result && result.data && typeof result.data === "object") ? result.data : (result || {});
 
-        if (Array.isArray(d.akunPengurus)) {
-          appState.pengurusAccounts = d.akunPengurus;
-          localStorage.setItem(STORAGE_KEYS.LOCAL_PENGURUS_ACCOUNTS, JSON.stringify(d.akunPengurus));
+      const pickArray = (...candidates) => {
+        for (const c of candidates) {
+          if (Array.isArray(c)) return c;
         }
+        return null;
+      };
+
+      const kasArr = pickArray(d.kas, d.Kas_RT, d.kas_rt, d.Kas);
+      const rekapArr = pickArray(d.rekapBulanan, d.Rekap_Bulanan, d.rekap_bulanan, d.rekap);
+      const invArr = pickArray(d.inventaris, d.Inventaris);
+      const pengArr = pickArray(d.pengurus, d.Pengurus);
+      const undArr = pickArray(d.undangan, d.Undangan);
+      const aspArr = pickArray(d.aspirasi, d.Aspirasi);
+      const galArr = pickArray(d.galeri, d.Galeri);
+      const accArr = pickArray(d.akunPengurus, d.Akun_Pengurus, d.akun_pengurus);
+
+      if (kasArr) appState.data.kas = kasArr;
+      if (rekapArr) appState.data.rekapBulanan = rekapArr;
+      if (invArr) appState.data.inventaris = invArr;
+      if (pengArr) appState.data.pengurus = pengArr;
+      if (undArr) appState.data.undangan = undArr;
+      if (aspArr) appState.data.aspirasi = aspArr;
+      if (galArr) appState.data.galeri = galArr;
+
+      if (accArr) {
+        appState.pengurusAccounts = accArr;
+        localStorage.setItem(STORAGE_KEYS.LOCAL_PENGURUS_ACCOUNTS, JSON.stringify(accArr));
       }
+
       recomputeLocalSummary();
     }
 
@@ -1093,6 +1121,7 @@
         showAlert("error", `Tersimpan lokal, namun gagal sinkron ke server: ${escapeHtml(err.message)}`);
       }
     }
+
     async function deletePengurusAccount(id) {
       if (!isKetuaRT()) return;
       if (!confirm("Hapus akun dan password pengurus ini?")) return;
@@ -1105,7 +1134,6 @@
         showAlert("success", "Akun pengurus berhasil dihapus.");
       } catch (e) {}
     }
-
     function renderPengurusAccountList() {
       const container = document.getElementById("pengurusAccountList");
       const list = appState.pengurusAccounts || [];
@@ -1336,34 +1364,26 @@
         });
       }
 
-      const allKeysSet = new Set();
-      const rekapMapByKey = {};
-
-      rekapRows.forEach((r) => {
+      let runningSaldo = 0;
+      return rekapRows.map((r) => {
         const rawPeriode = getField(r, ["Periode", "periode"], "");
         const key = extractYearMonthKey(rawPeriode);
-        if (key) {
-          allKeysSet.add(key);
-          rekapMapByKey[key] = r;
-        }
-      });
-
-      Object.keys(kasByMonth).forEach((k) => allKeysSet.add(k));
-      const sortedKeys = Array.from(allKeysSet).sort();
-
-      let runningSaldo = 0;
-      return sortedKeys.map((key) => {
-        const r = rekapMapByKey[key] || {};
-        const rawPeriode = getField(r, ["Periode", "periode"], key);
         const sheetMasuk = parseNumber(getField(r, ["Total_Masuk", "total_masuk"], 0));
         const sheetKeluar = parseNumber(getField(r, ["Total_Keluar", "total_keluar"], 0));
-        const fromKas = kasByMonth[key];
+        const sheetSaldo = parseNumber(getField(r, ["Saldo_Akhir", "saldo_akhir"], 0));
 
+        const fromKas = kasByMonth[key];
         const hasSheetTx = sheetMasuk !== 0 || sheetKeluar !== 0;
+
         const totalMasuk = hasSheetTx ? sheetMasuk : (fromKas ? fromKas.masuk : 0);
         const totalKeluar = hasSheetTx ? sheetKeluar : (fromKas ? fromKas.keluar : 0);
         const selisih = totalMasuk - totalKeluar;
-        runningSaldo += selisih;
+
+        if (hasSheetTx && sheetSaldo !== 0) {
+          runningSaldo = sheetSaldo;
+        } else {
+          runningSaldo += selisih;
+        }
 
         return Object.assign({}, r, {
           Periode: rawPeriode || key,
@@ -1476,6 +1496,7 @@
       }
       return s;
     }
+
     function renderChartInstance(canvasId, chartKey, sourceRows, isRekap) {
       const canvas = document.getElementById(canvasId);
       if (!canvas || typeof Chart === "undefined") return;
@@ -1737,7 +1758,6 @@
         `;
       }).join("");
     }
-
     function renderGaleri() {
       const grid = document.getElementById("galeriGrid");
       const items = appState.data.galeri || [];
@@ -2115,7 +2135,3 @@
   </script>
 </body>
 </html>
-
-
-
-
