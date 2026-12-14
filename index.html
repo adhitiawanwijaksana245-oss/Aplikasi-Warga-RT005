@@ -1321,9 +1321,99 @@
       }
     }
 
+    function extractYearMonthKey(val) {
+      const s = String(val || "").trim();
+      if (!s) return "";
+      const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})T/);
+      if (isoMatch) {
+        const dt = new Date(Date.UTC(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]), 17, 0, 0));
+        if (!isNaN(dt.getTime())) {
+          const y = dt.getUTCFullYear();
+          const m = String(dt.getUTCMonth() + 1).padStart(2, "0");
+          return `${y}-${m}`;
+        }
+      }
+      const ymMatch = s.match(/^(\d{4})[-/](\d{1,2})/);
+      if (ymMatch) {
+        return `${ymMatch[1]}-${String(Number(ymMatch[2])).padStart(2, "0")}`;
+      }
+      return s;
+    }
+
+    function buildEffectiveRekapRows() {
+      const kasRows = appState.data.kas || [];
+      const rekapRows = appState.data.rekapBulanan || [];
+
+      const kasByMonth = {};
+      kasRows.forEach((r) => {
+        const ket = String(getField(r, ["Keterangan", "keterangan"], "")).toLowerCase();
+        if (ket.includes("total") || ket.includes("jumlah")) return;
+
+        const rawPeriod = getField(r, ["periode-bulan", "periode_bulan", "Periode_Bulan", "Tanggal", "tanggal"], "");
+        const key = extractYearMonthKey(rawPeriod);
+        if (!key) return;
+
+        if (!kasByMonth[key]) {
+          kasByMonth[key] = { masuk: 0, keluar: 0 };
+        }
+        kasByMonth[key].masuk += parseNumber(getField(r, ["Masuk", "masuk", "Pemasukan", "pemasukan"], 0));
+        kasByMonth[key].keluar += parseNumber(getField(r, ["Keluar", "keluar", "Pengeluaran", "pengeluaran"], 0));
+      });
+
+      if (rekapRows.length === 0) {
+        const keys = Object.keys(kasByMonth).sort();
+        let runningSaldo = 0;
+        return keys.map((k) => {
+          const m = kasByMonth[k].masuk;
+          const out = kasByMonth[k].keluar;
+          const selisih = m - out;
+          runningSaldo += selisih;
+          return {
+            Periode: k,
+            Bulan: formatMonthLabel(`${k}-01T17:00:00.000Z`) || k,
+            Total_Masuk: m,
+            Total_Keluar: out,
+            Selisih_Bulan_Ini: selisih,
+            Saldo_Akhir: runningSaldo
+          };
+        });
+      }
+
+      let runningSaldo = 0;
+      return rekapRows.map((r) => {
+        const rawPeriode = getField(r, ["Periode", "periode"], "");
+        const key = extractYearMonthKey(rawPeriode);
+        const sheetMasuk = parseNumber(getField(r, ["Total_Masuk", "total_masuk"], 0));
+        const sheetKeluar = parseNumber(getField(r, ["Total_Keluar", "total_keluar"], 0));
+        const sheetSaldo = parseNumber(getField(r, ["Saldo_Akhir", "saldo_akhir"], 0));
+
+        const fromKas = kasByMonth[key];
+        const hasSheetTx = sheetMasuk !== 0 || sheetKeluar !== 0;
+
+        const totalMasuk = hasSheetTx ? sheetMasuk : (fromKas ? fromKas.masuk : 0);
+        const totalKeluar = hasSheetTx ? sheetKeluar : (fromKas ? fromKas.keluar : 0);
+        const selisih = totalMasuk - totalKeluar;
+
+        if (hasSheetTx && sheetSaldo !== 0) {
+          runningSaldo = sheetSaldo;
+        } else {
+          runningSaldo += selisih;
+        }
+
+        return Object.assign({}, r, {
+          Periode: rawPeriode || key,
+          Bulan: getField(r, ["Bulan", "bulan"], formatMonthLabel(`${key}-01T17:00:00.000Z`) || key),
+          Total_Masuk: totalMasuk,
+          Total_Keluar: totalKeluar,
+          Selisih_Bulan_Ini: selisih,
+          Saldo_Akhir: runningSaldo
+        });
+      });
+    }
+
     function renderKas() {
       const rows = appState.data.kas || [];
-      const rekapRows = appState.data.rekapBulanan || [];
+      const rekapRows = buildEffectiveRekapRows();
 
       document.getElementById("kasTotalMasuk").textContent = formatRupiah(appState.summary.totalMasuk || 0);
       document.getElementById("kasTotalKeluar").textContent = formatRupiah(appState.summary.totalKeluar || 0);
@@ -1358,6 +1448,56 @@
           `;
         }).join("");
       }
+
+      const tbody = document.getElementById("kasTableBody");
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="px-4 py-6 text-center text-slate-400">Belum ada data transaksi di sheet Kas_RT.</td></tr>`;
+      } else {
+        let runningBalance = 0;
+        tbody.innerHTML = rows.map((r) => {
+          const m = parseNumber(getField(r, ["Masuk", "masuk", "Pemasukan", "pemasukan"], 0));
+          const k = parseNumber(getField(r, ["Keluar", "keluar", "Pengeluaran", "pengeluaran"], 0));
+          runningBalance += (m - k);
+          const rawSaldo = getField(r, ["Saldo", "saldo"], "");
+          const s = rawSaldo !== "" ? parseNumber(rawSaldo) : runningBalance;
+          const photoUrl = resolvePhotoUrl(r);
+          const viewLink = getDriveViewLink(photoUrl);
+          const rowId = getField(r, ["ID", "id"], "");
+          const tanggal = formatDateCell(getField(r, ["Tanggal", "tanggal"], "-"));
+          const periodeBulan = formatMonthLabel(getField(r, ["periode-bulan", "periode_bulan", "Periode_Bulan"], "-"));
+          const kategori = getField(r, ["Kategori", "kategori"], "Kas RT");
+          const ket = getField(r, ["Keterangan", "keterangan"], "-");
+
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-3 whitespace-nowrap text-xs text-slate-600">${escapeHtml(tanggal)}</td>
+              <td class="px-4 py-3 whitespace-nowrap text-xs text-slate-600">${escapeHtml(periodeBulan)}</td>
+              <td class="px-4 py-3 whitespace-nowrap text-xs font-medium text-slate-700">${escapeHtml(kategori)}</td>
+              <td class="px-4 py-3 font-medium text-slate-800">${escapeHtml(ket)}</td>
+              <td class="px-4 py-3 whitespace-nowrap text-right font-semibold text-emerald-700">${m > 0 ? formatRupiah(m) : "-"}</td>
+              <td class="px-4 py-3 whitespace-nowrap text-right font-semibold text-rose-600">${k > 0 ? formatRupiah(k) : "-"}</td>
+              <td class="px-4 py-3 whitespace-nowrap text-right font-semibold text-blue-700">${formatRupiah(s)}</td>
+              <td class="px-4 py-3 text-center">
+                ${photoUrl ? `<a href="${escapeAttr(viewLink)}" target="_blank" class="inline-flex items-center gap-1.5 text-blue-600 hover:underline text-xs font-medium">${renderSmartImg(photoUrl, "Bukti", "w-8 h-8 rounded object-cover border border-slate-200")}<span>Lihat</span></a>` : `<span class="text-slate-300">-</span>`}
+              </td>
+              <td class="px-4 py-3 text-center whitespace-nowrap rt-only ${isKetuaRT() ? "" : "hidden"}">
+                <button type="button" onclick='openEditModal("kas", ${JSON.stringify(r).replace(/'/g, "&#39;")})' class="text-amber-600 hover:text-amber-800 text-xs mr-2" title="Edit">
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+                <button type="button" onclick="deleteItem('kas', '${escapeAttr(rowId)}', '', '${escapeAttr(ket)}')" class="text-rose-600 hover:text-rose-800 text-xs" title="Hapus">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      const chartSource = rekapRows.length > 0 ? rekapRows : rows;
+      const isRekap = rekapRows.length > 0;
+      renderChartInstance("kasChartCanvas", "kasChart", chartSource, isRekap);
+      renderChartInstance("homeKasChartCanvas", "homeKasChart", chartSource, isRekap);
+    }
 
       const tbody = document.getElementById("kasTableBody");
       if (rows.length === 0) {
