@@ -1295,21 +1295,29 @@
         undanganBox.innerHTML = `<p class="text-xs text-slate-400">Belum ada undangan atau jadwal kegiatan.</p>`;
       } else {
         undanganBox.innerHTML = undanganItems.map((u) => {
-          const judul = getField(u, ["Judul", "judul"], "Kegiatan Warga");
-          const tanggal = formatDateCell(getField(u, ["Tanggal", "tanggal"], ""));
-          const waktu = getField(u, ["Waktu", "waktu"], "");
-          const lokasi = getField(u, ["Lokasi", "lokasi"], "");
-          return `
-            <div onclick="switchTab('undangan')" class="cursor-pointer p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50/50 transition">
-              <div class="font-semibold text-sm text-slate-800">${escapeHtml(judul)}</div>
+        const photo = resolvePhotoUrl(u);
+        const judul = getField(u, ["Judul", "judul"], "Kegiatan Warga");
+        const tanggal = formatDateCell(getField(u, ["Tanggal", "tanggal"], ""));
+        const waktu = getField(u, ["Waktu", "waktu"], "");
+        const lokasi = getField(u, ["Lokasi", "lokasi"], "");
+        return `
+          <div onclick="switchTab('undangan')" class="cursor-pointer p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50/50 transition flex items-start gap-3">
+            ${photo ? `
+              <div class="w-20 h-14 rounded-lg overflow-hidden bg-slate-200 border border-slate-200 shrink-0">
+                ${renderSmartImg(photo, judul, "img-cover-safe")}
+              </div>
+            ` : ""}
+            <div class="min-w-0 flex-1">
+              <div class="font-semibold text-sm text-slate-800 truncate">${escapeHtml(judul)}</div>
               <div class="text-xs text-slate-500 mt-0.5">
                 ${escapeHtml(tanggal)}
                 ${waktu ? ` • ${escapeHtml(waktu)}` : ""}
                 ${lokasi ? ` • ${escapeHtml(lokasi)}` : ""}
               </div>
             </div>
-          `;
-        }).join("");
+          </div>
+        `;
+      }).join("");
       }
     }
 
