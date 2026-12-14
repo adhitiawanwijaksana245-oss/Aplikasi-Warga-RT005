@@ -109,6 +109,7 @@
             </div>
           </div>
         </div>
+
         <!-- TOMBOL MODE BERBENTUK LINGKARAN/PIL MERAH -->
         <button id="roleModeBtn" type="button" onclick="handleRoleClick()"
           class="px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-red-600 hover:bg-red-700 border-2 border-red-300 text-white text-xs sm:text-sm font-extrabold tracking-wide shadow-md transition flex items-center gap-2 cursor-pointer">
@@ -504,7 +505,6 @@
       <div class="space-y-2 max-h-60 overflow-y-auto" id="pengurusAccountList"></div>
     </div>
   </div>
-
   <!-- MODAL PENGATURAN URL APPS SCRIPT & SYNC -->
   <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200">
@@ -562,10 +562,10 @@
     const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyA1LaSD7839e2E67fOjnjBTG1A2bd15Hgp0VSFcgQzqR-m5fJRrBngouYDpa89FXexkQ/exec";
     const KETUA_RT_PASSWORD = "080309";
     const STORAGE_KEYS = {
-      SCRIPT_URL: "rt005_apps_script_url_v4",
-      CACHE_DATA: "rt005_cache_data_v4",
-      ROLE_SESSION: "rt005_role_session_v4",
-      LOCAL_PENGURUS_ACCOUNTS: "rt005_pengurus_accounts_v4"
+      SCRIPT_URL: "rt005_apps_script_url_v5",
+      CACHE_DATA: "rt005_cache_data_v5",
+      ROLE_SESSION: "rt005_role_session_v5",
+      LOCAL_PENGURUS_ACCOUNTS: "rt005_pengurus_accounts_v5"
     };
     const AUTO_SYNC_INTERVAL_MS = 10000;
 
@@ -610,6 +610,30 @@
         totalUnitInventaris: 0
       }
     };
+
+    /* ============================================================================
+       HELPER FLEKSIBEL UNTUK MEMBACA HEADER HURUF KECIL / BESAR / UNDERSCORE / STRIP
+       ============================================================================ */
+    function getField(obj, keys, fallback = "") {
+      if (!obj || typeof obj !== "object") return fallback;
+      for (const k of keys) {
+        if (obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== "") {
+          return obj[k];
+        }
+      }
+      const normalizedMap = {};
+      Object.keys(obj).forEach((rawKey) => {
+        const norm = rawKey.toLowerCase().replace(/[\s-]+/g, "_");
+        normalizedMap[norm] = obj[rawKey];
+      });
+      for (const k of keys) {
+        const norm = String(k).toLowerCase().replace(/[\s-]+/g, "_");
+        if (normalizedMap[norm] !== undefined && normalizedMap[norm] !== null && String(normalizedMap[norm]).trim() !== "") {
+          return normalizedMap[norm];
+        }
+      }
+      return fallback;
+    }
 
     function isKetuaRT() { return appState.role === "ketua_rt"; }
     function isPengurus() { return appState.role === "pengurus"; }
@@ -804,27 +828,27 @@
 
       if (kasRows.length > 0) {
         kasRows.forEach((r) => {
-          const ket = String(r.Keterangan || "").toLowerCase();
+          const ket = String(getField(r, ["Keterangan", "keterangan"], "")).toLowerCase();
           if (ket.includes("total") || ket.includes("jumlah")) return;
-          totalMasuk += parseNumber(r.Masuk);
-          totalKeluar += parseNumber(r.Keluar);
+          totalMasuk += parseNumber(getField(r, ["Masuk", "masuk", "Pemasukan", "pemasukan"], 0));
+          totalKeluar += parseNumber(getField(r, ["Keluar", "keluar", "Pengeluaran", "pengeluaran"], 0));
         });
       } else if (rekapRows.length > 0) {
         rekapRows.forEach((r) => {
-          const periode = String(r.Periode || r.Bulan || "").toLowerCase();
+          const periode = String(getField(r, ["Periode", "periode", "Bulan", "bulan"], "")).toLowerCase();
           if (periode.includes("total") || periode.includes("jumlah")) return;
-          totalMasuk += parseNumber(r.Total_Masuk);
-          totalKeluar += parseNumber(r.Total_Keluar);
+          totalMasuk += parseNumber(getField(r, ["Total_Masuk", "total_masuk"], 0));
+          totalKeluar += parseNumber(getField(r, ["Total_Keluar", "total_keluar"], 0));
         });
       }
 
       const saldoKas = totalMasuk - totalKeluar;
 
       const invRows = (appState.data.inventaris || []).filter((item) => {
-        const ket = String(item.Keterangan || "").trim();
+        const ket = String(getField(item, ["Keterangan", "keterangan"], "")).trim();
         return ket !== "" && ket.toLowerCase() !== "keterangan";
       });
-      const totalUnit = invRows.reduce((sum, item) => sum + parseNumber(item.Jumlah), 0);
+      const totalUnit = invRows.reduce((sum, item) => sum + parseNumber(getField(item, ["Jumlah", "jumlah"], 0)), 0);
 
       appState.summary.totalMasuk = totalMasuk;
       appState.summary.totalKeluar = totalKeluar;
@@ -833,6 +857,9 @@
       appState.summary.totalUnitInventaris = totalUnit;
     }
 
+    /* ============================================================================
+       EKSTRAKTOR & RENDERER FOTO GOOGLE DRIVE (ANTI BROKEN IMAGE)
+       ============================================================================ */
     function extractDriveFileId(url) {
       const u = String(url || "").trim();
       if (!u) return "";
@@ -912,16 +939,25 @@
       if (!item || typeof item !== "object") return [];
       const urls = [];
       const explicitKeys = [
-        "Foto", "bukti-foto", "buktiFoto",
-        "Foto_1", "Foto_2", "Foto_3", "Foto_4", "Foto_5",
-        "Foto_6", "Foto_7", "Foto_8", "Foto_9", "Foto_10",
-        "Foto_Masalah_1", "Foto_Masalah_2", "Foto_Masalah_3", "Foto_Masalah_4", "Foto_Masalah_5",
-        "Foto_Pengerjaan_1", "Foto_Pengerjaan_2", "Foto_Pengerjaan_3", "Foto_Pengerjaan_4", "Foto_Pengerjaan_5"
+        "Foto", "foto", "bukti-foto", "bukti_foto", "buktiFoto", "gambar", "Gambar", "image", "Image", "url_foto", "link_foto",
+        "Foto_1", "foto_1", "Foto_2", "foto_2", "Foto_3", "foto_3", "Foto_4", "foto_4", "Foto_5", "foto_5",
+        "Foto_6", "foto_6", "Foto_7", "foto_7", "Foto_8", "foto_8", "Foto_9", "foto_9", "Foto_10", "foto_10",
+        "Foto_Masalah_1", "foto_masalah_1", "Foto_Masalah_2", "foto_masalah_2", "Foto_Masalah_3", "foto_masalah_3", "Foto_Masalah_4", "foto_masalah_4", "Foto_Masalah_5", "foto_masalah_5",
+        "Foto_Pengerjaan_1", "foto_pengerjaan_1", "Foto_Pengerjaan_2", "foto_pengerjaan_2", "Foto_Pengerjaan_3", "foto_pengerjaan_3", "Foto_Pengerjaan_4", "foto_pengerjaan_4", "Foto_Pengerjaan_5", "foto_pengerjaan_5"
       ];
 
       explicitKeys.forEach((k) => {
         const parsed = parsePhotoCandidate(item[k]);
         if (parsed && !urls.includes(parsed)) urls.push(parsed);
+      });
+
+      // Fallback: pindai kolom lain jika nilai sel berupa URL gambar / Google Drive
+      Object.keys(item).forEach((k) => {
+        const val = String(item[k] || "").trim();
+        if (val.includes("drive.google.com") || val.includes("googleusercontent.com") || /^=IMAGE\(/i.test(val) || /^data:image\//i.test(val)) {
+          const parsed = parsePhotoCandidate(val);
+          if (parsed && !urls.includes(parsed)) urls.push(parsed);
+        }
       });
 
       return urls;
@@ -931,7 +967,9 @@
       const all = extractAllPhotoUrls(item);
       return all.length > 0 ? all[0] : "";
     }
-
+    /* ============================================================================
+       MANAJEMEN ROLE (WARGA -> PENGURUS -> KETUA RT)
+       ============================================================================ */
     function handleRoleClick() {
       if (appState.role === "warga") {
         document.getElementById("loginErrorMsg").classList.add("hidden");
@@ -965,11 +1003,11 @@
       }
 
       const matchedPengurus = (appState.pengurusAccounts || []).find(
-        (acc) => String(acc.Password || acc.password || "").trim() === pass && pass !== ""
+        (acc) => String(getField(acc, ["Password", "password"], "")).trim() === pass && pass !== ""
       );
 
       if (matchedPengurus) {
-        const uname = matchedPengurus.Username || matchedPengurus.username || "Pengurus";
+        const uname = getField(matchedPengurus, ["Username", "username"], "Pengurus");
         appState.role = "pengurus";
         appState.username = uname;
         saveRoleSession();
@@ -1035,6 +1073,9 @@
       if (menu) menu.classList.add("hidden");
     }
 
+    /* ============================================================================
+       KELOLA AKUN & PASSWORD PENGURUS (KHUSUS KETUA RT)
+       ============================================================================ */
     function openPengurusAccountModal() {
       resetPengurusAccountForm();
       renderPengurusAccountList();
@@ -1054,11 +1095,11 @@
     }
 
     function editPengurusAccount(id) {
-      const acc = (appState.pengurusAccounts || []).find((a) => String(a.ID || a.id) === String(id));
+      const acc = (appState.pengurusAccounts || []).find((a) => String(getField(a, ["ID", "id"])) === String(id));
       if (!acc) return;
-      document.getElementById("editAccountId").value = acc.ID || acc.id;
-      document.getElementById("accUsernameInput").value = acc.Username || acc.username || "";
-      document.getElementById("accPasswordInput").value = acc.Password || acc.password || "";
+      document.getElementById("editAccountId").value = getField(acc, ["ID", "id"]);
+      document.getElementById("accUsernameInput").value = getField(acc, ["Username", "username"]);
+      document.getElementById("accPasswordInput").value = getField(acc, ["Password", "password"]);
       document.getElementById("cancelEditAccBtn").classList.remove("hidden");
       document.getElementById("saveAccBtn").textContent = "Update Akun";
     }
@@ -1076,7 +1117,7 @@
       }
 
       const duplicatePass = (appState.pengurusAccounts || []).find(
-        (a) => String(a.Password || a.password).trim() === password && String(a.ID || a.id) !== editId
+        (a) => String(getField(a, ["Password", "password"])).trim() === password && String(getField(a, ["ID", "id"])) !== editId
       );
       if (duplicatePass) {
         alert("Password ini sudah dipakai pengurus lain. Setiap pengurus wajib memiliki password berbeda.");
@@ -1085,7 +1126,7 @@
 
       const id = editId || ("ACC-" + Date.now());
       const updatedList = [...(appState.pengurusAccounts || [])];
-      const idx = updatedList.findIndex((a) => String(a.ID || a.id) === String(id));
+      const idx = updatedList.findIndex((a) => String(getField(a, ["ID", "id"])) === String(id));
       const record = { ID: id, Username: username, Password: password };
 
       if (idx >= 0) updatedList[idx] = record;
@@ -1111,7 +1152,7 @@
     async function deletePengurusAccount(id) {
       if (!isKetuaRT()) return;
       if (!confirm("Hapus akun dan password pengurus ini?")) return;
-      appState.pengurusAccounts = (appState.pengurusAccounts || []).filter((a) => String(a.ID || a.id) !== String(id));
+      appState.pengurusAccounts = (appState.pengurusAccounts || []).filter((a) => String(getField(a, ["ID", "id"])) !== String(id));
       localStorage.setItem(STORAGE_KEYS.LOCAL_PENGURUS_ACCOUNTS, JSON.stringify(appState.pengurusAccounts));
       renderPengurusAccountList();
 
@@ -1129,9 +1170,9 @@
         return;
       }
       container.innerHTML = list.map((acc) => {
-        const id = acc.ID || acc.id;
-        const uname = acc.Username || acc.username;
-        const pass = acc.Password || acc.password;
+        const id = getField(acc, ["ID", "id"]);
+        const uname = getField(acc, ["Username", "username"]);
+        const pass = getField(acc, ["Password", "password"]);
         return `
           <div class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-white text-xs">
             <div>
@@ -1147,6 +1188,9 @@
       }).join("");
     }
 
+    /* ============================================================================
+       MULTI-FOTO UPLOAD & KOMPRESI OTOMATIS (5 FOTO ASPIRASI, 10 FOTO GALERI)
+       ============================================================================ */
     function handleMultiPhotoFileChange(event) {
       const files = Array.from(event.target.files || []);
       if (files.length === 0) return;
@@ -1202,6 +1246,9 @@
       });
     }
 
+    /* ============================================================================
+       RENDER SEMUA HALAMAN MENGGUNAKAN getField()
+       ============================================================================ */
     function renderAll() {
       recomputeLocalSummary();
       renderBeranda();
@@ -1219,7 +1266,7 @@
       document.getElementById("homeTotalInventaris").textContent = `${appState.summary.totalInventaris || 0} Jenis (${appState.summary.totalUnitInventaris || 0} Unit)`;
 
       const invRows = (appState.data.inventaris || []).filter((item) => {
-        const ket = String(item.Keterangan || "").trim();
+        const ket = String(getField(item, ["Keterangan", "keterangan"], "")).trim();
         return ket !== "" && ket.toLowerCase() !== "keterangan";
       });
       const homeInvList = document.getElementById("homeInventarisRincianList");
@@ -1227,9 +1274,9 @@
         homeInvList.innerHTML = `<tr><td colspan="3" class="px-3 py-4 text-center text-slate-400">Belum ada data barang inventaris.</td></tr>`;
       } else {
         homeInvList.innerHTML = invRows.map((item, idx) => {
-          const no = item.No !== undefined && item.No !== "" ? item.No : (idx + 1);
-          const ket = item.Keterangan || "-";
-          const jml = parseNumber(item.Jumlah);
+          const no = getField(item, ["No", "no"], idx + 1);
+          const ket = getField(item, ["Keterangan", "keterangan"], "-");
+          const jml = parseNumber(getField(item, ["Jumlah", "jumlah"], 0));
           return `
             <tr class="hover:bg-slate-50">
               <td class="px-2.5 py-2 text-center font-semibold text-slate-600">${escapeHtml(String(no))}</td>
@@ -1247,7 +1294,7 @@
       } else {
         galeriBox.innerHTML = galeriItems.map((item) => {
           const imgSrc = resolvePhotoUrl(item);
-          const title = item.Judul || "Dokumentasi";
+          const title = getField(item, ["Judul", "judul"], "Dokumentasi");
           return `
             <div onclick="switchTab('galeri')" class="cursor-pointer group rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
               <div class="aspect-video bg-slate-200 overflow-hidden flex items-center justify-center">
@@ -1266,16 +1313,22 @@
       if (undanganItems.length === 0) {
         undanganBox.innerHTML = `<p class="text-xs text-slate-400">Belum ada undangan atau jadwal kegiatan.</p>`;
       } else {
-        undanganBox.innerHTML = undanganItems.map((u) => `
-          <div onclick="switchTab('undangan')" class="cursor-pointer p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50/50 transition">
-            <div class="font-semibold text-sm text-slate-800">${escapeHtml(u.Judul || "Kegiatan Warga")}</div>
-            <div class="text-xs text-slate-500 mt-0.5">
-              ${escapeHtml(formatDateCell(u.Tanggal || ""))}
-              ${u.Waktu ? ` • ${escapeHtml(u.Waktu)}` : ""}
-              ${u.Lokasi ? ` • ${escapeHtml(u.Lokasi)}` : ""}
+        undanganBox.innerHTML = undanganItems.map((u) => {
+          const judul = getField(u, ["Judul", "judul"], "Kegiatan Warga");
+          const tanggal = formatDateCell(getField(u, ["Tanggal", "tanggal"], ""));
+          const waktu = getField(u, ["Waktu", "waktu"], "");
+          const lokasi = getField(u, ["Lokasi", "lokasi"], "");
+          return `
+            <div onclick="switchTab('undangan')" class="cursor-pointer p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50/50 transition">
+              <div class="font-semibold text-sm text-slate-800">${escapeHtml(judul)}</div>
+              <div class="text-xs text-slate-500 mt-0.5">
+                ${escapeHtml(tanggal)}
+                ${waktu ? ` • ${escapeHtml(waktu)}` : ""}
+                ${lokasi ? ` • ${escapeHtml(lokasi)}` : ""}
+              </div>
             </div>
-          </div>
-        `).join("");
+          `;
+        }).join("");
       }
     }
 
@@ -1291,20 +1344,29 @@
       if (rekapRows.length === 0) {
         rekapBody.innerHTML = `<tr><td colspan="7" class="px-3 py-4 text-center text-slate-400">Belum ada data di sheet Rekap_Bulanan.</td></tr>`;
       } else {
-        rekapBody.innerHTML = rekapRows.map((r, idx) => `
-          <tr class="hover:bg-slate-50">
-            <td class="px-3 py-2 font-medium text-slate-700">${escapeHtml(r.Periode || "-")}</td>
-            <td class="px-3 py-2 text-slate-700">${escapeHtml(r.Bulan || "-")}</td>
-            <td class="px-3 py-2 text-right font-semibold text-emerald-700">${formatRupiah(parseNumber(r.Total_Masuk))}</td>
-            <td class="px-3 py-2 text-right font-semibold text-rose-600">${formatRupiah(parseNumber(r.Total_Keluar))}</td>
-            <td class="px-3 py-2 text-right text-slate-700">${formatRupiah(parseNumber(r.Selisih_Bulan_Ini))}</td>
-            <td class="px-3 py-2 text-right font-bold text-blue-700">${formatRupiah(parseNumber(r.Saldo_Akhir))}</td>
-            <td class="px-3 py-2 text-center rt-only ${isKetuaRT() ? "" : "hidden"}">
-              <button type="button" onclick='openEditModal("rekap", ${JSON.stringify(r).replace(/'/g, "&#39;")})' class="text-amber-600 hover:underline mr-2 text-xs">Edit</button>
-              <button type="button" onclick="deleteItem('rekap', '${escapeAttr(r.Periode || idx)}', '', '${escapeAttr(r.Bulan || r.Periode)}')" class="text-rose-600 hover:underline text-xs">Hapus</button>
-            </td>
-          </tr>
-        `).join("");
+        rekapBody.innerHTML = rekapRows.map((r, idx) => {
+          const periode = getField(r, ["Periode", "periode"], "-");
+          const bulan = getField(r, ["Bulan", "bulan"], "-");
+          const tMasuk = parseNumber(getField(r, ["Total_Masuk", "total_masuk"], 0));
+          const tKeluar = parseNumber(getField(r, ["Total_Keluar", "total_keluar"], 0));
+          const selisih = parseNumber(getField(r, ["Selisih_Bulan_Ini", "selisih_bulan_ini"], tMasuk - tKeluar));
+          const saldoAkhir = parseNumber(getField(r, ["Saldo_Akhir", "saldo_akhir"], 0));
+
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="px-3 py-2 font-medium text-slate-700">${escapeHtml(periode)}</td>
+              <td class="px-3 py-2 text-slate-700">${escapeHtml(bulan)}</td>
+              <td class="px-3 py-2 text-right font-semibold text-emerald-700">${formatRupiah(tMasuk)}</td>
+              <td class="px-3 py-2 text-right font-semibold text-rose-600">${formatRupiah(tKeluar)}</td>
+              <td class="px-3 py-2 text-right text-slate-700">${formatRupiah(selisih)}</td>
+              <td class="px-3 py-2 text-right font-bold text-blue-700">${formatRupiah(saldoAkhir)}</td>
+              <td class="px-3 py-2 text-center rt-only ${isKetuaRT() ? "" : "hidden"}">
+                <button type="button" onclick='openEditModal("rekap", ${JSON.stringify(r).replace(/'/g, "&#39;")})' class="text-amber-600 hover:underline mr-2 text-xs">Edit</button>
+                <button type="button" onclick="deleteItem('rekap', '${escapeAttr(periode || idx)}', '', '${escapeAttr(bulan || periode)}')" class="text-rose-600 hover:underline text-xs">Hapus</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
       }
 
       const tbody = document.getElementById("kasTableBody");
@@ -1313,20 +1375,24 @@
       } else {
         let runningBalance = 0;
         tbody.innerHTML = rows.map((r) => {
-          const m = parseNumber(r.Masuk);
-          const k = parseNumber(r.Keluar);
+          const m = parseNumber(getField(r, ["Masuk", "masuk", "Pemasukan", "pemasukan"], 0));
+          const k = parseNumber(getField(r, ["Keluar", "keluar", "Pengeluaran", "pengeluaran"], 0));
           runningBalance += (m - k);
-          const s = (r.Saldo !== "" && r.Saldo !== undefined && r.Saldo !== null) ? parseNumber(r.Saldo) : runningBalance;
+          const rawSaldo = getField(r, ["Saldo", "saldo"], "");
+          const s = rawSaldo !== "" ? parseNumber(rawSaldo) : runningBalance;
           const photoUrl = resolvePhotoUrl(r);
           const viewLink = getDriveViewLink(photoUrl);
-          const rowId = r.ID || "";
-          const ket = r.Keterangan || "-";
+          const rowId = getField(r, ["ID", "id"], "");
+          const tanggal = formatDateCell(getField(r, ["Tanggal", "tanggal"], "-"));
+          const periodeBulan = formatDateCell(getField(r, ["periode-bulan", "periode_bulan", "Periode_Bulan"], "-"));
+          const kategori = getField(r, ["Kategori", "kategori"], "Kas RT");
+          const ket = getField(r, ["Keterangan", "keterangan"], "-");
 
           return `
             <tr class="hover:bg-slate-50">
-              <td class="px-4 py-3 whitespace-nowrap text-xs text-slate-600">${escapeHtml(formatDateCell(r.Tanggal || "-"))}</td>
-              <td class="px-4 py-3 whitespace-nowrap text-xs text-slate-600">${escapeHtml(r["periode-bulan"] || "-")}</td>
-              <td class="px-4 py-3 whitespace-nowrap text-xs font-medium text-slate-700">${escapeHtml(r.Kategori || "Kas RT")}</td>
+              <td class="px-4 py-3 whitespace-nowrap text-xs text-slate-600">${escapeHtml(tanggal)}</td>
+              <td class="px-4 py-3 whitespace-nowrap text-xs text-slate-600">${escapeHtml(periodeBulan)}</td>
+              <td class="px-4 py-3 whitespace-nowrap text-xs font-medium text-slate-700">${escapeHtml(kategori)}</td>
               <td class="px-4 py-3 font-medium text-slate-800">${escapeHtml(ket)}</td>
               <td class="px-4 py-3 whitespace-nowrap text-right font-semibold text-emerald-700">${m > 0 ? formatRupiah(m) : "-"}</td>
               <td class="px-4 py-3 whitespace-nowrap text-right font-semibold text-rose-600">${k > 0 ? formatRupiah(k) : "-"}</td>
@@ -1360,13 +1426,22 @@
       const sliceRows = sourceRows.slice(-12);
       const labels = sliceRows.map((r, idx) =>
         isRekap
-          ? `${r.Bulan || ""} (${r.Periode || idx + 1})`.trim()
-          : (formatDateCell(r.Tanggal || r["periode-bulan"] || `Item ${idx + 1}`))
+          ? `${getField(r, ["Bulan", "bulan"], "")} (${getField(r, ["Periode", "periode"], idx + 1)})`.trim()
+          : (formatDateCell(getField(r, ["Tanggal", "tanggal", "periode-bulan", "periode_bulan"], `Item ${idx + 1}`)))
       );
 
-      const pemasukanSeries = sliceRows.map((r) => isRekap ? parseNumber(r.Total_Masuk) : parseNumber(r.Masuk));
-      const pengeluaranSeries = sliceRows.map((r) => isRekap ? parseNumber(r.Total_Keluar) : parseNumber(r.Keluar));
-      const saldoSeries = sliceRows.map((r) => isRekap ? parseNumber(r.Saldo_Akhir) : parseNumber(r.Saldo));
+      const pemasukanSeries = sliceRows.map((r) => isRekap
+        ? parseNumber(getField(r, ["Total_Masuk", "total_masuk"], 0))
+        : parseNumber(getField(r, ["Masuk", "masuk"], 0))
+      );
+      const pengeluaranSeries = sliceRows.map((r) => isRekap
+        ? parseNumber(getField(r, ["Total_Keluar", "total_keluar"], 0))
+        : parseNumber(getField(r, ["Keluar", "keluar"], 0))
+      );
+      const saldoSeries = sliceRows.map((r) => isRekap
+        ? parseNumber(getField(r, ["Saldo_Akhir", "saldo_akhir"], 0))
+        : parseNumber(getField(r, ["Saldo", "saldo"], 0))
+      );
 
       if (appState[chartKey]) appState[chartKey].destroy();
 
@@ -1391,7 +1466,7 @@
     function renderInventaris() {
       const tbody = document.getElementById("inventarisTableBody");
       const items = (appState.data.inventaris || []).filter((item) => {
-        const ket = String(item.Keterangan || "").trim();
+        const ket = String(getField(item, ["Keterangan", "keterangan"], "")).trim();
         return ket !== "" && ket.toLowerCase() !== "keterangan";
       });
 
@@ -1399,10 +1474,11 @@
         tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-8 text-center text-slate-400">Belum ada data di sheet Inventaris (Baris 4: No, Keterangan, Jumlah).</td></tr>`;
         return;
       }
-tbody.innerHTML = items.map((item, idx) => {
-        const no = item.No !== undefined && item.No !== "" ? item.No : (idx + 1);
-        const ket = item.Keterangan || "-";
-        const jumlah = parseNumber(item.Jumlah);
+
+      tbody.innerHTML = items.map((item, idx) => {
+        const no = getField(item, ["No", "no"], idx + 1);
+        const ket = getField(item, ["Keterangan", "keterangan"], "-");
+        const jumlah = parseNumber(getField(item, ["Jumlah", "jumlah"], 0));
 
         return `
           <tr class="hover:bg-slate-50">
@@ -1419,7 +1495,6 @@ tbody.innerHTML = items.map((item, idx) => {
         `;
       }).join("");
     }
-
     function renderPengurus() {
       const grid = document.getElementById("pengurusGrid");
       const items = appState.data.pengurus || [];
@@ -1430,12 +1505,12 @@ tbody.innerHTML = items.map((item, idx) => {
 
       grid.innerHTML = items.map((p) => {
         const photo = resolvePhotoUrl(p);
-        const nama = p.Nama || "Pengurus RT 005";
-        const jabatan = p.Jabatan || "Pengurus";
-        const noHp = p["No HP"] || "";
-        const alamat = p.Alamat || "";
-        const masaBakti = p.Masa_Bakti || "";
-        const id = p.ID || "";
+        const nama = getField(p, ["Nama", "nama"], "Pengurus RT 005");
+        const jabatan = getField(p, ["Jabatan", "jabatan"], "Pengurus");
+        const noHp = getField(p, ["No HP", "no_hp", "No_HP", "nohp"], "");
+        const alamat = getField(p, ["Alamat", "alamat"], "");
+        const masaBakti = getField(p, ["Masa_Bakti", "masa_bakti"], "");
+        const id = getField(p, ["ID", "id"], "");
 
         return `
           <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-start gap-4">
@@ -1473,13 +1548,13 @@ tbody.innerHTML = items.map((item, idx) => {
       list.innerHTML = items.map((u) => {
         const photo = resolvePhotoUrl(u);
         const viewLink = getDriveViewLink(photo);
-        const judul = u.Judul || "Undangan Warga";
-        const tanggal = formatDateCell(u.Tanggal || "-");
-        const waktu = u.Waktu || "";
-        const lokasi = u.Lokasi || "";
-        const tipe = u.Tipe || "";
-        const ket = u.Keterangan || "";
-        const id = u.ID || "";
+        const judul = getField(u, ["Judul", "judul"], "Undangan Warga");
+        const tanggal = formatDateCell(getField(u, ["Tanggal", "tanggal"], "-"));
+        const waktu = getField(u, ["Waktu", "waktu"], "");
+        const lokasi = getField(u, ["Lokasi", "lokasi"], "");
+        const tipe = getField(u, ["Tipe", "tipe"], "");
+        const ket = getField(u, ["Keterangan", "keterangan"], "");
+        const id = getField(u, ["ID", "id"], "");
 
         return `
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
@@ -1516,21 +1591,29 @@ tbody.innerHTML = items.map((item, idx) => {
       }
 
       list.innerHTML = items.map((a) => {
-        const nama = a.Nama || "Warga RT 005";
-        const kategori = a.Kategori || "";
-        const pesan = a.Pesan || "";
-        const tanggal = formatDateCell(a.Tanggal || "");
-        const status = a.Status || "Menunggu";
-        const tanggapan = a.Tanggapan_Pengurus || "";
-        const pengurusNama = a.Nama_Pengurus || "";
-        const id = a.ID || "";
+        const nama = getField(a, ["Nama", "nama"], "Warga RT 005");
+        const kategori = getField(a, ["Kategori", "kategori"], "");
+        const pesan = getField(a, ["Pesan", "pesan"], "");
+        const tanggal = formatDateCell(getField(a, ["Tanggal", "tanggal"], ""));
+        const status = getField(a, ["Status", "status"], "Menunggu");
+        const tanggapan = getField(a, ["Tanggapan_Pengurus", "tanggapan_pengurus"], "");
+        const pengurusNama = getField(a, ["Nama_Pengurus", "nama_pengurus"], "");
+        const id = getField(a, ["ID", "id"], "");
 
         const masalahPhotos = [
-          a.Foto_Masalah_1, a.Foto_Masalah_2, a.Foto_Masalah_3, a.Foto_Masalah_4, a.Foto_Masalah_5
+          getField(a, ["Foto_Masalah_1", "foto_masalah_1"]),
+          getField(a, ["Foto_Masalah_2", "foto_masalah_2"]),
+          getField(a, ["Foto_Masalah_3", "foto_masalah_3"]),
+          getField(a, ["Foto_Masalah_4", "foto_masalah_4"]),
+          getField(a, ["Foto_Masalah_5", "foto_masalah_5"])
         ].map(parsePhotoCandidate).filter(Boolean);
 
         const pengerjaanPhotos = [
-          a.Foto_Pengerjaan_1, a.Foto_Pengerjaan_2, a.Foto_Pengerjaan_3, a.Foto_Pengerjaan_4, a.Foto_Pengerjaan_5
+          getField(a, ["Foto_Pengerjaan_1", "foto_pengerjaan_1"]),
+          getField(a, ["Foto_Pengerjaan_2", "foto_pengerjaan_2"]),
+          getField(a, ["Foto_Pengerjaan_3", "foto_pengerjaan_3"]),
+          getField(a, ["Foto_Pengerjaan_4", "foto_pengerjaan_4"]),
+          getField(a, ["Foto_Pengerjaan_5", "foto_pengerjaan_5"])
         ].map(parsePhotoCandidate).filter(Boolean);
 
         return `
@@ -1593,12 +1676,12 @@ tbody.innerHTML = items.map((item, idx) => {
       grid.innerHTML = items.map((g) => {
         const allPhotos = extractAllPhotoUrls(g);
         const primaryPhoto = allPhotos[0] || "";
-        const judul = g.Judul || "Dokumentasi Warga";
-        const kategori = g.Kategori || "";
-        const ket = g.Keterangan || "";
-        const tanggal = formatDateCell(g.Tanggal || "");
-        const petugas = g.Petugas || "";
-        const id = g.ID || "";
+        const judul = getField(g, ["Judul", "judul"], "Dokumentasi Warga");
+        const kategori = getField(g, ["Kategori", "kategori"], "");
+        const ket = getField(g, ["Keterangan", "keterangan"], "");
+        const tanggal = formatDateCell(getField(g, ["Tanggal", "tanggal"], ""));
+        const petugas = getField(g, ["Petugas", "petugas"], "");
+        const id = getField(g, ["ID", "id"], "");
 
         return `
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
@@ -1634,6 +1717,9 @@ tbody.innerHTML = items.map((item, idx) => {
       }).join("");
     }
 
+    /* ============================================================================
+       NAVIGASI TAB & FORM MODAL
+       ============================================================================ */
     function switchTab(tabName) {
       appState.activeTab = tabName;
       document.querySelectorAll(".tab-panel").forEach((el) => el.classList.add("hidden"));
@@ -1702,12 +1788,19 @@ tbody.innerHTML = items.map((item, idx) => {
       const item = existingItem || {};
 
       if (category === "kas") {
-        const defaultJenis = parseNumber(item.Keluar) > 0 ? "Pengeluaran" : "Pemasukan";
-        const defaultNominal = parseNumber(item.Keluar) > 0 ? parseNumber(item.Keluar) : parseNumber(item.Masuk);
+        const valKeluar = parseNumber(getField(item, ["Keluar", "keluar"], 0));
+        const valMasuk = parseNumber(getField(item, ["Masuk", "masuk"], 0));
+        const defaultJenis = valKeluar > 0 ? "Pengeluaran" : "Pemasukan";
+        const defaultNominal = valKeluar > 0 ? valKeluar : valMasuk;
+        const valTgl = formatDateCell(getField(item, ["Tanggal", "tanggal"], today));
+        const valPeriode = formatDateCell(getField(item, ["periode-bulan", "periode_bulan"], periodeNow));
+        const valKat = getField(item, ["Kategori", "kategori"], "Kas RT");
+        const valKet = getField(item, ["Keterangan", "keterangan"], "");
+
         fieldsEl.innerHTML = `
           <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label><input name="Tanggal" type="date" value="${escapeAttr(formatDateCell(item.Tanggal) || today)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">periode-bulan</label><input name="periode-bulan" type="text" value="${escapeAttr(item["periode-bulan"] || periodeNow)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label><input name="Tanggal" type="date" value="${escapeAttr(valTgl)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">periode-bulan</label><input name="periode-bulan" type="text" value="${escapeAttr(valPeriode)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div><label class="block text-xs font-semibold text-slate-600 mb-1">Jenis Transaksi</label>
@@ -1716,54 +1809,54 @@ tbody.innerHTML = items.map((item, idx) => {
                 <option value="Pengeluaran" ${defaultJenis === "Pengeluaran" ? "selected" : ""}>Pengeluaran</option>
               </select>
             </div>
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label><input name="Kategori" type="text" value="${escapeAttr(item.Kategori || "Kas RT")}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label><input name="Kategori" type="text" value="${escapeAttr(valKat)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           </div>
           <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nominal (Rp)</label><input name="nominal" type="number" min="0" value="${defaultNominal || ""}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan</label><input name="Keterangan" type="text" value="${escapeAttr(item.Keterangan || "")}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan</label><input name="Keterangan" type="text" value="${escapeAttr(valKet)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
         `;
       } else if (category === "rekap") {
         fieldsEl.innerHTML = `
           <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Periode</label><input name="Periode" type="text" value="${escapeAttr(item.Periode || periodeNow)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Bulan</label><input name="Bulan" type="text" value="${escapeAttr(item.Bulan || "")}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Periode</label><input name="Periode" type="text" value="${escapeAttr(getField(item, ["Periode", "periode"], periodeNow))}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Bulan</label><input name="Bulan" type="text" value="${escapeAttr(getField(item, ["Bulan", "bulan"], ""))}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           </div>
           <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Total_Masuk</label><input name="Total_Masuk" type="number" value="${parseNumber(item.Total_Masuk) || 0}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Total_Keluar</label><input name="Total_Keluar" type="number" value="${parseNumber(item.Total_Keluar) || 0}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Total_Masuk</label><input name="Total_Masuk" type="number" value="${parseNumber(getField(item, ["Total_Masuk", "total_masuk"], 0))}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Total_Keluar</label><input name="Total_Keluar" type="number" value="${parseNumber(getField(item, ["Total_Keluar", "total_keluar"], 0))}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           </div>
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Saldo_Akhir</label><input name="Saldo_Akhir" type="number" value="${parseNumber(item.Saldo_Akhir) || 0}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Saldo_Akhir</label><input name="Saldo_Akhir" type="number" value="${parseNumber(getField(item, ["Saldo_Akhir", "saldo_akhir"], 0))}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
         `;
       } else if (category === "inventaris") {
         const nextNo = (appState.data.inventaris || []).length + 1;
         fieldsEl.innerHTML = `
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">No (Kolom A)</label><input name="No" type="number" value="${escapeAttr(item.No || nextNo)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan (Kolom B)</label><input name="Keterangan" type="text" value="${escapeAttr(item.Keterangan || "")}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Jumlah (Kolom C)</label><input name="Jumlah" type="number" min="1" value="${escapeAttr(item.Jumlah || 1)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">No (Kolom A)</label><input name="No" type="number" value="${escapeAttr(getField(item, ["No", "no"], nextNo))}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan (Kolom B)</label><input name="Keterangan" type="text" value="${escapeAttr(getField(item, ["Keterangan", "keterangan"], ""))}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Jumlah (Kolom C)</label><input name="Jumlah" type="number" min="1" value="${escapeAttr(getField(item, ["Jumlah", "jumlah"], 1))}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
         `;
       } else if (category === "pengurus") {
         fieldsEl.innerHTML = `
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap</label><input name="Nama" type="text" value="${escapeAttr(item.Nama || "")}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap</label><input name="Nama" type="text" value="${escapeAttr(getField(item, ["Nama", "nama"], ""))}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Jabatan</label><input name="Jabatan" type="text" value="${escapeAttr(item.Jabatan || "")}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">No HP</label><input name="No HP" type="text" value="${escapeAttr(item["No HP"] || "")}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Jabatan</label><input name="Jabatan" type="text" value="${escapeAttr(getField(item, ["Jabatan", "jabatan"], ""))}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">No HP</label><input name="No HP" type="text" value="${escapeAttr(getField(item, ["No HP", "no_hp", "No_HP"], ""))}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           </div>
           <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Alamat</label><input name="Alamat" type="text" value="${escapeAttr(item.Alamat || "")}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Masa_Bakti</label><input name="Masa_Bakti" type="text" value="${escapeAttr(item.Masa_Bakti || "")}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Alamat</label><input name="Alamat" type="text" value="${escapeAttr(getField(item, ["Alamat", "alamat"], ""))}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Masa_Bakti</label><input name="Masa_Bakti" type="text" value="${escapeAttr(getField(item, ["Masa_Bakti", "masa_bakti"], ""))}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           </div>
         `;
       } else if (category === "undangan") {
         fieldsEl.innerHTML = `
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Judul</label><input name="Judul" type="text" value="${escapeAttr(item.Judul || "")}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Judul</label><input name="Judul" type="text" value="${escapeAttr(getField(item, ["Judul", "judul"], ""))}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label><input name="Tanggal" type="date" value="${escapeAttr(formatDateCell(item.Tanggal) || today)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Waktu</label><input name="Waktu" type="text" value="${escapeAttr(item.Waktu || "")}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label><input name="Tanggal" type="date" value="${escapeAttr(formatDateCell(getField(item, ["Tanggal", "tanggal"], today)))}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Waktu</label><input name="Waktu" type="text" value="${escapeAttr(getField(item, ["Waktu", "waktu"], ""))}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           </div>
           <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Lokasi</label><input name="Lokasi" type="text" value="${escapeAttr(item.Lokasi || "")}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tipe</label><input name="Tipe" type="text" value="${escapeAttr(item.Tipe || "Undangan")}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Lokasi</label><input name="Lokasi" type="text" value="${escapeAttr(getField(item, ["Lokasi", "lokasi"], ""))}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tipe</label><input name="Tipe" type="text" value="${escapeAttr(getField(item, ["Tipe", "tipe"], "Undangan"))}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           </div>
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan</label><textarea name="Keterangan" rows="3" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">${escapeHtml(item.Keterangan || "")}</textarea></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan</label><textarea name="Keterangan" rows="3" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">${escapeHtml(getField(item, ["Keterangan", "keterangan"], ""))}</textarea></div>
         `;
       } else if (category === "aspirasi") {
         fieldsEl.innerHTML = `
@@ -1781,34 +1874,35 @@ tbody.innerHTML = items.map((item, idx) => {
           <div><label class="block text-xs font-semibold text-slate-600 mb-1">Pesan / Usulan / Masukan</label><textarea name="Pesan" rows="3" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea></div>
         `;
       } else if (category === "aspirasi_balas") {
-        const defaultPengurusName = item.Nama_Pengurus || appState.username || "Pengurus RT 005";
+        const defaultPengurusName = getField(item, ["Nama_Pengurus", "nama_pengurus"], appState.username || "Pengurus RT 005");
+        const curStatus = getField(item, ["Status", "status"], "Diproses");
         fieldsEl.innerHTML = `
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
-            <div class="font-bold">Aspirasi dari: ${escapeHtml(item.Nama || "Warga")}</div>
-            <div class="mt-1">${escapeHtml(item.Pesan || "")}</div>
+            <div class="font-bold">Aspirasi dari: ${escapeHtml(getField(item, ["Nama", "nama"], "Warga"))}</div>
+            <div class="mt-1">${escapeHtml(getField(item, ["Pesan", "pesan"], ""))}</div>
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nama Pengurus</label><input name="Nama_Pengurus" type="text" value="${escapeAttr(defaultPengurusName)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
             <div><label class="block text-xs font-semibold text-slate-600 mb-1">Status</label>
               <select name="Status" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-                <option value="Diproses" ${item.Status === "Diproses" ? "selected" : ""}>Diproses</option>
-                <option value="Selesai" ${item.Status === "Selesai" ? "selected" : ""}>Selesai</option>
-                <option value="Ditanggapi" ${item.Status === "Ditanggapi" ? "selected" : ""}>Ditanggapi</option>
+                <option value="Diproses" ${curStatus === "Diproses" ? "selected" : ""}>Diproses</option>
+                <option value="Selesai" ${curStatus === "Selesai" ? "selected" : ""}>Selesai</option>
+                <option value="Ditanggapi" ${curStatus === "Ditanggapi" ? "selected" : ""}>Ditanggapi</option>
               </select>
             </div>
           </div>
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggapan / Jawaban Pengurus</label><textarea name="Tanggapan_Pengurus" rows="3" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">${escapeHtml(item.Tanggapan_Pengurus || "")}</textarea></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggapan / Jawaban Pengurus</label><textarea name="Tanggapan_Pengurus" rows="3" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">${escapeHtml(getField(item, ["Tanggapan_Pengurus", "tanggapan_pengurus"], ""))}</textarea></div>
         `;
       } else {
-        const defaultPetugas = item.Petugas || appState.username || "Pengurus";
+        const defaultPetugas = getField(item, ["Petugas", "petugas"], appState.username || "Pengurus");
         fieldsEl.innerHTML = `
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Judul Kegiatan</label><input name="Judul" type="text" value="${escapeAttr(item.Judul || "")}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Judul Kegiatan</label><input name="Judul" type="text" value="${escapeAttr(getField(item, ["Judul", "judul"], ""))}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label><input name="Tanggal" type="date" value="${escapeAttr(formatDateCell(item.Tanggal) || today)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label><input name="Kategori" type="text" value="${escapeAttr(item.Kategori || "Kegiatan Warga")}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label><input name="Tanggal" type="date" value="${escapeAttr(formatDateCell(getField(item, ["Tanggal", "tanggal"], today)))}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label><input name="Kategori" type="text" value="${escapeAttr(getField(item, ["Kategori", "kategori"], "Kegiatan Warga"))}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           </div>
           <div><label class="block text-xs font-semibold text-slate-600 mb-1">Petugas</label><input name="Petugas" type="text" value="${escapeAttr(defaultPetugas)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan</label><textarea name="Keterangan" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">${escapeHtml(item.Keterangan || "")}</textarea></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan</label><textarea name="Keterangan" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">${escapeHtml(getField(item, ["Keterangan", "keterangan"], ""))}</textarea></div>
         `;
       }
 
@@ -1826,6 +1920,9 @@ tbody.innerHTML = items.map((item, idx) => {
 
       formData.forEach((value, key) => { item[key] = value; });
 
+      // Pastikan ID ikut terkirim baik saat sheet memakai ID maupun id
+      if (isEdit && !item.ID && item.id) item.ID = item.id;
+
       let targetSheet = category;
       let actionType = isEdit ? "updateItem" : "saveItem";
 
@@ -1834,6 +1931,9 @@ tbody.innerHTML = items.map((item, idx) => {
         const isKeluar = String(item.jenis || "").toLowerCase().includes("keluar");
         item.Masuk = isKeluar ? 0 : nom;
         item.Keluar = isKeluar ? nom : 0;
+        item.masuk = item.Masuk;
+        item.keluar = item.Keluar;
+        item.periode_bulan = item["periode-bulan"];
       } else if (category === "rekap") {
         item.Selisih_Bulan_Ini = parseNumber(item.Total_Masuk) - parseNumber(item.Total_Keluar);
       } else if (category === "aspirasi_balas") {
@@ -1946,4 +2046,3 @@ tbody.innerHTML = items.map((item, idx) => {
   </script>
 </body>
 </html>
-    
