@@ -505,6 +505,7 @@
       <div class="space-y-2 max-h-60 overflow-y-auto" id="pengurusAccountList"></div>
     </div>
   </div>
+
   <!-- MODAL PENGATURAN URL APPS SCRIPT & SYNC -->
   <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200">
@@ -562,10 +563,10 @@
     const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyA1LaSD7839e2E67fOjnjBTG1A2bd15Hgp0VSFcgQzqR-m5fJRrBngouYDpa89FXexkQ/exec";
     const KETUA_RT_PASSWORD = "080309";
     const STORAGE_KEYS = {
-      SCRIPT_URL: "rt005_apps_script_url_v5",
-      CACHE_DATA: "rt005_cache_data_v5",
-      ROLE_SESSION: "rt005_role_session_v5",
-      LOCAL_PENGURUS_ACCOUNTS: "rt005_pengurus_accounts_v5"
+      SCRIPT_URL: "rt005_apps_script_url_v7",
+      CACHE_DATA: "rt005_cache_data_v7",
+      ROLE_SESSION: "rt005_role_session_v7",
+      LOCAL_PENGURUS_ACCOUNTS: "rt005_pengurus_accounts_v7"
     };
     const AUTO_SYNC_INTERVAL_MS = 10000;
 
@@ -611,9 +612,6 @@
       }
     };
 
-    /* ============================================================================
-       HELPER FLEKSIBEL UNTUK MEMBACA HEADER HURUF KECIL / BESAR / UNDERSCORE / STRIP
-       ============================================================================ */
     function getField(obj, keys, fallback = "") {
       if (!obj || typeof obj !== "object") return fallback;
       for (const k of keys) {
@@ -706,7 +704,6 @@
         if (wrapper && !wrapper.contains(e.target)) closeRtDropdown();
       });
     });
-
     function loadFromCache() {
       try {
         const raw = localStorage.getItem(STORAGE_KEYS.CACHE_DATA);
@@ -857,9 +854,6 @@
       appState.summary.totalUnitInventaris = totalUnit;
     }
 
-    /* ============================================================================
-       EKSTRAKTOR & RENDERER FOTO GOOGLE DRIVE (ANTI BROKEN IMAGE)
-       ============================================================================ */
     function extractDriveFileId(url) {
       const u = String(url || "").trim();
       if (!u) return "";
@@ -951,7 +945,6 @@
         if (parsed && !urls.includes(parsed)) urls.push(parsed);
       });
 
-      // Fallback: pindai kolom lain jika nilai sel berupa URL gambar / Google Drive
       Object.keys(item).forEach((k) => {
         const val = String(item[k] || "").trim();
         if (val.includes("drive.google.com") || val.includes("googleusercontent.com") || /^=IMAGE\(/i.test(val) || /^data:image\//i.test(val)) {
@@ -967,9 +960,7 @@
       const all = extractAllPhotoUrls(item);
       return all.length > 0 ? all[0] : "";
     }
-    /* ============================================================================
-       MANAJEMEN ROLE (WARGA -> PENGURUS -> KETUA RT)
-       ============================================================================ */
+
     function handleRoleClick() {
       if (appState.role === "warga") {
         document.getElementById("loginErrorMsg").classList.add("hidden");
@@ -1073,9 +1064,6 @@
       if (menu) menu.classList.add("hidden");
     }
 
-    /* ============================================================================
-       KELOLA AKUN & PASSWORD PENGURUS (KHUSUS KETUA RT)
-       ============================================================================ */
     function openPengurusAccountModal() {
       resetPengurusAccountForm();
       renderPengurusAccountList();
@@ -1188,9 +1176,6 @@
       }).join("");
     }
 
-    /* ============================================================================
-       MULTI-FOTO UPLOAD & KOMPRESI OTOMATIS (5 FOTO ASPIRASI, 10 FOTO GALERI)
-       ============================================================================ */
     function handleMultiPhotoFileChange(event) {
       const files = Array.from(event.target.files || []);
       if (files.length === 0) return;
@@ -1199,7 +1184,6 @@
       if (files.length > maxAllowed) {
         alert(`Maksimal hanya ${maxAllowed} foto yang dapat dipilih sekaligus.`);
       }
-
       const sliced = files.slice(0, maxAllowed);
       appState.selectedPhotos = [];
       document.getElementById("multiPhotoPreviewGrid").innerHTML = "";
@@ -1246,9 +1230,6 @@
       });
     }
 
-    /* ============================================================================
-       RENDER SEMUA HALAMAN MENGGUNAKAN getField()
-       ============================================================================ */
     function renderAll() {
       recomputeLocalSummary();
       renderBeranda();
@@ -1345,8 +1326,9 @@
         rekapBody.innerHTML = `<tr><td colspan="7" class="px-3 py-4 text-center text-slate-400">Belum ada data di sheet Rekap_Bulanan.</td></tr>`;
       } else {
         rekapBody.innerHTML = rekapRows.map((r, idx) => {
-          const periode = getField(r, ["Periode", "periode"], "-");
-          const bulan = getField(r, ["Bulan", "bulan"], "-");
+          const rawPeriode = getField(r, ["Periode", "periode"], "-");
+          const periode = formatMonthLabel(rawPeriode) || formatDateCell(rawPeriode);
+          const bulan = formatMonthLabel(getField(r, ["Bulan", "bulan"], "-"));
           const tMasuk = parseNumber(getField(r, ["Total_Masuk", "total_masuk"], 0));
           const tKeluar = parseNumber(getField(r, ["Total_Keluar", "total_keluar"], 0));
           const selisih = parseNumber(getField(r, ["Selisih_Bulan_Ini", "selisih_bulan_ini"], tMasuk - tKeluar));
@@ -1362,7 +1344,7 @@
               <td class="px-3 py-2 text-right font-bold text-blue-700">${formatRupiah(saldoAkhir)}</td>
               <td class="px-3 py-2 text-center rt-only ${isKetuaRT() ? "" : "hidden"}">
                 <button type="button" onclick='openEditModal("rekap", ${JSON.stringify(r).replace(/'/g, "&#39;")})' class="text-amber-600 hover:underline mr-2 text-xs">Edit</button>
-                <button type="button" onclick="deleteItem('rekap', '${escapeAttr(periode || idx)}', '', '${escapeAttr(bulan || periode)}')" class="text-rose-600 hover:underline text-xs">Hapus</button>
+                <button type="button" onclick="deleteItem('rekap', '${escapeAttr(rawPeriode || idx)}', '', '${escapeAttr(bulan || periode)}')" class="text-rose-600 hover:underline text-xs">Hapus</button>
               </td>
             </tr>
           `;
@@ -1384,7 +1366,7 @@
           const viewLink = getDriveViewLink(photoUrl);
           const rowId = getField(r, ["ID", "id"], "");
           const tanggal = formatDateCell(getField(r, ["Tanggal", "tanggal"], "-"));
-          const periodeBulan = formatDateCell(getField(r, ["periode-bulan", "periode_bulan", "Periode_Bulan"], "-"));
+          const periodeBulan = formatMonthLabel(getField(r, ["periode-bulan", "periode_bulan", "Periode_Bulan"], "-"));
           const kategori = getField(r, ["Kategori", "kategori"], "Kas RT");
           const ket = getField(r, ["Keterangan", "keterangan"], "-");
 
@@ -1419,16 +1401,44 @@
       renderChartInstance("homeKasChartCanvas", "homeKasChart", chartSource, isRekap);
     }
 
+    function formatMonthLabel(val) {
+      const s = String(val || "").trim();
+      if (!s) return "";
+      const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})T/);
+      if (isoMatch) {
+        const dt = new Date(Date.UTC(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]), 17, 0, 0));
+        if (!isNaN(dt.getTime())) {
+          return dt.toLocaleDateString("id-ID", { month: "short", year: "numeric" });
+        }
+      }
+      return s;
+    }
+
     function renderChartInstance(canvasId, chartKey, sourceRows, isRekap) {
       const canvas = document.getElementById(canvasId);
       if (!canvas || typeof Chart === "undefined") return;
 
-      const sliceRows = sourceRows.slice(-12);
-      const labels = sliceRows.map((r, idx) =>
-        isRekap
-          ? `${getField(r, ["Bulan", "bulan"], "")} (${getField(r, ["Periode", "periode"], idx + 1)})`.trim()
-          : (formatDateCell(getField(r, ["Tanggal", "tanggal", "periode-bulan", "periode_bulan"], `Item ${idx + 1}`)))
-      );
+      let sliceRows = [];
+      if (isRekap) {
+        const activeRows = (sourceRows || []).filter((r) => {
+          const m = parseNumber(getField(r, ["Total_Masuk", "total_masuk"], 0));
+          const k = parseNumber(getField(r, ["Total_Keluar", "total_keluar"], 0));
+          const s = parseNumber(getField(r, ["Saldo_Akhir", "saldo_akhir"], 0));
+          return m !== 0 || k !== 0 || s !== 0;
+        });
+        sliceRows = activeRows.length > 0 ? activeRows : (sourceRows || []).slice(0, 12);
+      } else {
+        sliceRows = (sourceRows || []).slice(-12);
+      }
+
+      const labels = sliceRows.map((r, idx) => {
+        if (isRekap) {
+          const bln = formatMonthLabel(getField(r, ["Bulan", "bulan"], ""));
+          const prd = formatMonthLabel(getField(r, ["Periode", "periode"], idx + 1));
+          return bln || prd || `Bulan ${idx + 1}`;
+        }
+        return formatMonthLabel(getField(r, ["Tanggal", "tanggal", "periode-bulan", "periode_bulan"], `Item ${idx + 1}`));
+      });
 
       const pemasukanSeries = sliceRows.map((r) => isRekap
         ? parseNumber(getField(r, ["Total_Masuk", "total_masuk"], 0))
@@ -1495,6 +1505,7 @@
         `;
       }).join("");
     }
+
     function renderPengurus() {
       const grid = document.getElementById("pengurusGrid");
       const items = appState.data.pengurus || [];
@@ -1672,7 +1683,6 @@
         grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-400 border border-slate-200">Belum ada foto di galeri.</div>`;
         return;
       }
-
       grid.innerHTML = items.map((g) => {
         const allPhotos = extractAllPhotoUrls(g);
         const primaryPhoto = allPhotos[0] || "";
@@ -1717,9 +1727,6 @@
       }).join("");
     }
 
-    /* ============================================================================
-       NAVIGASI TAB & FORM MODAL
-       ============================================================================ */
     function switchTab(tabName) {
       appState.activeTab = tabName;
       document.querySelectorAll(".tab-panel").forEach((el) => el.classList.add("hidden"));
@@ -1920,7 +1927,6 @@
 
       formData.forEach((value, key) => { item[key] = value; });
 
-      // Pastikan ID ikut terkirim baik saat sheet memakai ID maupun id
       if (isEdit && !item.ID && item.id) item.ID = item.id;
 
       let targetSheet = category;
