@@ -58,7 +58,6 @@
           <i id="syncIcon" class="fa-solid fa-rotate text-xs sm:text-sm"></i>
         </button>
 
-        <!-- MENU KHUSUS KETUA RT -->
         <div id="rtMenuWrapper" class="relative hidden">
           <button type="button" onclick="toggleRtDropdown(event)" title="Pengaturan Ketua RT"
             class="p-2.5 rounded-full border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 transition cursor-pointer">
@@ -74,7 +73,6 @@
           </div>
         </div>
 
-        <!-- TOMBOL MODE WARGA / PENGURUS / KETUA RT -->
         <button id="roleModeBtn" type="button" onclick="handleRoleClick()"
           class="px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-red-600 hover:bg-red-700 border-2 border-red-300 text-white text-xs sm:text-sm font-extrabold tracking-wide shadow-md transition flex items-center gap-2 cursor-pointer">
           <span class="w-2.5 h-2.5 rounded-full bg-white inline-block"></span>
@@ -83,7 +81,6 @@
       </div>
     </div>
 
-    <!-- NAVIGATION TABS -->
     <nav class="max-w-7xl mx-auto px-2 sm:px-6 flex items-center gap-1 overflow-x-auto border-t border-slate-100">
       <button type="button" data-tab="beranda" onclick="switchTab('beranda')" class="nav-btn active px-3.5 py-2.5 text-xs sm:text-sm whitespace-nowrap flex items-center gap-1.5">
         <i class="fa-solid fa-house"></i> Beranda
@@ -392,7 +389,7 @@
     Paguyuban Warga RT 005 / RW 011 Mulyaharja • Real-Time Spreadsheet &amp; Google Drive Sync
   </footer>
 
-  <!-- MODAL LOGIN MODE PENGURUS / KETUA RT -->
+  <!-- MODAL LOGIN -->
   <div id="loginModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
       <div class="flex items-center justify-between mb-4">
@@ -431,14 +428,13 @@
     </div>
   </div>
 
-  <!-- MODAL MANAJEMEN AKUN & PASSWORD PENGURUS -->
+  <!-- MODAL MANAJEMEN AKUN PENGURUS -->
   <div id="pengurusAccountModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 my-8 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-slate-900 text-lg">Kelola Username &amp; Password Pengurus</h3>
         <button type="button" onclick="closePengurusAccountModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
       </div>
-
       <form onsubmit="savePengurusAccount(event)" class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
         <input type="hidden" id="editAccountId" value="" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -458,11 +454,10 @@
           <button type="submit" id="saveAccBtn" class="px-4 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold">Simpan Akun Pengurus</button>
         </div>
       </form>
-
       <div class="space-y-2 max-h-60 overflow-y-auto" id="pengurusAccountList"></div>
     </div>
   </div>
-  <!-- MODAL PENGATURAN URL APPS SCRIPT & SYNC -->
+  <!-- MODAL PENGATURAN URL -->
   <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200">
       <div class="flex items-center justify-between mb-4">
@@ -474,7 +469,7 @@
           <label class="block text-xs font-semibold text-slate-600 mb-1">Web App URL Google Apps Script (/exec)</label>
           <input id="scriptUrlInput" type="url" required placeholder="https://script.google.com/macros/s/.../exec"
             class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-xs sm:text-sm" />
-          <p class="text-[11px] text-slate-500 mt-1">URL default sudah tertanam permanen sehingga warga di browser baru langsung terhubung otomatis.</p>
+          <p class="text-[11px] text-slate-500 mt-1">URL default tertanam di kode; override lokal hanya dipakai bila Anda menyimpannya di sini.</p>
         </div>
         <div class="flex items-center justify-between pt-2">
           <button type="button" onclick="resetScriptUrl()" class="text-xs text-slate-500 hover:text-slate-800 underline">Reset ke Default</button>
@@ -487,7 +482,7 @@
     </div>
   </div>
 
-  <!-- MODAL FORM TAMBAH / EDIT / TANGGAPAN DATA -->
+  <!-- MODAL FORM -->
   <div id="formModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200 my-8">
       <div class="flex items-center justify-between mb-4">
@@ -515,7 +510,7 @@
           <input id="videoFileInput" type="file" accept="video/*" multiple onchange="handleMultiVideoFileChange(event)"
             class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100" />
           <div id="multiVideoPreviewGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"></div>
-          <p class="text-[11px] text-slate-400">Semua format video didukung (maks 20 MB/video agar upload ke Apps Script tidak timeout).</p>
+          <p class="text-[11px] text-slate-400">Semua format video didukung (maks 20 MB/video).</p>
         </div>
 
         <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
@@ -527,7 +522,7 @@
   </div>
 
   <script>
-    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby6UCu5ur6in4mzZVUUJqsxe_9pBlKfsqVNKrqieCII_ata2ikaC0FimONd-ciAL5y--A/exec";
+    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyXgiwj0V7ytJhBD82WdKqHqIo4gzAeLgfLqJNfDsVGM5hJ6Rwf6QxueXvG9HpVKaAcGA/exec";
     const KETUA_RT_PASSWORD = "080309";
     const MAX_VIDEO_BYTES = 20 * 1024 * 1024;
     const STORAGE_KEYS = {
@@ -591,14 +586,11 @@
     function getField(obj, keys, fallback = "") {
       if (!obj || typeof obj !== "object") return fallback;
       for (const k of keys) {
-        if (obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== "") {
-          return obj[k];
-        }
+        if (obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== "") return obj[k];
       }
       const normalizedMap = {};
       Object.keys(obj).forEach((rawKey) => {
-        const norm = rawKey.toLowerCase().replace(/[\s-]+/g, "_");
-        normalizedMap[norm] = obj[rawKey];
+        normalizedMap[rawKey.toLowerCase().replace(/[\s-]+/g, "_")] = obj[rawKey];
       });
       for (const k of keys) {
         const norm = String(k).toLowerCase().replace(/[\s-]+/g, "_");
@@ -615,9 +607,7 @@
 
     function getScriptUrl() {
       const override = (localStorage.getItem(STORAGE_KEYS.SCRIPT_URL) || "").trim();
-      if (override && override.startsWith("https://script.google.com/")) {
-        return override;
-      }
+      if (override && override.startsWith("https://script.google.com/")) return override;
       return DEFAULT_SCRIPT_URL;
     }
 
@@ -626,41 +616,26 @@
         logo: ["./Logo.jpg", "./logo.jpg", "./Logo.jpeg", "./Logo.png", "./logo.png"],
         background: ["./Background.jpg", "./background.jpg", "./Background.jpeg", "./Background.png", "./background.png"]
       };
-
       document.querySelectorAll("img[data-asset]").forEach((img) => {
         const type = img.getAttribute("data-asset");
         const candidates = assetCandidates[type] || [];
         let idx = 0;
-
         img.onerror = function () {
           idx++;
-          if (idx < candidates.length) {
-            img.src = candidates[idx];
-          } else {
-            img.onerror = null;
-          }
+          if (idx < candidates.length) img.src = candidates[idx];
+          else img.onerror = null;
         };
-
-        if (candidates.length > 0) {
-          img.src = candidates[0];
-        }
+        if (candidates.length > 0) img.src = candidates[0];
       });
     }
 
     document.addEventListener("DOMContentLoaded", function () {
       const safetySplashTimer = setTimeout(hideSplashScreen, 2500);
-
       try {
         bindGitHubAssetFallbacks();
         const splashBar = document.getElementById("splashBar");
-        requestAnimationFrame(() => {
-          if (splashBar) splashBar.style.width = "100%";
-        });
-
-        setTimeout(() => {
-          clearTimeout(safetySplashTimer);
-          hideSplashScreen();
-        }, 1200);
+        requestAnimationFrame(() => { if (splashBar) splashBar.style.width = "100%"; });
+        setTimeout(() => { clearTimeout(safetySplashTimer); hideSplashScreen(); }, 1200);
 
         updateRoleUI();
         loadFromCache();
@@ -674,9 +649,7 @@
         }, AUTO_SYNC_INTERVAL_MS);
 
         window.addEventListener("online", () => syncFromSpreadsheet(true));
-        window.addEventListener("focus", () => {
-          if (navigator.onLine) syncFromSpreadsheet(true);
-        });
+        window.addEventListener("focus", () => { if (navigator.onLine) syncFromSpreadsheet(true); });
         document.addEventListener("visibilitychange", () => {
           if (document.visibilityState === "visible" && navigator.onLine) syncFromSpreadsheet(true);
         });
@@ -717,17 +690,11 @@
       } catch (e) {}
     }
 
-    async function manualSync() {
-      await syncFromSpreadsheet(false);
-    }
+    async function manualSync() { await syncFromSpreadsheet(false); }
 
     async function syncFromSpreadsheet(silent = false) {
       const url = getScriptUrl();
-      if (!url) {
-        setSyncStatus("error", "URL Apps Script belum diatur");
-        return;
-      }
-
+      if (!url) { setSyncStatus("error", "URL Apps Script belum diatur"); return; }
       if (appState.isSyncing) return;
       appState.isSyncing = true;
       if (!silent) setSyncStatus("syncing", "Menyinkronkan...");
@@ -735,28 +702,35 @@
       const icon = document.getElementById("syncIcon");
       if (icon) icon.classList.add("fa-spin");
 
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
+
       try {
         const separator = url.includes("?") ? "&" : "?";
         const endpoint = `${url}${separator}action=getAll&_ts=${Date.now()}`;
-        const response = await fetch(endpoint, { method: "GET", mode: "cors", redirect: "follow", cache: "no-store" });
+        const response = await fetch(endpoint, {
+          method: "GET",
+          mode: "cors",
+          redirect: "follow",
+          cache: "no-store",
+          signal: controller.signal
+        });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
         const result = await response.json();
         if (!result || result.ok === false) throw new Error((result && result.error) || "Respons tidak valid");
 
         const changed = applyRemotePayload(result);
         saveToCache();
-        if (changed || !appState.lastSnapshotHash) {
-          renderAll();
-        }
+        if (changed || !appState.lastSnapshotHash) renderAll();
 
         const nowTime = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
         setSyncStatus("ok", `Realtime (${nowTime})`);
         if (!silent) showAlert("success", "Data berhasil disinkronkan secara real-time dengan Spreadsheet Aplikasi Warga.");
       } catch (err) {
         setSyncStatus("error", "Gagal sinkronisasi");
-        if (!silent) showAlert("error", `Gagal sinkronisasi: ${escapeHtml(err.message)}`);
+        if (!silent) showAlert("error", `Gagal sinkronisasi: ${escapeHtml(err.message || "Timeout/Jaringan")}`);
       } finally {
+        clearTimeout(timer);
         appState.isSyncing = false;
         if (icon) icon.classList.remove("fa-spin");
         hideSplashScreen();
@@ -765,10 +739,7 @@
 
     async function postToSpreadsheet(payload) {
       const url = getScriptUrl();
-      if (!url) {
-        throw new Error("URL Web App Google Apps Script belum diatur.");
-      }
-
+      if (!url) throw new Error("URL Web App Google Apps Script belum diatur.");
       setSyncStatus("syncing", "Menyimpan...");
       const response = await fetch(url, {
         method: "POST",
@@ -778,7 +749,6 @@
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
-
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const result = await response.json();
       if (!result || result.ok === false) throw new Error((result && result.error) || "Gagal menyimpan");
@@ -794,11 +764,8 @@
 
     function applyRemotePayload(result) {
       const d = (result && result.data && typeof result.data === "object") ? result.data : (result || {});
-
       const pickArray = (...candidates) => {
-        for (const c of candidates) {
-          if (Array.isArray(c)) return c;
-        }
+        for (const c of candidates) { if (Array.isArray(c)) return c; }
         return null;
       };
 
@@ -834,7 +801,6 @@
     function recomputeLocalSummary() {
       const kasRows = appState.data.kas || [];
       const rekapRows = appState.data.rekapBulanan || [];
-
       let totalMasuk = 0;
       let totalKeluar = 0;
 
@@ -854,8 +820,6 @@
         });
       }
 
-      const saldoKas = totalMasuk - totalKeluar;
-
       const invRows = (appState.data.inventaris || []).filter((item) => {
         const ket = String(getField(item, ["Keterangan", "keterangan"], "")).trim();
         return ket !== "" && ket.toLowerCase() !== "keterangan";
@@ -864,7 +828,7 @@
 
       appState.summary.totalMasuk = totalMasuk;
       appState.summary.totalKeluar = totalKeluar;
-      appState.summary.saldoKas = saldoKas;
+      appState.summary.saldoKas = totalMasuk - totalKeluar;
       appState.summary.totalInventaris = invRows.length;
       appState.summary.totalUnitInventaris = totalUnit;
     }
@@ -872,20 +836,13 @@
     function extractDriveFileId(url) {
       const u = String(url || "").trim();
       if (!u) return "";
-
       const pathMatch = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
       if (pathMatch && pathMatch[1]) return pathMatch[1];
-
       const idMatch = u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (idMatch && idMatch[1] && (u.includes("drive.google.com") || u.includes("docs.google.com"))) {
-        return idMatch[1];
-      }
-
+      if (idMatch && idMatch[1] && (u.includes("drive.google.com") || u.includes("docs.google.com"))) return idMatch[1];
       const lhMatch = u.match(/googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/);
       if (lhMatch && lhMatch[1]) return lhMatch[1];
-
       if (/^[a-zA-Z0-9_-]{25,55}$/.test(u)) return u;
-
       return "";
     }
 
@@ -893,11 +850,8 @@
       const u = String(url || "").trim();
       if (!u) return "";
       if (u.startsWith("data:image/")) return u;
-
       const fileId = extractDriveFileId(u);
-      if (fileId) {
-        return `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`;
-      }
+      if (fileId) return `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`;
       return u;
     }
 
@@ -905,12 +859,6 @@
       const fileId = extractDriveFileId(url);
       if (fileId) return `https://drive.google.com/file/d/${fileId}/view`;
       return normalizeDriveUrl(url);
-    }
-
-    function getDriveVideoEmbedUrl(url) {
-      const fileId = extractDriveFileId(url);
-      if (fileId) return `https://drive.google.com/file/d/${fileId}/preview`;
-      return url;
     }
 
     function handleDriveImgError(imgEl) {
@@ -939,17 +887,11 @@
       const str = String(raw || "").trim();
       if (!str) return "";
       if (str.startsWith("data:image/")) return str;
-
       const formulaMatch = str.match(/^=IMAGE\(\s*["']([^"']+)["']/i);
-      if (formulaMatch && formulaMatch[1]) {
-        return normalizeDriveUrl(formulaMatch[1]);
-      }
-      if (/^https?:\/\//i.test(str) || /^[a-zA-Z0-9_-]{25,55}$/.test(str)) {
-        return normalizeDriveUrl(str);
-      }
+      if (formulaMatch && formulaMatch[1]) return normalizeDriveUrl(formulaMatch[1]);
+      if (/^https?:\/\//i.test(str) || /^[a-zA-Z0-9_-]{25,55}$/.test(str)) return normalizeDriveUrl(str);
       return "";
     }
-
     function extractAllPhotoUrls(item) {
       if (!item || typeof item !== "object") return [];
       const urls = [];
@@ -960,12 +902,10 @@
         "Foto_Masalah_1", "foto_masalah_1", "Foto_Masalah_2", "foto_masalah_2", "Foto_Masalah_3", "foto_masalah_3", "Foto_Masalah_4", "foto_masalah_4", "Foto_Masalah_5", "foto_masalah_5",
         "Foto_Pengerjaan_1", "foto_pengerjaan_1", "Foto_Pengerjaan_2", "foto_pengerjaan_2", "Foto_Pengerjaan_3", "foto_pengerjaan_3", "Foto_Pengerjaan_4", "foto_pengerjaan_4", "Foto_Pengerjaan_5", "foto_pengerjaan_5"
       ];
-
       explicitKeys.forEach((k) => {
         const parsed = parsePhotoCandidate(item[k]);
         if (parsed && !urls.includes(parsed)) urls.push(parsed);
       });
-
       Object.keys(item).forEach((k) => {
         if (k.toLowerCase().includes("video")) return;
         const val = String(item[k] || "").trim();
@@ -974,7 +914,6 @@
           if (parsed && !urls.includes(parsed)) urls.push(parsed);
         }
       });
-
       return urls;
     }
 
@@ -983,9 +922,7 @@
       const urls = [];
       ["Video_1", "video_1", "Video_2", "video_2"].forEach((k) => {
         const val = String(item[k] || "").trim();
-        if (val && /^https?:\/\//i.test(val) && !urls.includes(val)) {
-          urls.push(val);
-        }
+        if (val && /^https?:\/\//i.test(val) && !urls.includes(val)) urls.push(val);
       });
       return urls;
     }
@@ -1002,8 +939,7 @@
         document.getElementById("loginModal").classList.remove("hidden");
         setTimeout(() => document.getElementById("rolePasswordInput").focus(), 100);
       } else {
-        const label = isKetuaRT() ? "Ketua RT" : `${appState.username}`;
-        document.getElementById("currentRoleLabelModal").textContent = label;
+        document.getElementById("currentRoleLabelModal").textContent = isKetuaRT() ? "Ketua RT" : appState.username;
         document.getElementById("logoutConfirmModal").classList.remove("hidden");
       }
     }
@@ -1046,6 +982,7 @@
       errEl.textContent = "Wah Salah Brooo…..";
       errEl.classList.remove("hidden");
     }
+
     function switchToWargaMode() {
       appState.role = "warga";
       appState.username = "";
@@ -1058,10 +995,7 @@
     }
 
     function saveRoleSession() {
-      localStorage.setItem(STORAGE_KEYS.ROLE_SESSION, JSON.stringify({
-        role: appState.role,
-        username: appState.username
-      }));
+      localStorage.setItem(STORAGE_KEYS.ROLE_SESSION, JSON.stringify({ role: appState.role, username: appState.username }));
     }
 
     function updateRoleUI() {
@@ -1087,25 +1021,11 @@
       document.querySelectorAll(".staff-only").forEach((el) => el.classList.toggle("hidden", !isStaffOrRT()));
     }
 
-    function toggleRtDropdown(e) {
-      e.stopPropagation();
-      document.getElementById("rtDropdownMenu").classList.toggle("hidden");
-    }
+    function toggleRtDropdown(e) { e.stopPropagation(); document.getElementById("rtDropdownMenu").classList.toggle("hidden"); }
+    function closeRtDropdown() { const menu = document.getElementById("rtDropdownMenu"); if (menu) menu.classList.add("hidden"); }
 
-    function closeRtDropdown() {
-      const menu = document.getElementById("rtDropdownMenu");
-      if (menu) menu.classList.add("hidden");
-    }
-
-    function openPengurusAccountModal() {
-      resetPengurusAccountForm();
-      renderPengurusAccountList();
-      document.getElementById("pengurusAccountModal").classList.remove("hidden");
-    }
-
-    function closePengurusAccountModal() {
-      document.getElementById("pengurusAccountModal").classList.add("hidden");
-    }
+    function openPengurusAccountModal() { resetPengurusAccountForm(); renderPengurusAccountList(); document.getElementById("pengurusAccountModal").classList.remove("hidden"); }
+    function closePengurusAccountModal() { document.getElementById("pengurusAccountModal").classList.add("hidden"); }
 
     function resetPengurusAccountForm() {
       document.getElementById("editAccountId").value = "";
@@ -1132,26 +1052,17 @@
       const username = document.getElementById("accUsernameInput").value.trim();
       const password = document.getElementById("accPasswordInput").value.trim();
 
-      if (password === KETUA_RT_PASSWORD) {
-        alert("Password pengurus tidak boleh sama dengan password Ketua RT.");
-        return;
-      }
-
+      if (password === KETUA_RT_PASSWORD) { alert("Password pengurus tidak boleh sama dengan password Ketua RT."); return; }
       const duplicatePass = (appState.pengurusAccounts || []).find(
         (a) => String(getField(a, ["Password", "password"])).trim() === password && String(getField(a, ["ID", "id"])) !== editId
       );
-      if (duplicatePass) {
-        alert("Password ini sudah dipakai pengurus lain. Setiap pengurus wajib memiliki password berbeda.");
-        return;
-      }
+      if (duplicatePass) { alert("Password ini sudah dipakai pengurus lain."); return; }
 
       const id = editId || ("ACC-" + Date.now());
       const updatedList = [...(appState.pengurusAccounts || [])];
       const idx = updatedList.findIndex((a) => String(getField(a, ["ID", "id"])) === String(id));
       const record = { ID: id, Username: username, Password: password };
-
-      if (idx >= 0) updatedList[idx] = record;
-      else updatedList.push(record);
+      if (idx >= 0) updatedList[idx] = record; else updatedList.push(record);
 
       appState.pengurusAccounts = updatedList;
       localStorage.setItem(STORAGE_KEYS.LOCAL_PENGURUS_ACCOUNTS, JSON.stringify(updatedList));
@@ -1159,31 +1070,23 @@
       renderPengurusAccountList();
 
       try {
-        await postToSpreadsheet({
-          action: editId ? "updateItem" : "saveItem",
-          sheet: "akunPengurus",
-          data: record
-        });
-        showAlert("success", "Akun & password pengurus berhasil disimpan dan disinkronkan ke Spreadsheet.");
+        await postToSpreadsheet({ action: editId ? "updateItem" : "saveItem", sheet: "akunPengurus", data: record });
+        showAlert("success", "Akun & password pengurus berhasil disimpan dan disinkronkan.");
       } catch (err) {
         setSyncStatus("error", "Gagal sinkronisasi");
-        showAlert("error", `Tersimpan lokal, namun gagal sinkron ke server: ${escapeHtml(err.message)}`);
+        showAlert("error", `Tersimpan lokal, gagal sinkron: ${escapeHtml(err.message)}`);
       }
     }
 
     async function deletePengurusAccount(id) {
-      if (!isKetuaRT()) return;
-      if (!confirm("Hapus akun dan password pengurus ini?")) return;
+      if (!isKetuaRT() || !confirm("Hapus akun dan password pengurus ini?")) return;
       appState.pengurusAccounts = (appState.pengurusAccounts || []).filter((a) => String(getField(a, ["ID", "id"])) !== String(id));
       localStorage.setItem(STORAGE_KEYS.LOCAL_PENGURUS_ACCOUNTS, JSON.stringify(appState.pengurusAccounts));
       renderPengurusAccountList();
-
       try {
         await postToSpreadsheet({ action: "deleteItem", sheet: "akunPengurus", id });
         showAlert("success", "Akun pengurus berhasil dihapus.");
-      } catch (e) {
-        setSyncStatus("error", "Gagal sinkronisasi");
-      }
+      } catch (e) { setSyncStatus("error", "Gagal sinkronisasi"); }
     }
 
     function renderPengurusAccountList() {
@@ -1215,17 +1118,11 @@
     function handleMultiPhotoFileChange(event) {
       const files = Array.from(event.target.files || []);
       if (files.length === 0) return;
-
       const maxAllowed = appState.maxPhotosAllowed || 1;
-      if (files.length > maxAllowed) {
-        alert(`Maksimal hanya ${maxAllowed} foto yang dapat dipilih sekaligus.`);
-      }
-
-      const sliced = files.slice(0, maxAllowed);
+      if (files.length > maxAllowed) alert(`Maksimal hanya ${maxAllowed} foto yang dapat dipilih sekaligus.`);
       appState.selectedPhotos = [];
       document.getElementById("multiPhotoPreviewGrid").innerHTML = "";
-
-      sliced.forEach((file) => {
+      files.slice(0, maxAllowed).forEach((file) => {
         compressImageFile(file, 1024, 0.78).then((compressedDataUrl) => {
           appState.selectedPhotos.push({ base64: compressedDataUrl, mimeType: "image/jpeg" });
           renderSelectedPhotosPreview();
@@ -1234,8 +1131,7 @@
     }
 
     function renderSelectedPhotosPreview() {
-      const grid = document.getElementById("multiPhotoPreviewGrid");
-      grid.innerHTML = appState.selectedPhotos.map((p, idx) => `
+      document.getElementById("multiPhotoPreviewGrid").innerHTML = appState.selectedPhotos.map((p, idx) => `
         <div class="relative aspect-square rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
           <img src="${p.base64}" class="img-cover-safe" />
           <span class="absolute top-1 left-1 bg-slate-900/70 text-white text-[10px] px-1.5 rounded">${idx + 1}</span>
@@ -1246,32 +1142,22 @@
     function handleMultiVideoFileChange(event) {
       const files = Array.from(event.target.files || []);
       if (files.length === 0) return;
-
       const maxAllowed = appState.maxVideosAllowed || 2;
-      if (files.length > maxAllowed) {
-        alert(`Maksimal hanya ${maxAllowed} video yang dapat dipilih sekaligus.`);
-      }
-
+      if (files.length > maxAllowed) alert(`Maksimal hanya ${maxAllowed} video yang dapat dipilih sekaligus.`);
       const validFiles = files.slice(0, maxAllowed).filter((file) => {
         if (file.size > MAX_VIDEO_BYTES) {
-          alert(`File "${file.name}" melebihi batas 20 MB untuk upload langsung via Apps Script.`);
+          alert(`File "${file.name}" melebihi batas 20 MB.`);
           return false;
         }
         return true;
       });
-
       appState.selectedVideos = [];
       const grid = document.getElementById("multiVideoPreviewGrid");
       if (grid) grid.innerHTML = "";
-
       validFiles.forEach((file, idx) => {
         const reader = new FileReader();
         reader.onload = function (e) {
-          appState.selectedVideos.push({
-            base64: e.target.result,
-            mimeType: file.type || "video/mp4",
-            name: file.name || `video_${idx + 1}.mp4`
-          });
+          appState.selectedVideos.push({ base64: e.target.result, mimeType: file.type || "video/mp4", name: file.name || `video_${idx + 1}.mp4` });
           renderSelectedVideosPreview();
         };
         reader.readAsDataURL(file);
@@ -1295,15 +1181,13 @@
         reader.onload = function (e) {
           const img = new Image();
           img.onload = function () {
-            let w = img.width;
-            let h = img.height;
+            let w = img.width, h = img.height;
             if (w > maxDim || h > maxDim) {
               if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
               else { w = Math.round((w * maxDim) / h); h = maxDim; }
             }
             const canvas = document.createElement("canvas");
-            canvas.width = w;
-            canvas.height = h;
+            canvas.width = w; canvas.height = h;
             canvas.getContext("2d").drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL("image/jpeg", quality));
           };
@@ -1334,76 +1218,55 @@
         return ket !== "" && ket.toLowerCase() !== "keterangan";
       });
       const homeInvList = document.getElementById("homeInventarisRincianList");
-      if (invRows.length === 0) {
-        homeInvList.innerHTML = `<tr><td colspan="3" class="px-3 py-4 text-center text-slate-400">Belum ada data barang inventaris.</td></tr>`;
-      } else {
-        homeInvList.innerHTML = invRows.map((item, idx) => {
-          const no = getField(item, ["No", "no"], idx + 1);
-          const ket = getField(item, ["Keterangan", "keterangan"], "-");
-          const jml = parseNumber(getField(item, ["Jumlah", "jumlah"], 0));
-          return `
+      homeInvList.innerHTML = invRows.length === 0
+        ? `<tr><td colspan="3" class="px-3 py-4 text-center text-slate-400">Belum ada data barang inventaris.</td></tr>`
+        : invRows.map((item, idx) => `
             <tr class="hover:bg-slate-50">
-              <td class="px-2.5 py-2 text-center font-semibold text-slate-600">${escapeHtml(String(no))}</td>
-              <td class="px-2.5 py-2 font-medium text-slate-800">${escapeHtml(ket)}</td>
-              <td class="px-2.5 py-2 text-right font-bold text-blue-700">${escapeHtml(String(jml))}</td>
+              <td class="px-2.5 py-2 text-center font-semibold text-slate-600">${escapeHtml(String(getField(item, ["No", "no"], idx + 1)))}</td>
+              <td class="px-2.5 py-2 font-medium text-slate-800">${escapeHtml(getField(item, ["Keterangan", "keterangan"], "-"))}</td>
+              <td class="px-2.5 py-2 text-right font-bold text-blue-700">${escapeHtml(String(parseNumber(getField(item, ["Jumlah", "jumlah"], 0))))}</td>
             </tr>
-          `;
-        }).join("");
-      }
+          `).join("");
 
       const galeriBox = document.getElementById("homeGaleriList");
       const galeriItems = (appState.data.galeri || []).slice(0, 6);
-      if (galeriItems.length === 0) {
-        galeriBox.innerHTML = `<p class="text-xs text-slate-400 col-span-full">Belum ada foto dokumentasi.</p>`;
-      } else {
-        galeriBox.innerHTML = galeriItems.map((item) => {
-          const imgSrc = resolvePhotoUrl(item);
-          const videos = extractAllVideoUrls(item);
-          const title = getField(item, ["Judul", "judul"], "Dokumentasi");
-          return `
-            <div onclick="switchTab('galeri')" class="cursor-pointer group rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
-              <div class="aspect-video bg-slate-200 overflow-hidden flex items-center justify-center relative">
-                ${imgSrc
-                  ? renderSmartImg(imgSrc, title, "img-cover-safe group-hover:scale-105 transition")
-                  : `<i class="fa-solid ${videos.length > 0 ? 'fa-film text-purple-500' : 'fa-regular fa-image text-slate-400'} text-xl"></i>`}
-                ${videos.length > 0 ? `<span class="absolute top-1 right-1 bg-purple-700/90 text-white text-[9px] px-1.5 py-0.5 rounded-full"><i class="fa-solid fa-video"></i> ${videos.length}</span>` : ""}
+      galeriBox.innerHTML = galeriItems.length === 0
+        ? `<p class="text-xs text-slate-400 col-span-full">Belum ada foto dokumentasi.</p>`
+        : galeriItems.map((item) => {
+            const imgSrc = resolvePhotoUrl(item);
+            const videos = extractAllVideoUrls(item);
+            const title = getField(item, ["Judul", "judul"], "Dokumentasi");
+            return `
+              <div onclick="switchTab('galeri')" class="cursor-pointer group rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+                <div class="aspect-video bg-slate-200 overflow-hidden flex items-center justify-center relative">
+                  ${imgSrc ? renderSmartImg(imgSrc, title, "img-cover-safe group-hover:scale-105 transition") : `<i class="fa-solid ${videos.length > 0 ? 'fa-film text-purple-500' : 'fa-regular fa-image text-slate-400'} text-xl"></i>`}
+                  ${videos.length > 0 ? `<span class="absolute top-1 right-1 bg-purple-700/90 text-white text-[9px] px-1.5 py-0.5 rounded-full"><i class="fa-solid fa-video"></i> ${videos.length}</span>` : ""}
+                </div>
+                <div class="p-2 text-xs font-medium text-slate-700 truncate">${escapeHtml(title)}</div>
               </div>
-              <div class="p-2 text-xs font-medium text-slate-700 truncate">${escapeHtml(title)}</div>
-            </div>
-          `;
-        }).join("");
-      }
+            `;
+          }).join("");
 
       const undanganBox = document.getElementById("homeUndanganList");
       const undanganItems = (appState.data.undangan || []).slice(0, 4);
-      if (undanganItems.length === 0) {
-        undanganBox.innerHTML = `<p class="text-xs text-slate-400">Belum ada undangan atau jadwal kegiatan.</p>`;
-      } else {
-        undanganBox.innerHTML = undanganItems.map((u) => {
-          const photo = resolvePhotoUrl(u);
-          const judul = getField(u, ["Judul", "judul"], "Kegiatan Warga");
-          const tanggal = formatDateCell(getField(u, ["Tanggal", "tanggal"], ""));
-          const waktu = getField(u, ["Waktu", "waktu"], "");
-          const lokasi = getField(u, ["Lokasi", "lokasi"], "");
-          return `
-            <div onclick="switchTab('undangan')" class="cursor-pointer p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50/50 transition flex items-start gap-3">
-              ${photo ? `
-                <div class="w-20 h-14 rounded-lg overflow-hidden bg-slate-200 border border-slate-200 shrink-0">
-                  ${renderSmartImg(photo, judul, "img-cover-safe")}
-                </div>
-              ` : ""}
-              <div class="min-w-0 flex-1">
-                <div class="font-semibold text-sm text-slate-800 truncate">${escapeHtml(judul)}</div>
-                <div class="text-xs text-slate-500 mt-0.5">
-                  ${escapeHtml(tanggal)}
-                  ${waktu ? ` • ${escapeHtml(waktu)}` : ""}
-                  ${lokasi ? ` • ${escapeHtml(lokasi)}` : ""}
+      undanganBox.innerHTML = undanganItems.length === 0
+        ? `<p class="text-xs text-slate-400">Belum ada undangan atau jadwal kegiatan.</p>`
+        : undanganItems.map((u) => {
+            const photo = resolvePhotoUrl(u);
+            const judul = getField(u, ["Judul", "judul"], "Kegiatan Warga");
+            const tanggal = formatDateCell(getField(u, ["Tanggal", "tanggal"], ""));
+            const waktu = getField(u, ["Waktu", "waktu"], "");
+            const lokasi = getField(u, ["Lokasi", "lokasi"], "");
+            return `
+              <div onclick="switchTab('undangan')" class="cursor-pointer p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50/50 transition flex items-start gap-3">
+                ${photo ? `<div class="w-20 h-14 rounded-lg overflow-hidden bg-slate-200 border border-slate-200 shrink-0">${renderSmartImg(photo, judul, "img-cover-safe")}</div>` : ""}
+                <div class="min-w-0 flex-1">
+                  <div class="font-semibold text-sm text-slate-800 truncate">${escapeHtml(judul)}</div>
+                  <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(tanggal)}${waktu ? ` • ${escapeHtml(waktu)}` : ""}${lokasi ? ` • ${escapeHtml(lokasi)}` : ""}</div>
                 </div>
               </div>
-            </div>
-          `;
-        }).join("");
-      }
+            `;
+          }).join("");
     }
 
     function extractYearMonthKey(val) {
@@ -1412,55 +1275,33 @@
       const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})T/);
       if (isoMatch) {
         const dt = new Date(Date.UTC(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]), 17, 0, 0));
-        if (!isNaN(dt.getTime())) {
-          const y = dt.getUTCFullYear();
-          const m = String(dt.getUTCMonth() + 1).padStart(2, "0");
-          return `${y}-${m}`;
-        }
+        if (!isNaN(dt.getTime())) return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}`;
       }
       const ymMatch = s.match(/^(\d{4})[-/](\d{1,2})/);
-      if (ymMatch) {
-        return `${ymMatch[1]}-${String(Number(ymMatch[2])).padStart(2, "0")}`;
-      }
+      if (ymMatch) return `${ymMatch[1]}-${String(Number(ymMatch[2])).padStart(2, "0")}`;
       return s;
     }
 
     function buildEffectiveRekapRows() {
       const kasRows = appState.data.kas || [];
       const rekapRows = appState.data.rekapBulanan || [];
-
       const kasByMonth = {};
       kasRows.forEach((r) => {
         const ket = String(getField(r, ["Keterangan", "keterangan"], "")).toLowerCase();
         if (ket.includes("total") || ket.includes("jumlah")) return;
-
-        const rawPeriod = getField(r, ["periode-bulan", "periode_bulan", "Periode_Bulan", "Tanggal", "tanggal"], "");
-        const key = extractYearMonthKey(rawPeriod);
+        const key = extractYearMonthKey(getField(r, ["periode-bulan", "periode_bulan", "Periode_Bulan", "Tanggal", "tanggal"], ""));
         if (!key) return;
-
-        if (!kasByMonth[key]) {
-          kasByMonth[key] = { masuk: 0, keluar: 0 };
-        }
+        if (!kasByMonth[key]) kasByMonth[key] = { masuk: 0, keluar: 0 };
         kasByMonth[key].masuk += parseNumber(getField(r, ["Masuk", "masuk", "Pemasukan", "pemasukan"], 0));
         kasByMonth[key].keluar += parseNumber(getField(r, ["Keluar", "keluar", "Pengeluaran", "pengeluaran"], 0));
       });
 
       if (rekapRows.length === 0) {
-        const keys = Object.keys(kasByMonth).sort();
         let runningSaldo = 0;
-        return keys.map((k) => {
-          const m = kasByMonth[k].masuk;
-          const out = kasByMonth[k].keluar;
-          const selisih = m - out;
+        return Object.keys(kasByMonth).sort().map((k) => {
+          const m = kasByMonth[k].masuk, out = kasByMonth[k].keluar, selisih = m - out;
           runningSaldo += selisih;
-          return {
-            Periode: k,
-            Bulan: formatMonthLabel(`${k}-01T17:00:00.000Z`) || k,
-            Total_Masuk: m,
-            Total_Keluar: out,
-            Selisih_Bulan_Ini: selisih,
-            Saldo_Akhir: runningSaldo
-          };
+          return { Periode: k, Bulan: formatMonthLabel(`${k}-01T17:00:00.000Z`) || k, Total_Masuk: m, Total_Keluar: out, Selisih_Bulan_Ini: selisih, Saldo_Akhir: runningSaldo };
         });
       }
 
@@ -1471,27 +1312,16 @@
         const sheetMasuk = parseNumber(getField(r, ["Total_Masuk", "total_masuk"], 0));
         const sheetKeluar = parseNumber(getField(r, ["Total_Keluar", "total_keluar"], 0));
         const sheetSaldo = parseNumber(getField(r, ["Saldo_Akhir", "saldo_akhir"], 0));
-
         const fromKas = kasByMonth[key];
         const hasSheetTx = sheetMasuk !== 0 || sheetKeluar !== 0;
-
         const totalMasuk = hasSheetTx ? sheetMasuk : (fromKas ? fromKas.masuk : 0);
         const totalKeluar = hasSheetTx ? sheetKeluar : (fromKas ? fromKas.keluar : 0);
         const selisih = totalMasuk - totalKeluar;
-
-        if (hasSheetTx && sheetSaldo !== 0) {
-          runningSaldo = sheetSaldo;
-        } else {
-          runningSaldo += selisih;
-        }
-
+        runningSaldo = (hasSheetTx && sheetSaldo !== 0) ? sheetSaldo : (runningSaldo + selisih);
         return Object.assign({}, r, {
           Periode: rawPeriode || key,
           Bulan: getField(r, ["Bulan", "bulan"], formatMonthLabel(`${key}-01T17:00:00.000Z`) || key),
-          Total_Masuk: totalMasuk,
-          Total_Keluar: totalKeluar,
-          Selisih_Bulan_Ini: selisih,
-          Saldo_Akhir: runningSaldo
+          Total_Masuk: totalMasuk, Total_Keluar: totalKeluar, Selisih_Bulan_Ini: selisih, Saldo_Akhir: runningSaldo
         });
       });
     }
@@ -1499,40 +1329,36 @@
     function renderKas() {
       const rows = appState.data.kas || [];
       const rekapRows = buildEffectiveRekapRows();
-
       document.getElementById("kasTotalMasuk").textContent = formatRupiah(appState.summary.totalMasuk || 0);
       document.getElementById("kasTotalKeluar").textContent = formatRupiah(appState.summary.totalKeluar || 0);
       document.getElementById("kasSaldoAkhir").textContent = formatRupiah(appState.summary.saldoKas || 0);
 
       const rekapBody = document.getElementById("rekapTableBody");
-      if (rekapRows.length === 0) {
-        rekapBody.innerHTML = `<tr><td colspan="7" class="px-3 py-4 text-center text-slate-400">Belum ada data di sheet Rekap_Bulanan.</td></tr>`;
-      } else {
-        rekapBody.innerHTML = rekapRows.map((r, idx) => {
-          const rawPeriode = getField(r, ["Periode", "periode"], "-");
-          const periode = formatMonthLabel(rawPeriode) || formatDateCell(rawPeriode);
-          const bulan = formatMonthLabel(getField(r, ["Bulan", "bulan"], "-"));
-          const tMasuk = parseNumber(getField(r, ["Total_Masuk", "total_masuk"], 0));
-          const tKeluar = parseNumber(getField(r, ["Total_Keluar", "total_keluar"], 0));
-          const selisih = parseNumber(getField(r, ["Selisih_Bulan_Ini", "selisih_bulan_ini"], tMasuk - tKeluar));
-          const saldoAkhir = parseNumber(getField(r, ["Saldo_Akhir", "saldo_akhir"], 0));
-
-          return `
-            <tr class="hover:bg-slate-50">
-              <td class="px-3 py-2 font-medium text-slate-700">${escapeHtml(periode)}</td>
-              <td class="px-3 py-2 text-slate-700">${escapeHtml(bulan)}</td>
-              <td class="px-3 py-2 text-right font-semibold text-emerald-700">${formatRupiah(tMasuk)}</td>
-              <td class="px-3 py-2 text-right font-semibold text-rose-600">${formatRupiah(tKeluar)}</td>
-              <td class="px-3 py-2 text-right text-slate-700">${formatRupiah(selisih)}</td>
-              <td class="px-3 py-2 text-right font-bold text-blue-700">${formatRupiah(saldoAkhir)}</td>
-              <td class="px-3 py-2 text-center rt-only ${isKetuaRT() ? "" : "hidden"}">
-                <button type="button" onclick='openEditModal("rekap", ${JSON.stringify(r).replace(/'/g, "&#39;")})' class="text-amber-600 hover:underline mr-2 text-xs">Edit</button>
-                <button type="button" onclick="deleteItem('rekap', '${escapeAttr(rawPeriode || idx)}', '', '${escapeAttr(bulan || periode)}')" class="text-rose-600 hover:underline text-xs">Hapus</button>
-              </td>
-            </tr>
-          `;
-        }).join("");
-      }
+      rekapBody.innerHTML = rekapRows.length === 0
+        ? `<tr><td colspan="7" class="px-3 py-4 text-center text-slate-400">Belum ada data di sheet Rekap_Bulanan.</td></tr>`
+        : rekapRows.map((r, idx) => {
+            const rawPeriode = getField(r, ["Periode", "periode"], "-");
+            const periode = formatMonthLabel(rawPeriode) || formatDateCell(rawPeriode);
+            const bulan = formatMonthLabel(getField(r, ["Bulan", "bulan"], "-"));
+            const tMasuk = parseNumber(getField(r, ["Total_Masuk", "total_masuk"], 0));
+            const tKeluar = parseNumber(getField(r, ["Total_Keluar", "total_keluar"], 0));
+            const selisih = parseNumber(getField(r, ["Selisih_Bulan_Ini", "selisih_bulan_ini"], tMasuk - tKeluar));
+            const saldoAkhir = parseNumber(getField(r, ["Saldo_Akhir", "saldo_akhir"], 0));
+            return `
+              <tr class="hover:bg-slate-50">
+                <td class="px-3 py-2 font-medium text-slate-700">${escapeHtml(periode)}</td>
+                <td class="px-3 py-2 text-slate-700">${escapeHtml(bulan)}</td>
+                <td class="px-3 py-2 text-right font-semibold text-emerald-700">${formatRupiah(tMasuk)}</td>
+                <td class="px-3 py-2 text-right font-semibold text-rose-600">${formatRupiah(tKeluar)}</td>
+                <td class="px-3 py-2 text-right text-slate-700">${formatRupiah(selisih)}</td>
+                <td class="px-3 py-2 text-right font-bold text-blue-700">${formatRupiah(saldoAkhir)}</td>
+                <td class="px-3 py-2 text-center rt-only ${isKetuaRT() ? "" : "hidden"}">
+                  <button type="button" onclick='openEditModal("rekap", ${JSON.stringify(r).replace(/'/g, "&#39;")})' class="text-amber-600 hover:underline mr-2 text-xs">Edit</button>
+                  <button type="button" onclick="deleteItem('rekap', '${escapeAttr(rawPeriode || idx)}', '', '${escapeAttr(bulan || periode)}')" class="text-rose-600 hover:underline text-xs">Hapus</button>
+                </td>
+              </tr>
+            `;
+          }).join("");
 
       const tbody = document.getElementById("kasTableBody");
       if (rows.length === 0) {
@@ -1546,32 +1372,23 @@
           const rawSaldo = getField(r, ["Saldo", "saldo"], "");
           const s = rawSaldo !== "" ? parseNumber(rawSaldo) : runningBalance;
           const photoUrl = resolvePhotoUrl(r);
-          const viewLink = getDriveViewLink(photoUrl);
           const rowId = getField(r, ["ID", "id"], "");
-          const tanggal = formatDateCell(getField(r, ["Tanggal", "tanggal"], "-"));
-          const periodeBulan = formatMonthLabel(getField(r, ["periode-bulan", "periode_bulan", "Periode_Bulan"], "-"));
-          const kategori = getField(r, ["Kategori", "kategori"], "Kas RT");
           const ket = getField(r, ["Keterangan", "keterangan"], "-");
-
           return `
             <tr class="hover:bg-slate-50">
-              <td class="px-4 py-3 whitespace-nowrap text-xs text-slate-600">${escapeHtml(tanggal)}</td>
-              <td class="px-4 py-3 whitespace-nowrap text-xs text-slate-600">${escapeHtml(periodeBulan)}</td>
-              <td class="px-4 py-3 whitespace-nowrap text-xs font-medium text-slate-700">${escapeHtml(kategori)}</td>
+              <td class="px-4 py-3 whitespace-nowrap text-xs text-slate-600">${escapeHtml(formatDateCell(getField(r, ["Tanggal", "tanggal"], "-")))}</td>
+              <td class="px-4 py-3 whitespace-nowrap text-xs text-slate-600">${escapeHtml(formatMonthLabel(getField(r, ["periode-bulan", "periode_bulan", "Periode_Bulan"], "-")))}</td>
+              <td class="px-4 py-3 whitespace-nowrap text-xs font-medium text-slate-700">${escapeHtml(getField(r, ["Kategori", "kategori"], "Kas RT"))}</td>
               <td class="px-4 py-3 font-medium text-slate-800">${escapeHtml(ket)}</td>
               <td class="px-4 py-3 whitespace-nowrap text-right font-semibold text-emerald-700">${m > 0 ? formatRupiah(m) : "-"}</td>
               <td class="px-4 py-3 whitespace-nowrap text-right font-semibold text-rose-600">${k > 0 ? formatRupiah(k) : "-"}</td>
               <td class="px-4 py-3 whitespace-nowrap text-right font-semibold text-blue-700">${formatRupiah(s)}</td>
               <td class="px-4 py-3 text-center">
-                ${photoUrl ? `<a href="${escapeAttr(viewLink)}" target="_blank" class="inline-flex items-center gap-1.5 text-blue-600 hover:underline text-xs font-medium">${renderSmartImg(photoUrl, "Bukti", "w-8 h-8 rounded object-cover border border-slate-200")}<span>Lihat</span></a>` : `<span class="text-slate-300">-</span>`}
+                ${photoUrl ? `<a href="${escapeAttr(getDriveViewLink(photoUrl))}" target="_blank" class="inline-flex items-center gap-1.5 text-blue-600 hover:underline text-xs font-medium">${renderSmartImg(photoUrl, "Bukti", "w-8 h-8 rounded object-cover border border-slate-200")}<span>Lihat</span></a>` : `<span class="text-slate-300">-</span>`}
               </td>
               <td class="px-4 py-3 text-center whitespace-nowrap rt-only ${isKetuaRT() ? "" : "hidden"}">
-                <button type="button" onclick='openEditModal("kas", ${JSON.stringify(r).replace(/'/g, "&#39;")})' class="text-amber-600 hover:text-amber-800 text-xs mr-2" title="Edit">
-                  <i class="fa-solid fa-pen"></i>
-                </button>
-                <button type="button" onclick="deleteItem('kas', '${escapeAttr(rowId)}', '', '${escapeAttr(ket)}')" class="text-rose-600 hover:text-rose-800 text-xs" title="Hapus">
-                  <i class="fa-solid fa-trash"></i>
-                </button>
+                <button type="button" onclick='openEditModal("kas", ${JSON.stringify(r).replace(/'/g, "&#39;")})' class="text-amber-600 hover:text-amber-800 text-xs mr-2"><i class="fa-solid fa-pen"></i></button>
+                <button type="button" onclick="deleteItem('kas', '${escapeAttr(rowId)}', '', '${escapeAttr(ket)}')" class="text-rose-600 hover:text-rose-800 text-xs"><i class="fa-solid fa-trash"></i></button>
               </td>
             </tr>
           `;
@@ -1579,9 +1396,8 @@
       }
 
       const chartSource = rekapRows.length > 0 ? rekapRows : rows;
-      const isRekap = rekapRows.length > 0;
-      renderChartInstance("kasChartCanvas", "kasChart", chartSource, isRekap);
-      renderChartInstance("homeKasChartCanvas", "homeKasChart", chartSource, isRekap);
+      renderChartInstance("kasChartCanvas", "kasChart", chartSource, rekapRows.length > 0);
+      renderChartInstance("homeKasChartCanvas", "homeKasChart", chartSource, rekapRows.length > 0);
     }
 
     function formatMonthLabel(val) {
@@ -1590,9 +1406,7 @@
       const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})T/);
       if (isoMatch) {
         const dt = new Date(Date.UTC(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]), 17, 0, 0));
-        if (!isNaN(dt.getTime())) {
-          return dt.toLocaleDateString("id-ID", { month: "short", year: "numeric" });
-        }
+        if (!isNaN(dt.getTime())) return dt.toLocaleDateString("id-ID", { month: "short", year: "numeric" });
       }
       return s;
     }
@@ -1600,59 +1414,28 @@
     function renderChartInstance(canvasId, chartKey, sourceRows, isRekap) {
       const canvas = document.getElementById(canvasId);
       if (!canvas || typeof Chart === "undefined") return;
+      let sliceRows = isRekap
+        ? ((sourceRows || []).filter((r) => parseNumber(getField(r, ["Total_Masuk", "total_masuk"], 0)) !== 0 || parseNumber(getField(r, ["Total_Keluar", "total_keluar"], 0)) !== 0 || parseNumber(getField(r, ["Saldo_Akhir", "saldo_akhir"], 0)) !== 0) || (sourceRows || []).slice(0, 12))
+        : (sourceRows || []).slice(-12);
+      if (!sliceRows.length) sliceRows = (sourceRows || []).slice(0, 12);
 
-      let sliceRows = [];
-      if (isRekap) {
-        const activeRows = (sourceRows || []).filter((r) => {
-          const m = parseNumber(getField(r, ["Total_Masuk", "total_masuk"], 0));
-          const k = parseNumber(getField(r, ["Total_Keluar", "total_keluar"], 0));
-          const s = parseNumber(getField(r, ["Saldo_Akhir", "saldo_akhir"], 0));
-          return m !== 0 || k !== 0 || s !== 0;
-        });
-        sliceRows = activeRows.length > 0 ? activeRows : (sourceRows || []).slice(0, 12);
-      } else {
-        sliceRows = (sourceRows || []).slice(-12);
-      }
-
-      const labels = sliceRows.map((r, idx) => {
-        if (isRekap) {
-          const bln = formatMonthLabel(getField(r, ["Bulan", "bulan"], ""));
-          const prd = formatMonthLabel(getField(r, ["Periode", "periode"], idx + 1));
-          return bln || prd || `Bulan ${idx + 1}`;
-        }
-        return formatMonthLabel(getField(r, ["Tanggal", "tanggal", "periode-bulan", "periode_bulan"], `Item ${idx + 1}`));
-      });
-
-      const pemasukanSeries = sliceRows.map((r) => isRekap
-        ? parseNumber(getField(r, ["Total_Masuk", "total_masuk"], 0))
-        : parseNumber(getField(r, ["Masuk", "masuk"], 0))
-      );
-      const pengeluaranSeries = sliceRows.map((r) => isRekap
-        ? parseNumber(getField(r, ["Total_Keluar", "total_keluar"], 0))
-        : parseNumber(getField(r, ["Keluar", "keluar"], 0))
-      );
-      const saldoSeries = sliceRows.map((r) => isRekap
-        ? parseNumber(getField(r, ["Saldo_Akhir", "saldo_akhir"], 0))
-        : parseNumber(getField(r, ["Saldo", "saldo"], 0))
+      const labels = sliceRows.map((r, idx) => isRekap
+        ? (formatMonthLabel(getField(r, ["Bulan", "bulan"], "")) || formatMonthLabel(getField(r, ["Periode", "periode"], idx + 1)) || `Bulan ${idx + 1}`)
+        : formatMonthLabel(getField(r, ["Tanggal", "tanggal", "periode-bulan", "periode_bulan"], `Item ${idx + 1}`))
       );
 
       if (appState[chartKey]) appState[chartKey].destroy();
-
       appState[chartKey] = new Chart(canvas.getContext("2d"), {
         type: "bar",
         data: {
           labels,
           datasets: [
-            { label: "Total Masuk", data: pemasukanSeries, backgroundColor: "#10b981", borderRadius: 6, order: 2 },
-            { label: "Total Keluar", data: pengeluaranSeries, backgroundColor: "#f43f5e", borderRadius: 6, order: 2 },
-            { label: "Saldo Akhir", data: saldoSeries, type: "line", borderColor: "#1d4ed8", backgroundColor: "#1d4ed8", borderWidth: 2.5, tension: 0.3, order: 1 }
+            { label: "Total Masuk", data: sliceRows.map((r) => parseNumber(getField(r, isRekap ? ["Total_Masuk", "total_masuk"] : ["Masuk", "masuk"], 0))), backgroundColor: "#10b981", borderRadius: 6, order: 2 },
+            { label: "Total Keluar", data: sliceRows.map((r) => parseNumber(getField(r, isRekap ? ["Total_Keluar", "total_keluar"] : ["Keluar", "keluar"], 0))), backgroundColor: "#f43f5e", borderRadius: 6, order: 2 },
+            { label: "Saldo Akhir", data: sliceRows.map((r) => parseNumber(getField(r, isRekap ? ["Saldo_Akhir", "saldo_akhir"] : ["Saldo", "saldo"], 0))), type: "line", borderColor: "#1d4ed8", backgroundColor: "#1d4ed8", borderWidth: 2.5, tension: 0.3, order: 1 }
           ]
         },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: { y: { beginAtZero: true } }
-        }
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
       });
     }
 
@@ -1662,270 +1445,175 @@
         const ket = String(getField(item, ["Keterangan", "keterangan"], "")).trim();
         return ket !== "" && ket.toLowerCase() !== "keterangan";
       });
-
-      if (items.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-8 text-center text-slate-400">Belum ada data di sheet Inventaris.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = items.map((item, idx) => {
-        const no = getField(item, ["No", "no"], idx + 1);
-        const ket = getField(item, ["Keterangan", "keterangan"], "-");
-        const jumlah = parseNumber(getField(item, ["Jumlah", "jumlah"], 0));
-
-        return `
-          <tr class="hover:bg-slate-50">
-            <td class="px-4 py-3 text-center font-bold text-slate-700">${escapeHtml(String(no))}</td>
-            <td class="px-4 py-3 font-medium text-slate-900">${escapeHtml(ket)}</td>
-            <td class="px-4 py-3 text-center">
-              <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700">${escapeHtml(String(jumlah))}</span>
-            </td>
-            <td class="px-4 py-3 text-center rt-only ${isKetuaRT() ? "" : "hidden"}">
-              <button type="button" onclick='openEditModal("inventaris", ${JSON.stringify(item).replace(/'/g, "&#39;")})' class="text-amber-600 hover:underline text-xs font-semibold mr-2">Edit</button>
-              <button type="button" onclick="deleteItem('inventaris', '', '${escapeAttr(String(no))}', '${escapeAttr(ket)}')" class="text-rose-600 hover:underline text-xs font-semibold">Hapus</button>
-            </td>
-          </tr>
-        `;
-      }).join("");
+      tbody.innerHTML = items.length === 0
+        ? `<tr><td colspan="4" class="px-4 py-8 text-center text-slate-400">Belum ada data di sheet Inventaris.</td></tr>`
+        : items.map((item, idx) => {
+            const no = getField(item, ["No", "no"], idx + 1);
+            const ket = getField(item, ["Keterangan", "keterangan"], "-");
+            const jumlah = parseNumber(getField(item, ["Jumlah", "jumlah"], 0));
+            return `
+              <tr class="hover:bg-slate-50">
+                <td class="px-4 py-3 text-center font-bold text-slate-700">${escapeHtml(String(no))}</td>
+                <td class="px-4 py-3 font-medium text-slate-900">${escapeHtml(ket)}</td>
+                <td class="px-4 py-3 text-center"><span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700">${escapeHtml(String(jumlah))}</span></td>
+                <td class="px-4 py-3 text-center rt-only ${isKetuaRT() ? "" : "hidden"}">
+                  <button type="button" onclick='openEditModal("inventaris", ${JSON.stringify(item).replace(/'/g, "&#39;")})' class="text-amber-600 hover:underline text-xs font-semibold mr-2">Edit</button>
+                  <button type="button" onclick="deleteItem('inventaris', '', '${escapeAttr(String(no))}', '${escapeAttr(ket)}')" class="text-rose-600 hover:underline text-xs font-semibold">Hapus</button>
+                </td>
+              </tr>
+            `;
+          }).join("");
     }
+
     function renderPengurus() {
       const grid = document.getElementById("pengurusGrid");
       const items = appState.data.pengurus || [];
-      if (items.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-400 border border-slate-200">Belum ada data pengurus.</div>`;
-        return;
-      }
-
-      grid.innerHTML = items.map((p) => {
-        const photo = resolvePhotoUrl(p);
-        const nama = getField(p, ["Nama", "nama"], "Pengurus RT 005");
-        const jabatan = getField(p, ["Jabatan", "jabatan"], "Pengurus");
-        const noHp = getField(p, ["No HP", "no_hp", "No_HP", "nohp"], "");
-        const alamat = getField(p, ["Alamat", "alamat"], "");
-        const masaBakti = getField(p, ["Masa_Bakti", "masa_bakti"], "");
-        const id = getField(p, ["ID", "id"], "");
-
-        return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-start gap-4">
-            <div class="w-16 h-16 rounded-2xl overflow-hidden bg-blue-50 shrink-0 border border-slate-200 flex items-center justify-center">
-              ${photo
-                ? renderSmartImg(photo, nama, "img-cover-safe")
-                : `<i class="fa-solid fa-user-tie text-blue-600 text-2xl"></i>`}
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="font-bold text-slate-800 truncate">${escapeHtml(nama)}</div>
-              <div class="text-xs font-semibold text-blue-700">${escapeHtml(jabatan)}</div>
-              ${masaBakti ? `<div class="text-[11px] text-slate-500 mt-0.5">Masa Bakti: ${escapeHtml(masaBakti)}</div>` : ""}
-              ${noHp ? `<div class="text-xs text-slate-600 mt-1"><i class="fa-solid fa-phone mr-1 text-slate-400"></i>${escapeHtml(String(noHp))}</div>` : ""}
-              ${alamat ? `<div class="text-xs text-slate-500 mt-0.5"><i class="fa-solid fa-location-dot mr-1 text-slate-400"></i>${escapeHtml(alamat)}</div>` : ""}
-              ${isKetuaRT() ? `
-                <div class="flex gap-3 mt-2">
-                  <button type="button" onclick='openEditModal("pengurus", ${JSON.stringify(p).replace(/'/g, "&#39;")})' class="text-[11px] text-amber-600 hover:underline font-semibold">Edit</button>
-                  <button type="button" onclick="deleteItem('pengurus', '${escapeAttr(id)}', '', '${escapeAttr(nama)}')" class="text-[11px] text-rose-600 hover:underline font-semibold">Hapus</button>
+      grid.innerHTML = items.length === 0
+        ? `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-400 border border-slate-200">Belum ada data pengurus.</div>`
+        : items.map((p) => {
+            const photo = resolvePhotoUrl(p);
+            const nama = getField(p, ["Nama", "nama"], "Pengurus RT 005");
+            const jabatan = getField(p, ["Jabatan", "jabatan"], "Pengurus");
+            const noHp = getField(p, ["No HP", "no_hp", "No_HP", "nohp"], "");
+            const alamat = getField(p, ["Alamat", "alamat"], "");
+            const masaBakti = getField(p, ["Masa_Bakti", "masa_bakti"], "");
+            const id = getField(p, ["ID", "id"], "");
+            return `
+              <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-start gap-4">
+                <div class="w-16 h-16 rounded-2xl overflow-hidden bg-blue-50 shrink-0 border border-slate-200 flex items-center justify-center">
+                  ${photo ? renderSmartImg(photo, nama, "img-cover-safe") : `<i class="fa-solid fa-user-tie text-blue-600 text-2xl"></i>`}
                 </div>
-              ` : ""}
-            </div>
-          </div>
-        `;
-      }).join("");
+                <div class="min-w-0 flex-1">
+                  <div class="font-bold text-slate-800 truncate">${escapeHtml(nama)}</div>
+                  <div class="text-xs font-semibold text-blue-700">${escapeHtml(jabatan)}</div>
+                  ${masaBakti ? `<div class="text-[11px] text-slate-500 mt-0.5">Masa Bakti: ${escapeHtml(masaBakti)}</div>` : ""}
+                  ${noHp ? `<div class="text-xs text-slate-600 mt-1"><i class="fa-solid fa-phone mr-1 text-slate-400"></i>${escapeHtml(String(noHp))}</div>` : ""}
+                  ${alamat ? `<div class="text-xs text-slate-500 mt-0.5"><i class="fa-solid fa-location-dot mr-1 text-slate-400"></i>${escapeHtml(alamat)}</div>` : ""}
+                  ${isKetuaRT() ? `<div class="flex gap-3 mt-2"><button type="button" onclick='openEditModal("pengurus", ${JSON.stringify(p).replace(/'/g, "&#39;")})' class="text-[11px] text-amber-600 hover:underline font-semibold">Edit</button><button type="button" onclick="deleteItem('pengurus', '${escapeAttr(id)}', '', '${escapeAttr(nama)}')" class="text-[11px] text-rose-600 hover:underline font-semibold">Hapus</button></div>` : ""}
+                </div>
+              </div>
+            `;
+          }).join("");
     }
 
     function renderUndangan() {
       const list = document.getElementById("undanganList");
       const items = appState.data.undangan || [];
-      if (items.length === 0) {
-        list.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-400 border border-slate-200">Belum ada undangan atau jadwal kegiatan.</div>`;
-        return;
-      }
-
-      list.innerHTML = items.map((u) => {
-        const photo = resolvePhotoUrl(u);
-        const viewLink = getDriveViewLink(photo);
-        const judul = getField(u, ["Judul", "judul"], "Undangan Warga");
-        const tanggal = formatDateCell(getField(u, ["Tanggal", "tanggal"], "-"));
-        const waktu = getField(u, ["Waktu", "waktu"], "");
-        const lokasi = getField(u, ["Lokasi", "lokasi"], "");
-        const tipe = getField(u, ["Tipe", "tipe"], "");
-        const ket = getField(u, ["Keterangan", "keterangan"], "");
-        const id = getField(u, ["ID", "id"], "");
-
-        return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
-            ${photo ? `<a href="${escapeAttr(viewLink)}" target="_blank" class="block aspect-video rounded-xl overflow-hidden bg-slate-100 border border-slate-200">${renderSmartImg(photo, judul, "img-cover-safe")}</a>` : ""}
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                ${tipe ? `<span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 mb-1">${escapeHtml(tipe)}</span>` : ""}
-                <h4 class="font-bold text-slate-900 text-base">${escapeHtml(judul)}</h4>
-              </div>
-              ${isKetuaRT() ? `
-                <div class="flex gap-2.5 shrink-0">
-                  <button type="button" onclick='openEditModal("undangan", ${JSON.stringify(u).replace(/'/g, "&#39;")})' class="text-xs text-amber-600 hover:underline font-semibold">Edit</button>
-                  <button type="button" onclick="deleteItem('undangan', '${escapeAttr(id)}', '', '${escapeAttr(judul)}')" class="text-xs text-rose-600 hover:underline font-semibold">Hapus</button>
+      list.innerHTML = items.length === 0
+        ? `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-400 border border-slate-200">Belum ada undangan atau jadwal kegiatan.</div>`
+        : items.map((u) => {
+            const photo = resolvePhotoUrl(u);
+            const judul = getField(u, ["Judul", "judul"], "Undangan Warga");
+            const tanggal = formatDateCell(getField(u, ["Tanggal", "tanggal"], "-"));
+            const waktu = getField(u, ["Waktu", "waktu"], "");
+            const lokasi = getField(u, ["Lokasi", "lokasi"], "");
+            const tipe = getField(u, ["Tipe", "tipe"], "");
+            const ket = getField(u, ["Keterangan", "keterangan"], "");
+            const id = getField(u, ["ID", "id"], "");
+            return `
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+                ${photo ? `<a href="${escapeAttr(getDriveViewLink(photo))}" target="_blank" class="block aspect-video rounded-xl overflow-hidden bg-slate-100 border border-slate-200">${renderSmartImg(photo, judul, "img-cover-safe")}</a>` : ""}
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    ${tipe ? `<span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 mb-1">${escapeHtml(tipe)}</span>` : ""}
+                    <h4 class="font-bold text-slate-900 text-base">${escapeHtml(judul)}</h4>
+                  </div>
+                  ${isKetuaRT() ? `<div class="flex gap-2.5 shrink-0"><button type="button" onclick='openEditModal("undangan", ${JSON.stringify(u).replace(/'/g, "&#39;")})' class="text-xs text-amber-600 hover:underline font-semibold">Edit</button><button type="button" onclick="deleteItem('undangan', '${escapeAttr(id)}', '', '${escapeAttr(judul)}')" class="text-xs text-rose-600 hover:underline font-semibold">Hapus</button></div>` : ""}
                 </div>
-              ` : ""}
-            </div>
-            <div class="text-xs text-blue-700 font-medium">
-              <i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(tanggal)}
-              ${waktu ? ` • ${escapeHtml(waktu)}` : ""}
-              ${lokasi ? ` • <i class="fa-solid fa-location-dot ml-1"></i> ${escapeHtml(lokasi)}` : ""}
-            </div>
-            <p class="text-sm text-slate-600 whitespace-pre-line">${escapeHtml(ket)}</p>
-          </div>
-        `;
-      }).join("");
+                <div class="text-xs text-blue-700 font-medium"><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(tanggal)}${waktu ? ` • ${escapeHtml(waktu)}` : ""}${lokasi ? ` • <i class="fa-solid fa-location-dot ml-1"></i> ${escapeHtml(lokasi)}` : ""}</div>
+                <p class="text-sm text-slate-600 whitespace-pre-line">${escapeHtml(ket)}</p>
+              </div>
+            `;
+          }).join("");
     }
-
-    function renderAspirasi() {
+        function renderAspirasi() {
       const list = document.getElementById("aspirasiList");
       const items = appState.data.aspirasi || [];
-      if (items.length === 0) {
-        list.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-400 border border-slate-200">Belum ada aspirasi atau masukan warga.</div>`;
-        return;
-      }
-
-      list.innerHTML = items.map((a) => {
-        const nama = getField(a, ["Nama", "nama"], "Warga RT 005");
-        const kategori = getField(a, ["Kategori", "kategori"], "");
-        const pesan = getField(a, ["Pesan", "pesan"], "");
-        const tanggal = formatDateCell(getField(a, ["Tanggal", "tanggal"], ""));
-        const status = getField(a, ["Status", "status"], "Menunggu");
-        const tanggapan = getField(a, ["Tanggapan_Pengurus", "tanggapan_pengurus"], "");
-        const pengurusNama = getField(a, ["Nama_Pengurus", "nama_pengurus"], "");
-        const id = getField(a, ["ID", "id"], "");
-
-        const masalahPhotos = [
-          getField(a, ["Foto_Masalah_1", "foto_masalah_1"]),
-          getField(a, ["Foto_Masalah_2", "foto_masalah_2"]),
-          getField(a, ["Foto_Masalah_3", "foto_masalah_3"]),
-          getField(a, ["Foto_Masalah_4", "foto_masalah_4"]),
-          getField(a, ["Foto_Masalah_5", "foto_masalah_5"])
-        ].map(parsePhotoCandidate).filter(Boolean);
-
-        const pengerjaanPhotos = [
-          getField(a, ["Foto_Pengerjaan_1", "foto_pengerjaan_1"]),
-          getField(a, ["Foto_Pengerjaan_2", "foto_pengerjaan_2"]),
-          getField(a, ["Foto_Pengerjaan_3", "foto_pengerjaan_3"]),
-          getField(a, ["Foto_Pengerjaan_4", "foto_pengerjaan_4"]),
-          getField(a, ["Foto_Pengerjaan_5", "foto_pengerjaan_5"])
-        ].map(parsePhotoCandidate).filter(Boolean);
-
-        return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-bold text-sm text-slate-800">${escapeHtml(nama)}</span>
-                ${kategori ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-700">${escapeHtml(kategori)}</span>` : ""}
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">${escapeHtml(status)}</span>
-              </div>
-              <div class="flex items-center gap-3 text-[11px] text-slate-400">
-                <span>${escapeHtml(tanggal)}</span>
-                ${isStaffOrRT() ? `
-                  <button type="button" onclick='openEditModal("aspirasi_balas", ${JSON.stringify(a).replace(/'/g, "&#39;")})' class="px-2.5 py-1 rounded-lg bg-blue-600 text-white hover:bg-blue-700 font-semibold">
-                    <i class="fa-solid fa-reply mr-1"></i>Balas / Tanggapi
-                  </button>
-                ` : ""}
-                ${isKetuaRT() ? `<button type="button" onclick="deleteItem('aspirasi', '${escapeAttr(id)}', '', '${escapeAttr(nama)}')" class="text-rose-600 hover:underline font-semibold">Hapus</button>` : ""}
-              </div>
-            </div>
-            <p class="text-sm text-slate-700 whitespace-pre-line">${escapeHtml(pesan)}</p>
-
-            ${masalahPhotos.length > 0 ? `
-              <div>
-                <div class="text-[11px] font-semibold text-slate-500 mb-1.5">Foto Masalah (${masalahPhotos.length}/5):</div>
-                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-                  ${masalahPhotos.map((u) => `<a href="${escapeAttr(getDriveViewLink(u))}" target="_blank" class="aspect-video rounded-lg overflow-hidden bg-slate-100 border border-slate-200 block">${renderSmartImg(u, "Foto Masalah", "img-cover-safe")}</a>`).join("")}
+      list.innerHTML = items.length === 0
+        ? `<div class="bg-white rounded-2xl p-8 text-center text-slate-400 border border-slate-200">Belum ada aspirasi atau masukan warga.</div>`
+        : items.map((a) => {
+            const nama = getField(a, ["Nama", "nama"], "Warga RT 005");
+            const kategori = getField(a, ["Kategori", "kategori"], "");
+            const pesan = getField(a, ["Pesan", "pesan"], "");
+            const tanggal = formatDateCell(getField(a, ["Tanggal", "tanggal"], ""));
+            const status = getField(a, ["Status", "status"], "Menunggu");
+            const tanggapan = getField(a, ["Tanggapan_Pengurus", "tanggapan_pengurus"], "");
+            const pengurusNama = getField(a, ["Nama_Pengurus", "nama_pengurus"], "");
+            const id = getField(a, ["ID", "id"], "");
+            const masalahPhotos = [1,2,3,4,5].map((i) => parsePhotoCandidate(getField(a, [`Foto_Masalah_${i}`, `foto_masalah_${i}`]))).filter(Boolean);
+            const pengerjaanPhotos = [1,2,3,4,5].map((i) => parsePhotoCandidate(getField(a, [`Foto_Pengerjaan_${i}`, `foto_pengerjaan_${i}`]))).filter(Boolean);
+            return `
+              <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-bold text-sm text-slate-800">${escapeHtml(nama)}</span>
+                    ${kategori ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-700">${escapeHtml(kategori)}</span>` : ""}
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">${escapeHtml(status)}</span>
+                  </div>
+                  <div class="flex items-center gap-3 text-[11px] text-slate-400">
+                    <span>${escapeHtml(tanggal)}</span>
+                    ${isStaffOrRT() ? `<button type="button" onclick='openEditModal("aspirasi_balas", ${JSON.stringify(a).replace(/'/g, "&#39;")})' class="px-2.5 py-1 rounded-lg bg-blue-600 text-white hover:bg-blue-700 font-semibold"><i class="fa-solid fa-reply mr-1"></i>Balas / Tanggapi</button>` : ""}
+                    ${isKetuaRT() ? `<button type="button" onclick="deleteItem('aspirasi', '${escapeAttr(id)}', '', '${escapeAttr(nama)}')" class="text-rose-600 hover:underline font-semibold">Hapus</button>` : ""}
+                  </div>
                 </div>
+                <p class="text-sm text-slate-700 whitespace-pre-line">${escapeHtml(pesan)}</p>
+                ${masalahPhotos.length > 0 ? `<div><div class="text-[11px] font-semibold text-slate-500 mb-1.5">Foto Masalah (${masalahPhotos.length}/5):</div><div class="grid grid-cols-2 sm:grid-cols-5 gap-2">${masalahPhotos.map((u) => `<a href="${escapeAttr(getDriveViewLink(u))}" target="_blank" class="aspect-video rounded-lg overflow-hidden bg-slate-100 border border-slate-200 block">${renderSmartImg(u, "Foto Masalah", "img-cover-safe")}</a>`).join("")}</div></div>` : ""}
+                ${tanggapan ? `<div class="p-3 rounded-xl bg-blue-50/80 border border-blue-100 text-xs text-slate-700"><div class="font-semibold text-blue-800 mb-0.5">Tanggapan Pengurus ${pengurusNama ? `(${escapeHtml(pengurusNama)})` : ""}:</div><div class="whitespace-pre-line">${escapeHtml(tanggapan)}</div></div>` : ""}
+                ${pengerjaanPhotos.length > 0 ? `<div><div class="text-[11px] font-semibold text-emerald-700 mb-1.5">Foto Bukti Pengerjaan (${pengerjaanPhotos.length}/5):</div><div class="grid grid-cols-2 sm:grid-cols-5 gap-2">${pengerjaanPhotos.map((u) => `<a href="${escapeAttr(getDriveViewLink(u))}" target="_blank" class="aspect-video rounded-lg overflow-hidden bg-slate-100 border border-emerald-200 block">${renderSmartImg(u, "Foto Pengerjaan", "img-cover-safe")}</a>`).join("")}</div></div>` : ""}
               </div>
-            ` : ""}
-
-            ${tanggapan ? `
-              <div class="p-3 rounded-xl bg-blue-50/80 border border-blue-100 text-xs text-slate-700">
-                <div class="font-semibold text-blue-800 mb-0.5">Tanggapan Pengurus ${pengurusNama ? `(${escapeHtml(pengurusNama)})` : ""}:</div>
-                <div class="whitespace-pre-line">${escapeHtml(tanggapan)}</div>
-              </div>
-            ` : ""}
-
-            ${pengerjaanPhotos.length > 0 ? `
-              <div>
-                <div class="text-[11px] font-semibold text-emerald-700 mb-1.5">Foto Bukti Pengerjaan (${pengerjaanPhotos.length}/5):</div>
-                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-                  ${pengerjaanPhotos.map((u) => `<a href="${escapeAttr(getDriveViewLink(u))}" target="_blank" class="aspect-video rounded-lg overflow-hidden bg-slate-100 border border-emerald-200 block">${renderSmartImg(u, "Foto Pengerjaan", "img-cover-safe")}</a>`).join("")}
-                </div>
-              </div>
-            ` : ""}
-          </div>
-        `;
-      }).join("");
+            `;
+          }).join("");
     }
 
     function renderGaleri() {
       const grid = document.getElementById("galeriGrid");
       const items = appState.data.galeri || [];
-      if (items.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-400 border border-slate-200">Belum ada foto atau video di galeri.</div>`;
-        return;
-      }
-
-      grid.innerHTML = items.map((g) => {
-        const allPhotos = extractAllPhotoUrls(g);
-        const allVideos = extractAllVideoUrls(g);
-        const primaryPhoto = allPhotos[0] || "";
-        const judul = getField(g, ["Judul", "judul"], "Dokumentasi Warga");
-        const kategori = getField(g, ["Kategori", "kategori"], "");
-        const ket = getField(g, ["Keterangan", "keterangan"], "");
-        const tanggal = formatDateCell(getField(g, ["Tanggal", "tanggal"], ""));
-        const petugas = getField(g, ["Petugas", "petugas"], "");
-        const id = getField(g, ["ID", "id"], "");
-
-        return `
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
-            <a href="${escapeAttr(primaryPhoto ? getDriveViewLink(primaryPhoto) : (allVideos[0] ? getDriveViewLink(allVideos[0]) : '#'))}" target="_blank" class="block aspect-video bg-slate-100 overflow-hidden relative flex items-center justify-center">
-              ${primaryPhoto
-                ? renderSmartImg(primaryPhoto, judul, "img-cover-safe hover:scale-105 transition duration-300")
-                : `<i class="fa-solid ${allVideos.length > 0 ? 'fa-film text-purple-500' : 'fa-regular fa-images text-slate-400'} text-3xl"></i>`}
-              <div class="absolute bottom-2 right-2 flex gap-1">
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-900/75 text-white">${allPhotos.length}/10 Foto</span>
-                ${allVideos.length > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-purple-700/90 text-white">${allVideos.length}/2 Video</span>` : ""}
-              </div>
-            </a>
-            <div class="p-3.5 flex-1 flex flex-col justify-between">
-              <div>
-                ${kategori ? `<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-700 mb-1">${escapeHtml(kategori)}</span>` : ""}
-                <h4 class="font-bold text-sm text-slate-800">${escapeHtml(judul)}</h4>
-                ${ket ? `<p class="text-xs text-slate-500 mt-1">${escapeHtml(ket)}</p>` : ""}
-
-                ${allPhotos.length > 1 ? `
-                  <div class="grid grid-cols-5 gap-1.5 mt-2.5">
-                    ${allPhotos.map((u) => `<a href="${escapeAttr(getDriveViewLink(u))}" target="_blank" class="aspect-square rounded-md overflow-hidden border border-slate-200 block">${renderSmartImg(u, judul, "img-cover-safe")}</a>`).join("")}
+      grid.innerHTML = items.length === 0
+        ? `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-400 border border-slate-200">Belum ada foto atau video di galeri.</div>`
+        : items.map((g) => {
+            const allPhotos = extractAllPhotoUrls(g);
+            const allVideos = extractAllVideoUrls(g);
+            const primaryPhoto = allPhotos[0] || "";
+            const judul = getField(g, ["Judul", "judul"], "Dokumentasi Warga");
+            const kategori = getField(g, ["Kategori", "kategori"], "");
+            const ket = getField(g, ["Keterangan", "keterangan"], "");
+            const tanggal = formatDateCell(getField(g, ["Tanggal", "tanggal"], ""));
+            const petugas = getField(g, ["Petugas", "petugas"], "");
+            const id = getField(g, ["ID", "id"], "");
+            return `
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                <a href="${escapeAttr(primaryPhoto ? getDriveViewLink(primaryPhoto) : (allVideos[0] ? getDriveViewLink(allVideos[0]) : '#'))}" target="_blank" class="block aspect-video bg-slate-100 overflow-hidden relative flex items-center justify-center">
+                  ${primaryPhoto ? renderSmartImg(primaryPhoto, judul, "img-cover-safe hover:scale-105 transition duration-300") : `<i class="fa-solid ${allVideos.length > 0 ? 'fa-film text-purple-500' : 'fa-regular fa-images text-slate-400'} text-3xl"></i>`}
+                  <div class="absolute bottom-2 right-2 flex gap-1">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-900/75 text-white">${allPhotos.length}/10 Foto</span>
+                    ${allVideos.length > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-purple-700/90 text-white">${allVideos.length}/2 Video</span>` : ""}
                   </div>
-                ` : ""}
-
-                ${allVideos.length > 0 ? `
-                  <div class="space-y-2 mt-2.5">
-                    ${allVideos.map((vUrl, vIdx) => `
-                      <div class="rounded-lg overflow-hidden border border-purple-200 bg-slate-900">
-                        <iframe src="${escapeAttr(getDriveVideoEmbedUrl(vUrl))}" class="w-full h-36" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-                        <a href="${escapeAttr(getDriveViewLink(vUrl))}" target="_blank" class="block text-[10px] text-purple-200 hover:underline px-2 py-1 truncate">
-                          <i class="fa-solid fa-video mr-1"></i>Video ${vIdx + 1} (Buka di Google Drive)
-                        </a>
+                </a>
+                <div class="p-3.5 flex-1 flex flex-col justify-between">
+                  <div>
+                    ${kategori ? `<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-700 mb-1">${escapeHtml(kategori)}</span>` : ""}
+                    <h4 class="font-bold text-sm text-slate-800">${escapeHtml(judul)}</h4>
+                    ${ket ? `<p class="text-xs text-slate-500 mt-1">${escapeHtml(ket)}</p>` : ""}
+                    ${allPhotos.length > 1 ? `<div class="grid grid-cols-5 gap-1.5 mt-2.5">${allPhotos.map((u) => `<a href="${escapeAttr(getDriveViewLink(u))}" target="_blank" class="aspect-square rounded-md overflow-hidden border border-slate-200 block">${renderSmartImg(u, judul, "img-cover-safe")}</a>`).join("")}</div>` : ""}
+                    ${allVideos.length > 0 ? `
+                      <div class="space-y-1.5 mt-2.5">
+                        ${allVideos.map((vUrl, vIdx) => `
+                          <a href="${escapeAttr(getDriveViewLink(vUrl))}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2 rounded-lg bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-800 text-xs font-semibold transition">
+                            <span><i class="fa-solid fa-play-circle mr-1.5"></i>Putar Video ${vIdx + 1}</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                          </a>
+                        `).join("")}
                       </div>
-                    `).join("")}
+                    ` : ""}
                   </div>
-                ` : ""}
-              </div>
-              <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-                <span>${escapeHtml([tanggal, petugas].filter(Boolean).join(" • "))}</span>
-                ${isStaffOrRT() ? `
-                  <div class="flex gap-2">
-                    <button type="button" onclick='openEditModal("galeri", ${JSON.stringify(g).replace(/'/g, "&#39;")})' class="text-amber-600 hover:underline font-semibold">Edit</button>
-                    <button type="button" onclick="deleteItem('galeri', '${escapeAttr(id)}', '', '${escapeAttr(judul)}')" class="text-rose-600 hover:underline font-semibold">Hapus</button>
+                  <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+                    <span>${escapeHtml([tanggal, petugas].filter(Boolean).join(" • "))}</span>
+                    ${isStaffOrRT() ? `<div class="flex gap-2"><button type="button" onclick='openEditModal("galeri", ${JSON.stringify(g).replace(/'/g, "&#39;")})' class="text-amber-600 hover:underline font-semibold">Edit</button><button type="button" onclick="deleteItem('galeri', '${escapeAttr(id)}', '', '${escapeAttr(judul)}')" class="text-rose-600 hover:underline font-semibold">Hapus</button></div>` : ""}
                   </div>
-                ` : ""}
+                </div>
               </div>
-            </div>
-          </div>
-        `;
-      }).join("");
+            `;
+          }).join("");
     }
 
     function switchTab(tabName) {
@@ -1933,30 +1621,13 @@
       document.querySelectorAll(".tab-panel").forEach((el) => el.classList.add("hidden"));
       const target = document.getElementById(`tab-${tabName}`);
       if (target) target.classList.remove("hidden");
-
-      document.querySelectorAll(".nav-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tab === tabName);
-      });
+      document.querySelectorAll(".nav-btn").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabName));
     }
 
-    function openSettingsModal() {
-      document.getElementById("scriptUrlInput").value = getScriptUrl();
-      document.getElementById("settingsModal").classList.remove("hidden");
-    }
-
+    function openSettingsModal() { document.getElementById("scriptUrlInput").value = getScriptUrl(); document.getElementById("settingsModal").classList.remove("hidden"); }
     function closeSettingsModal() { document.getElementById("settingsModal").classList.add("hidden"); }
-
-    function saveScriptUrlSettings(e) {
-      e.preventDefault();
-      localStorage.setItem(STORAGE_KEYS.SCRIPT_URL, document.getElementById("scriptUrlInput").value.trim());
-      closeSettingsModal();
-      syncFromSpreadsheet(false);
-    }
-
-    function resetScriptUrl() {
-      localStorage.removeItem(STORAGE_KEYS.SCRIPT_URL);
-      document.getElementById("scriptUrlInput").value = getScriptUrl();
-    }
+    function saveScriptUrlSettings(e) { e.preventDefault(); localStorage.setItem(STORAGE_KEYS.SCRIPT_URL, document.getElementById("scriptUrlInput").value.trim()); closeSettingsModal(); syncFromSpreadsheet(false); }
+    function resetScriptUrl() { localStorage.removeItem(STORAGE_KEYS.SCRIPT_URL); document.getElementById("scriptUrlInput").value = getScriptUrl(); }
 
     function openFormModal(category) { openEditModal(category, null); }
 
@@ -1972,8 +1643,7 @@
       const videoPreview = document.getElementById("multiVideoPreviewGrid");
       if (videoPreview) videoPreview.innerHTML = "";
 
-      let maxPhotos = 1;
-      let maxVideos = 0;
+      let maxPhotos = 1, maxVideos = 0;
       if (category === "aspirasi" || category === "aspirasi_balas") maxPhotos = 5;
       else if (category === "galeri") { maxPhotos = 10; maxVideos = 2; }
       else if (category === "inventaris" || category === "rekap") maxPhotos = 0;
@@ -1983,7 +1653,6 @@
       document.getElementById("photoInputWrapper").classList.toggle("hidden", maxPhotos === 0);
       document.getElementById("photoLimitBadge").textContent = `Maks ${maxPhotos} foto`;
       document.getElementById("photoFileInput").multiple = maxPhotos > 1;
-
       const videoWrapper = document.getElementById("videoInputWrapper");
       if (videoWrapper) videoWrapper.classList.toggle("hidden", maxVideos === 0);
 
@@ -2010,27 +1679,17 @@
         const valMasuk = parseNumber(getField(item, ["Masuk", "masuk"], 0));
         const defaultJenis = valKeluar > 0 ? "Pengeluaran" : "Pemasukan";
         const defaultNominal = valKeluar > 0 ? valKeluar : valMasuk;
-        const valTgl = formatDateCell(getField(item, ["Tanggal", "tanggal"], today));
-        const valPeriode = formatDateCell(getField(item, ["periode-bulan", "periode_bulan"], periodeNow));
-        const valKat = getField(item, ["Kategori", "kategori"], "Kas RT");
-        const valKet = getField(item, ["Keterangan", "keterangan"], "");
-
         fieldsEl.innerHTML = `
           <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label><input name="Tanggal" type="date" value="${escapeAttr(valTgl)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">periode-bulan</label><input name="periode-bulan" type="text" value="${escapeAttr(valPeriode)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label><input name="Tanggal" type="date" value="${escapeAttr(formatDateCell(getField(item, ["Tanggal", "tanggal"], today)))}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">periode-bulan</label><input name="periode-bulan" type="text" value="${escapeAttr(formatDateCell(getField(item, ["periode-bulan", "periode_bulan"], periodeNow)))}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           </div>
           <div class="grid grid-cols-2 gap-3">
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Jenis Transaksi</label>
-              <select name="jenis" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-                <option value="Pemasukan" ${defaultJenis === "Pemasukan" ? "selected" : ""}>Pemasukan</option>
-                <option value="Pengeluaran" ${defaultJenis === "Pengeluaran" ? "selected" : ""}>Pengeluaran</option>
-              </select>
-            </div>
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label><input name="Kategori" type="text" value="${escapeAttr(valKat)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Jenis Transaksi</label><select name="jenis" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"><option value="Pemasukan" ${defaultJenis === "Pemasukan" ? "selected" : ""}>Pemasukan</option><option value="Pengeluaran" ${defaultJenis === "Pengeluaran" ? "selected" : ""}>Pengeluaran</option></select></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label><input name="Kategori" type="text" value="${escapeAttr(getField(item, ["Kategori", "kategori"], "Kas RT"))}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           </div>
           <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nominal (Rp)</label><input name="nominal" type="number" min="0" value="${defaultNominal || ""}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan</label><input name="Keterangan" type="text" value="${escapeAttr(valKet)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan</label><input name="Keterangan" type="text" value="${escapeAttr(getField(item, ["Keterangan", "keterangan"], ""))}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
         `;
       } else if (category === "rekap") {
         fieldsEl.innerHTML = `
@@ -2080,14 +1739,7 @@
         fieldsEl.innerHTML = `
           <div class="grid grid-cols-2 gap-3">
             <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nama Warga</label><input name="Nama" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label>
-              <select name="Kategori" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-                <option value="Usulan">Usulan</option>
-                <option value="Saran">Saran</option>
-                <option value="Kritik">Kritik</option>
-                <option value="Keluhan Lingkungan">Keluhan Lingkungan</option>
-              </select>
-            </div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label><select name="Kategori" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"><option value="Usulan">Usulan</option><option value="Saran">Saran</option><option value="Kritik">Kritik</option><option value="Keluhan Lingkungan">Keluhan Lingkungan</option></select></div>
           </div>
           <div><label class="block text-xs font-semibold text-slate-600 mb-1">Pesan / Usulan / Masukan</label><textarea name="Pesan" rows="3" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea></div>
         `;
@@ -2095,35 +1747,24 @@
         const defaultPengurusName = getField(item, ["Nama_Pengurus", "nama_pengurus"], appState.username || "Pengurus RT 005");
         const curStatus = getField(item, ["Status", "status"], "Diproses");
         fieldsEl.innerHTML = `
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
-            <div class="font-bold">Aspirasi dari: ${escapeHtml(getField(item, ["Nama", "nama"], "Warga"))}</div>
-            <div class="mt-1">${escapeHtml(getField(item, ["Pesan", "pesan"], ""))}</div>
-          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700"><div class="font-bold">Aspirasi dari: ${escapeHtml(getField(item, ["Nama", "nama"], "Warga"))}</div><div class="mt-1">${escapeHtml(getField(item, ["Pesan", "pesan"], ""))}</div></div>
           <div class="grid grid-cols-2 gap-3">
             <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nama Pengurus</label><input name="Nama_Pengurus" type="text" value="${escapeAttr(defaultPengurusName)}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
-            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Status</label>
-              <select name="Status" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-                <option value="Diproses" ${curStatus === "Diproses" ? "selected" : ""}>Diproses</option>
-                <option value="Selesai" ${curStatus === "Selesai" ? "selected" : ""}>Selesai</option>
-                <option value="Ditanggapi" ${curStatus === "Ditanggapi" ? "selected" : ""}>Ditanggapi</option>
-              </select>
-            </div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Status</label><select name="Status" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"><option value="Diproses" ${curStatus === "Diproses" ? "selected" : ""}>Diproses</option><option value="Selesai" ${curStatus === "Selesai" ? "selected" : ""}>Selesai</option><option value="Ditanggapi" ${curStatus === "Ditanggapi" ? "selected" : ""}>Ditanggapi</option></select></div>
           </div>
           <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggapan / Jawaban Pengurus</label><textarea name="Tanggapan_Pengurus" rows="3" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">${escapeHtml(getField(item, ["Tanggapan_Pengurus", "tanggapan_pengurus"], ""))}</textarea></div>
         `;
       } else {
-        const defaultPetugas = getField(item, ["Petugas", "petugas"], appState.username || "Pengurus");
         fieldsEl.innerHTML = `
           <div><label class="block text-xs font-semibold text-slate-600 mb-1">Judul Kegiatan</label><input name="Judul" type="text" value="${escapeAttr(getField(item, ["Judul", "judul"], ""))}" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           <div class="grid grid-cols-2 gap-3">
             <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label><input name="Tanggal" type="date" value="${escapeAttr(formatDateCell(getField(item, ["Tanggal", "tanggal"], today)))}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
             <div><label class="block text-xs font-semibold text-slate-600 mb-1">Kategori</label><input name="Kategori" type="text" value="${escapeAttr(getField(item, ["Kategori", "kategori"], "Kegiatan Warga"))}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           </div>
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Petugas</label><input name="Petugas" type="text" value="${escapeAttr(defaultPetugas)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Petugas</label><input name="Petugas" type="text" value="${escapeAttr(getField(item, ["Petugas", "petugas"], appState.username || "Pengurus"))}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"/></div>
           <div><label class="block text-xs font-semibold text-slate-600 mb-1">Keterangan</label><textarea name="Keterangan" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">${escapeHtml(getField(item, ["Keterangan", "keterangan"], ""))}</textarea></div>
         `;
       }
-
       document.getElementById("formModal").classList.remove("hidden");
     }
 
@@ -2135,44 +1776,27 @@
       const isEdit = Boolean(appState.editingItem);
       const formData = new FormData(document.getElementById("dynamicForm"));
       const item = isEdit ? Object.assign({}, appState.editingItem) : {};
-
       formData.forEach((value, key) => { item[key] = value; });
-
       if (isEdit && !item.ID && item.id) item.ID = item.id;
 
-      let targetSheet = category;
-      let actionType = isEdit ? "updateItem" : "saveItem";
-
+      let targetSheet = category, actionType = isEdit ? "updateItem" : "saveItem";
       if (category === "kas") {
         const nom = parseNumber(item.nominal);
         const isKeluar = String(item.jenis || "").toLowerCase().includes("keluar");
-        item.Masuk = isKeluar ? 0 : nom;
-        item.Keluar = isKeluar ? nom : 0;
-        item.masuk = item.Masuk;
-        item.keluar = item.Keluar;
+        item.Masuk = isKeluar ? 0 : nom; item.Keluar = isKeluar ? nom : 0;
+        item.masuk = item.Masuk; item.keluar = item.Keluar;
         item.periode_bulan = item["periode-bulan"];
       } else if (category === "rekap") {
         item.Selisih_Bulan_Ini = parseNumber(item.Total_Masuk) - parseNumber(item.Total_Keluar);
       } else if (category === "aspirasi_balas") {
-        targetSheet = "aspirasi";
-        actionType = "replyAspirasi";
+        targetSheet = "aspirasi"; actionType = "replyAspirasi";
       }
 
-      if (appState.selectedPhotos.length > 0) {
-        item.photosBase64 = appState.selectedPhotos.map((p) => p.base64);
-      }
-      if (appState.selectedVideos.length > 0) {
-        item.videosBase64 = appState.selectedVideos.map((v) => ({
-          base64: v.base64,
-          mimeType: v.mimeType,
-          name: v.name
-        }));
-      }
+      if (appState.selectedPhotos.length > 0) item.photosBase64 = appState.selectedPhotos.map((p) => p.base64);
+      if (appState.selectedVideos.length > 0) item.videosBase64 = appState.selectedVideos.map((v) => ({ base64: v.base64, mimeType: v.mimeType, name: v.name }));
 
       const btn = document.getElementById("submitFormBtn");
-      btn.disabled = true;
-      btn.textContent = "Menyimpan...";
-
+      btn.disabled = true; btn.textContent = "Menyimpan...";
       try {
         await postToSpreadsheet({ action: actionType, sheet: targetSheet, data: item });
         closeFormModal();
@@ -2181,16 +1805,13 @@
         setSyncStatus("error", "Gagal menyimpan");
         showAlert("error", `Gagal menyimpan: ${escapeHtml(err.message)}`);
       } finally {
-        btn.disabled = false;
-        btn.textContent = "Simpan ke Spreadsheet";
+        btn.disabled = false; btn.textContent = "Simpan ke Spreadsheet";
       }
     }
 
     async function deleteItem(category, id, no, title) {
       const canDelete = category === "galeri" ? isStaffOrRT() : isKetuaRT();
-      if (!canDelete) return;
-      if (!confirm(`Hapus data "${title || id || no}" dari Spreadsheet?`)) return;
-
+      if (!canDelete || !confirm(`Hapus data "${title || id || no}" dari Spreadsheet?`)) return;
       try {
         await postToSpreadsheet({ action: "deleteItem", sheet: category, id, no, title });
         showAlert("success", "Data berhasil dihapus.");
@@ -2205,23 +1826,13 @@
       const label = document.getElementById("syncStatusText");
       if (label) label.textContent = text;
       if (!dot) return;
-      dot.className = "inline-block w-2 h-2 rounded-full shrink-0 " + (
-        state === "ok" ? "bg-emerald-500" : state === "syncing" ? "bg-amber-400 animate-pulse" : "bg-rose-500"
-      );
+      dot.className = "inline-block w-2 h-2 rounded-full shrink-0 " + (state === "ok" ? "bg-emerald-500" : state === "syncing" ? "bg-amber-400 animate-pulse" : "bg-rose-500");
     }
 
     function showAlert(type, htmlMessage) {
-      const banner = document.getElementById("alertBanner");
-      const box = document.getElementById("alertBox");
-      const icon = document.getElementById("alertIcon");
-      const msg = document.getElementById("alertMessage");
+      const banner = document.getElementById("alertBanner"), box = document.getElementById("alertBox"), icon = document.getElementById("alertIcon"), msg = document.getElementById("alertMessage");
       if (!banner || !box || !msg) return;
-
-      const styles = {
-        success: "bg-emerald-50 border-emerald-200 text-emerald-800",
-        error: "bg-rose-50 border-rose-200 text-rose-800",
-        info: "bg-blue-50 border-blue-200 text-blue-800"
-      };
+      const styles = { success: "bg-emerald-50 border-emerald-200 text-emerald-800", error: "bg-rose-50 border-rose-200 text-rose-800", info: "bg-blue-50 border-blue-200 text-blue-800" };
       const icons = { success: "fa-circle-check", error: "fa-triangle-exclamation", info: "fa-circle-info" };
       box.className = `rounded-xl p-3.5 text-sm flex items-start justify-between gap-3 border ${styles[type] || styles.info}`;
       if (icon) icon.className = `fa-solid ${icons[type] || icons.info} mt-0.5`;
@@ -2229,47 +1840,20 @@
       banner.classList.remove("hidden");
     }
 
-    function hideAlert() {
-      const banner = document.getElementById("alertBanner");
-      if (banner) banner.classList.add("hidden");
-    }
-
-    function formatRupiah(num) {
-      return "Rp " + Math.round(Number(num || 0)).toLocaleString("id-ID");
-    }
-
-    function formatDateCell(val) {
-      if (!val) return "";
-      const s = String(val).trim();
-      const isoMatch = s.match(/^(\d{4}-\d{2}-\d{2})T/);
-      return isoMatch ? isoMatch[1] : s;
-    }
-
+    function hideAlert() { const banner = document.getElementById("alertBanner"); if (banner) banner.classList.add("hidden"); }
+    function formatRupiah(num) { return "Rp " + Math.round(Number(num || 0)).toLocaleString("id-ID"); }
+    function formatDateCell(val) { if (!val) return ""; const s = String(val).trim(); const m = s.match(/^(\d{4}-\d{2}-\d{2})T/); return m ? m[1] : s; }
     function parseNumber(val) {
       if (typeof val === "number") return isFinite(val) ? val : 0;
-      let str = String(val || "0").trim();
+      let str = String(val || "0").trim().replace(/rp/gi, "").trim();
       if (!str) return 0;
-      str = str.replace(/rp/gi, "").trim();
-      if (/^\-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(str)) {
-        str = str.replace(/\./g, "").replace(/,\d+$/, "");
-      } else {
-        str = str.replace(/,/g, "");
-      }
+      if (/^\-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(str)) str = str.replace(/\./g, "").replace(/,\d+$/, "");
+      else str = str.replace(/,/g, "");
       const n = parseFloat(str.replace(/[^0-9.-]+/g, ""));
       return isFinite(n) ? n : 0;
     }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function escapeAttr(str) {
-      return escapeHtml(str).replace(/'/g, "&#39;");
-    }
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function escapeAttr(str) { return escapeHtml(str).replace(/'/g, "&#39;"); }
   </script>
 </body>
 </html>
