@@ -387,6 +387,7 @@
     </section>
 
   </main>
+
   <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
     Paguyuban Warga RT 005 / RW 011 Mulyaharja • Real-Time Spreadsheet &amp; Google Drive Sync
   </footer>
@@ -461,7 +462,6 @@
       <div class="space-y-2 max-h-60 overflow-y-auto" id="pengurusAccountList"></div>
     </div>
   </div>
-
   <!-- MODAL PENGATURAN URL APPS SCRIPT & SYNC -->
   <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200">
@@ -515,7 +515,7 @@
           <input id="videoFileInput" type="file" accept="video/*" multiple onchange="handleMultiVideoFileChange(event)"
             class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100" />
           <div id="multiVideoPreviewGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"></div>
-          <p class="text-[11px] text-slate-400">Mendukung semua format video (MP4, MOV, MKV, AVI, WebM, dll). Disarankan ukuran kecil/sedang agar upload lancar.</p>
+          <p class="text-[11px] text-slate-400">Semua format video didukung (maks 20 MB/video agar upload ke Apps Script tidak timeout).</p>
         </div>
 
         <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
@@ -527,8 +527,9 @@
   </div>
 
   <script>
-    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxUqQRoWo_as6i4VQ1kPRDtEGfU1MHPoJn2AVrcJqACkdXcmj0MkBuVrCy0bT5VU72JMA/exec";
+    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzc-rUmUB6LIWLaHJd1qhaWT8xnL-NEBbDch-sGOeVKRClEIP_JHcs7tPE1ojQg_O3KcQ/exec";
     const KETUA_RT_PASSWORD = "080309";
+    const MAX_VIDEO_BYTES = 20 * 1024 * 1024;
     const STORAGE_KEYS = {
       SCRIPT_URL: "rt005_apps_script_url_v10",
       CACHE_DATA: "rt005_cache_data_v10",
@@ -966,8 +967,7 @@
       });
 
       Object.keys(item).forEach((k) => {
-        const low = k.toLowerCase();
-        if (low.includes("video")) return;
+        if (k.toLowerCase().includes("video")) return;
         const val = String(item[k] || "").trim();
         if (val.includes("drive.google.com") || val.includes("googleusercontent.com") || /^=IMAGE\(/i.test(val) || /^data:image\//i.test(val)) {
           const parsed = parsePhotoCandidate(val);
@@ -981,8 +981,7 @@
     function extractAllVideoUrls(item) {
       if (!item || typeof item !== "object") return [];
       const urls = [];
-      const keys = ["Video_1", "video_1", "Video_2", "video_2"];
-      keys.forEach((k) => {
+      ["Video_1", "video_1", "Video_2", "video_2"].forEach((k) => {
         const val = String(item[k] || "").trim();
         if (val && /^https?:\/\//i.test(val) && !urls.includes(val)) {
           urls.push(val);
@@ -1047,7 +1046,6 @@
       errEl.textContent = "Wah Salah Brooo…..";
       errEl.classList.remove("hidden");
     }
-
     function switchToWargaMode() {
       appState.role = "warga";
       appState.username = "";
@@ -1104,6 +1102,7 @@
       renderPengurusAccountList();
       document.getElementById("pengurusAccountModal").classList.remove("hidden");
     }
+
     function closePengurusAccountModal() {
       document.getElementById("pengurusAccountModal").classList.add("hidden");
     }
@@ -1167,6 +1166,7 @@
         });
         showAlert("success", "Akun & password pengurus berhasil disimpan dan disinkronkan ke Spreadsheet.");
       } catch (err) {
+        setSyncStatus("error", "Gagal sinkronisasi");
         showAlert("error", `Tersimpan lokal, namun gagal sinkron ke server: ${escapeHtml(err.message)}`);
       }
     }
@@ -1181,7 +1181,9 @@
       try {
         await postToSpreadsheet({ action: "deleteItem", sheet: "akunPengurus", id });
         showAlert("success", "Akun pengurus berhasil dihapus.");
-      } catch (e) {}
+      } catch (e) {
+        setSyncStatus("error", "Gagal sinkronisasi");
+      }
     }
 
     function renderPengurusAccountList() {
@@ -1250,12 +1252,19 @@
         alert(`Maksimal hanya ${maxAllowed} video yang dapat dipilih sekaligus.`);
       }
 
-      const sliced = files.slice(0, maxAllowed);
+      const validFiles = files.slice(0, maxAllowed).filter((file) => {
+        if (file.size > MAX_VIDEO_BYTES) {
+          alert(`File "${file.name}" melebihi batas 20 MB untuk upload langsung via Apps Script.`);
+          return false;
+        }
+        return true;
+      });
+
       appState.selectedVideos = [];
       const grid = document.getElementById("multiVideoPreviewGrid");
       if (grid) grid.innerHTML = "";
 
-      sliced.forEach((file, idx) => {
+      validFiles.forEach((file, idx) => {
         const reader = new FileReader();
         reader.onload = function (e) {
           appState.selectedVideos.push({
@@ -1679,7 +1688,6 @@
         `;
       }).join("");
     }
-
     function renderPengurus() {
       const grid = document.getElementById("pengurusGrid");
       const items = appState.data.pengurus || [];
@@ -1687,6 +1695,7 @@
         grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-400 border border-slate-200">Belum ada data pengurus.</div>`;
         return;
       }
+
       grid.innerHTML = items.map((p) => {
         const photo = resolvePhotoUrl(p);
         const nama = getField(p, ["Nama", "nama"], "Pengurus RT 005");
@@ -2169,6 +2178,7 @@
         closeFormModal();
         showAlert("success", "Data berhasil tersimpan rapi di Spreadsheet &amp; tersinkron otomatis!");
       } catch (err) {
+        setSyncStatus("error", "Gagal menyimpan");
         showAlert("error", `Gagal menyimpan: ${escapeHtml(err.message)}`);
       } finally {
         btn.disabled = false;
@@ -2185,6 +2195,7 @@
         await postToSpreadsheet({ action: "deleteItem", sheet: category, id, no, title });
         showAlert("success", "Data berhasil dihapus.");
       } catch (err) {
+        setSyncStatus("error", "Gagal menghapus");
         showAlert("error", `Gagal menghapus: ${escapeHtml(err.message)}`);
       }
     }
