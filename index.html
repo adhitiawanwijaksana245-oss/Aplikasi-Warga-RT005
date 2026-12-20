@@ -377,17 +377,16 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-xl font-bold text-slate-900">Galeri Dokumentasi Kegiatan</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Upload hingga 10 foto per kegiatan (tersimpan rapi per baris kegiatan di sheet <code class="bg-slate-200 px-1.5 py-0.5 rounded">Galeri</code>)</p>
+          <p class="text-xs sm:text-sm text-slate-500">Upload hingga 10 foto &amp; 2 video per kegiatan (tersimpan rapi per baris kegiatan di sheet <code class="bg-slate-200 px-1.5 py-0.5 rounded">Galeri</code>)</p>
         </div>
         <button type="button" onclick="openFormModal('galeri')" class="staff-only hidden px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold shadow-sm">
-          <i class="fa-solid fa-camera mr-1"></i> Upload Foto Kegiatan (Maks 10)
+          <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Upload Foto/Video (Maks 10 Foto &amp; 2 Video)
         </button>
       </div>
       <div id="galeriGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
     </section>
 
   </main>
-
   <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
     Paguyuban Warga RT 005 / RW 011 Mulyaharja • Real-Time Spreadsheet &amp; Google Drive Sync
   </footer>
@@ -508,6 +507,17 @@
           <div id="multiPhotoPreviewGrid" class="grid grid-cols-3 sm:grid-cols-5 gap-2 pt-1"></div>
         </div>
 
+        <div id="videoInputWrapper" class="hidden space-y-2 pt-2 border-t border-slate-100">
+          <div class="flex items-center justify-between">
+            <label id="videoInputLabel" class="block text-xs font-semibold text-slate-600">Pilih Video (Semua Format)</label>
+            <span id="videoLimitBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-purple-50 text-purple-700">Maks 2 video</span>
+          </div>
+          <input id="videoFileInput" type="file" accept="video/*" multiple onchange="handleMultiVideoFileChange(event)"
+            class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100" />
+          <div id="multiVideoPreviewGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"></div>
+          <p class="text-[11px] text-slate-400">Mendukung semua format video (MP4, MOV, MKV, AVI, WebM, dll). Disarankan ukuran kecil/sedang agar upload lancar.</p>
+        </div>
+
         <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
           <button type="button" onclick="closeFormModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700">Batal</button>
           <button id="submitFormBtn" type="submit" class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold">Simpan ke Spreadsheet</button>
@@ -548,7 +558,9 @@
       currentFormCategory: null,
       editingItem: null,
       maxPhotosAllowed: 1,
+      maxVideosAllowed: 0,
       selectedPhotos: [],
+      selectedVideos: [],
       kasChart: null,
       homeKasChart: null,
       pengurusAccounts: Array.isArray(savedAccounts) ? savedAccounts : [],
@@ -894,6 +906,12 @@
       return normalizeDriveUrl(url);
     }
 
+    function getDriveVideoEmbedUrl(url) {
+      const fileId = extractDriveFileId(url);
+      if (fileId) return `https://drive.google.com/file/d/${fileId}/preview`;
+      return url;
+    }
+
     function handleDriveImgError(imgEl) {
       const fileId = imgEl.getAttribute("data-drive-id") || "";
       const step = Number(imgEl.getAttribute("data-fallback-step") || "0");
@@ -915,6 +933,7 @@
       const fileId = extractDriveFileId(rawUrl);
       return `<img src="${escapeAttr(normalized)}" data-drive-id="${escapeAttr(fileId)}" data-fallback-step="0" onerror="handleDriveImgError(this)" alt="${escapeAttr(altText)}" loading="lazy" class="${extraClass}" />`;
     }
+
     function parsePhotoCandidate(raw) {
       const str = String(raw || "").trim();
       if (!str) return "";
@@ -947,6 +966,8 @@
       });
 
       Object.keys(item).forEach((k) => {
+        const low = k.toLowerCase();
+        if (low.includes("video")) return;
         const val = String(item[k] || "").trim();
         if (val.includes("drive.google.com") || val.includes("googleusercontent.com") || /^=IMAGE\(/i.test(val) || /^data:image\//i.test(val)) {
           const parsed = parsePhotoCandidate(val);
@@ -954,6 +975,19 @@
         }
       });
 
+      return urls;
+    }
+
+    function extractAllVideoUrls(item) {
+      if (!item || typeof item !== "object") return [];
+      const urls = [];
+      const keys = ["Video_1", "video_1", "Video_2", "video_2"];
+      keys.forEach((k) => {
+        const val = String(item[k] || "").trim();
+        if (val && /^https?:\/\//i.test(val) && !urls.includes(val)) {
+          urls.push(val);
+        }
+      });
       return urls;
     }
 
@@ -1070,7 +1104,6 @@
       renderPengurusAccountList();
       document.getElementById("pengurusAccountModal").classList.remove("hidden");
     }
-
     function closePengurusAccountModal() {
       document.getElementById("pengurusAccountModal").classList.add("hidden");
     }
@@ -1208,6 +1241,45 @@
       `).join("");
     }
 
+    function handleMultiVideoFileChange(event) {
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
+
+      const maxAllowed = appState.maxVideosAllowed || 2;
+      if (files.length > maxAllowed) {
+        alert(`Maksimal hanya ${maxAllowed} video yang dapat dipilih sekaligus.`);
+      }
+
+      const sliced = files.slice(0, maxAllowed);
+      appState.selectedVideos = [];
+      const grid = document.getElementById("multiVideoPreviewGrid");
+      if (grid) grid.innerHTML = "";
+
+      sliced.forEach((file, idx) => {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          appState.selectedVideos.push({
+            base64: e.target.result,
+            mimeType: file.type || "video/mp4",
+            name: file.name || `video_${idx + 1}.mp4`
+          });
+          renderSelectedVideosPreview();
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderSelectedVideosPreview() {
+      const grid = document.getElementById("multiVideoPreviewGrid");
+      if (!grid) return;
+      grid.innerHTML = appState.selectedVideos.map((v, idx) => `
+        <div class="relative rounded-lg overflow-hidden border border-purple-200 bg-slate-900 p-1">
+          <video src="${v.base64}" controls class="w-full h-28 object-cover rounded"></video>
+          <div class="text-[10px] text-white truncate px-1 pt-1">${idx + 1}. ${escapeHtml(v.name)}</div>
+        </div>
+      `).join("");
+    }
+
     function compressImageFile(file, maxDim = 1024, quality = 0.78) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -1277,13 +1349,15 @@
       } else {
         galeriBox.innerHTML = galeriItems.map((item) => {
           const imgSrc = resolvePhotoUrl(item);
+          const videos = extractAllVideoUrls(item);
           const title = getField(item, ["Judul", "judul"], "Dokumentasi");
           return `
             <div onclick="switchTab('galeri')" class="cursor-pointer group rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
-              <div class="aspect-video bg-slate-200 overflow-hidden flex items-center justify-center">
+              <div class="aspect-video bg-slate-200 overflow-hidden flex items-center justify-center relative">
                 ${imgSrc
                   ? renderSmartImg(imgSrc, title, "img-cover-safe group-hover:scale-105 transition")
-                  : `<i class="fa-regular fa-image text-slate-400 text-xl"></i>`}
+                  : `<i class="fa-solid ${videos.length > 0 ? 'fa-film text-purple-500' : 'fa-regular fa-image text-slate-400'} text-xl"></i>`}
+                ${videos.length > 0 ? `<span class="absolute top-1 right-1 bg-purple-700/90 text-white text-[9px] px-1.5 py-0.5 rounded-full"><i class="fa-solid fa-video"></i> ${videos.length}</span>` : ""}
               </div>
               <div class="p-2 text-xs font-medium text-slate-700 truncate">${escapeHtml(title)}</div>
             </div>
@@ -1572,6 +1646,7 @@
         }
       });
     }
+
     function renderInventaris() {
       const tbody = document.getElementById("inventarisTableBody");
       const items = (appState.data.inventaris || []).filter((item) => {
@@ -1612,7 +1687,6 @@
         grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-400 border border-slate-200">Belum ada data pengurus.</div>`;
         return;
       }
-
       grid.innerHTML = items.map((p) => {
         const photo = resolvePhotoUrl(p);
         const nama = getField(p, ["Nama", "nama"], "Pengurus RT 005");
@@ -1779,12 +1853,13 @@
       const grid = document.getElementById("galeriGrid");
       const items = appState.data.galeri || [];
       if (items.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-400 border border-slate-200">Belum ada foto di galeri.</div>`;
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-400 border border-slate-200">Belum ada foto atau video di galeri.</div>`;
         return;
       }
 
       grid.innerHTML = items.map((g) => {
         const allPhotos = extractAllPhotoUrls(g);
+        const allVideos = extractAllVideoUrls(g);
         const primaryPhoto = allPhotos[0] || "";
         const judul = getField(g, ["Judul", "judul"], "Dokumentasi Warga");
         const kategori = getField(g, ["Kategori", "kategori"], "");
@@ -1795,26 +1870,43 @@
 
         return `
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
-            <a href="${escapeAttr(getDriveViewLink(primaryPhoto))}" target="_blank" class="block aspect-video bg-slate-100 overflow-hidden relative flex items-center justify-center">
+            <a href="${escapeAttr(primaryPhoto ? getDriveViewLink(primaryPhoto) : (allVideos[0] ? getDriveViewLink(allVideos[0]) : '#'))}" target="_blank" class="block aspect-video bg-slate-100 overflow-hidden relative flex items-center justify-center">
               ${primaryPhoto
                 ? renderSmartImg(primaryPhoto, judul, "img-cover-safe hover:scale-105 transition duration-300")
-                : `<i class="fa-regular fa-images text-slate-400 text-3xl"></i>`}
-              <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-900/75 text-white">${allPhotos.length}/10 Foto</span>
+                : `<i class="fa-solid ${allVideos.length > 0 ? 'fa-film text-purple-500' : 'fa-regular fa-images text-slate-400'} text-3xl"></i>`}
+              <div class="absolute bottom-2 right-2 flex gap-1">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-900/75 text-white">${allPhotos.length}/10 Foto</span>
+                ${allVideos.length > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-purple-700/90 text-white">${allVideos.length}/2 Video</span>` : ""}
+              </div>
             </a>
             <div class="p-3.5 flex-1 flex flex-col justify-between">
               <div>
                 ${kategori ? `<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-700 mb-1">${escapeHtml(kategori)}</span>` : ""}
                 <h4 class="font-bold text-sm text-slate-800">${escapeHtml(judul)}</h4>
                 ${ket ? `<p class="text-xs text-slate-500 mt-1">${escapeHtml(ket)}</p>` : ""}
+
                 ${allPhotos.length > 1 ? `
                   <div class="grid grid-cols-5 gap-1.5 mt-2.5">
                     ${allPhotos.map((u) => `<a href="${escapeAttr(getDriveViewLink(u))}" target="_blank" class="aspect-square rounded-md overflow-hidden border border-slate-200 block">${renderSmartImg(u, judul, "img-cover-safe")}</a>`).join("")}
                   </div>
                 ` : ""}
+
+                ${allVideos.length > 0 ? `
+                  <div class="space-y-2 mt-2.5">
+                    ${allVideos.map((vUrl, vIdx) => `
+                      <div class="rounded-lg overflow-hidden border border-purple-200 bg-slate-900">
+                        <iframe src="${escapeAttr(getDriveVideoEmbedUrl(vUrl))}" class="w-full h-36" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                        <a href="${escapeAttr(getDriveViewLink(vUrl))}" target="_blank" class="block text-[10px] text-purple-200 hover:underline px-2 py-1 truncate">
+                          <i class="fa-solid fa-video mr-1"></i>Video ${vIdx + 1} (Buka di Google Drive)
+                        </a>
+                      </div>
+                    `).join("")}
+                  </div>
+                ` : ""}
               </div>
               <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
                 <span>${escapeHtml([tanggal, petugas].filter(Boolean).join(" • "))}</span>
-                ${isKetuaRT() ? `
+                ${isStaffOrRT() ? `
                   <div class="flex gap-2">
                     <button type="button" onclick='openEditModal("galeri", ${JSON.stringify(g).replace(/'/g, "&#39;")})' class="text-amber-600 hover:underline font-semibold">Edit</button>
                     <button type="button" onclick="deleteItem('galeri', '${escapeAttr(id)}', '', '${escapeAttr(judul)}')" class="text-rose-600 hover:underline font-semibold">Hapus</button>
@@ -1863,18 +1955,28 @@
       appState.currentFormCategory = category;
       appState.editingItem = existingItem || null;
       appState.selectedPhotos = [];
+      appState.selectedVideos = [];
       document.getElementById("photoFileInput").value = "";
       document.getElementById("multiPhotoPreviewGrid").innerHTML = "";
+      const videoInput = document.getElementById("videoFileInput");
+      if (videoInput) videoInput.value = "";
+      const videoPreview = document.getElementById("multiVideoPreviewGrid");
+      if (videoPreview) videoPreview.innerHTML = "";
 
       let maxPhotos = 1;
+      let maxVideos = 0;
       if (category === "aspirasi" || category === "aspirasi_balas") maxPhotos = 5;
-      else if (category === "galeri") maxPhotos = 10;
+      else if (category === "galeri") { maxPhotos = 10; maxVideos = 2; }
       else if (category === "inventaris" || category === "rekap") maxPhotos = 0;
 
       appState.maxPhotosAllowed = maxPhotos;
+      appState.maxVideosAllowed = maxVideos;
       document.getElementById("photoInputWrapper").classList.toggle("hidden", maxPhotos === 0);
       document.getElementById("photoLimitBadge").textContent = `Maks ${maxPhotos} foto`;
       document.getElementById("photoFileInput").multiple = maxPhotos > 1;
+
+      const videoWrapper = document.getElementById("videoInputWrapper");
+      if (videoWrapper) videoWrapper.classList.toggle("hidden", maxVideos === 0);
 
       const isEdit = Boolean(existingItem);
       const titleMap = {
@@ -1885,7 +1987,7 @@
         undangan: isEdit ? "Edit Undangan / Kegiatan" : "Buat Undangan / Kegiatan",
         aspirasi: "Kirim Masukan / Usulan / Kritik Warga",
         aspirasi_balas: "Tanggapan & Bukti Pengerjaan Pengurus",
-        galeri: isEdit ? "Edit Dokumentasi Galeri" : "Upload Foto Kegiatan ke Galeri"
+        galeri: isEdit ? "Edit Dokumentasi Galeri" : "Upload Foto & Video Kegiatan"
       };
       document.getElementById("formModalTitle").textContent = titleMap[category] || "Form Data";
 
@@ -2050,6 +2152,13 @@
       if (appState.selectedPhotos.length > 0) {
         item.photosBase64 = appState.selectedPhotos.map((p) => p.base64);
       }
+      if (appState.selectedVideos.length > 0) {
+        item.videosBase64 = appState.selectedVideos.map((v) => ({
+          base64: v.base64,
+          mimeType: v.mimeType,
+          name: v.name
+        }));
+      }
 
       const btn = document.getElementById("submitFormBtn");
       btn.disabled = true;
@@ -2068,7 +2177,8 @@
     }
 
     async function deleteItem(category, id, no, title) {
-      if (!isKetuaRT()) return;
+      const canDelete = category === "galeri" ? isStaffOrRT() : isKetuaRT();
+      if (!canDelete) return;
       if (!confirm(`Hapus data "${title || id || no}" dari Spreadsheet?`)) return;
 
       try {
